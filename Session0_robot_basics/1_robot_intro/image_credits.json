@@ -1,0 +1,102 @@
+[
+ {
+  "key": "mobile_manip",
+  "file": "mobile_manip.jpg",
+  "title": "File:ER-FLEX mobile manipulator.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Auledas",
+  "page": "https://commons.wikimedia.org/wiki/File:ER-FLEX_mobile_manipulator.jpg",
+  "w": 1400,
+  "h": 1050
+ },
+ {
+  "key": "industrial2",
+  "file": "industrial2.jpg",
+  "title": "File:FANUC 6-axis welding robots.jpg",
+  "license": "CC BY 3.0",
+  "artist": "Phasmatisnox",
+  "page": "https://commons.wikimedia.org/wiki/File:FANUC_6-axis_welding_robots.jpg",
+  "w": 1400,
+  "h": 1050
+ },
+ {
+  "key": "vacuum",
+  "file": "vacuum.jpg",
+  "title": "File:IRobot-Roomba-Top-view-01.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "CEphoto, Uwe Aranas",
+  "page": "https://commons.wikimedia.org/wiki/File:IRobot-Roomba-Top-view-01.jpg",
+  "w": 1400,
+  "h": 1400
+ },
+ {
+  "key": "industrial",
+  "file": "industrial.jpg",
+  "title": "File:KUKA Industrial Robots IR.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Mixabest",
+  "page": "https://commons.wikimedia.org/wiki/File:KUKA_Industrial_Robots_IR.jpg",
+  "w": 1400,
+  "h": 931
+ },
+ {
+  "key": "humanoid_optimus",
+  "file": "humanoid_optimus.jpg",
+  "title": "File:Optimus Tesla.jpg",
+  "license": "Public domain",
+  "artist": "Benjamin Ceci",
+  "page": "https://commons.wikimedia.org/wiki/File:Optimus_Tesla.jpg",
+  "w": 1400,
+  "h": 2378
+ },
+ {
+  "key": "drone",
+  "file": "drone.jpg",
+  "title": "File:Quadcopter camera drone in flight.jpg",
+  "license": "CC0",
+  "artist": "Josh Sorenson",
+  "page": "https://commons.wikimedia.org/wiki/File:Quadcopter_camera_drone_in_flight.jpg",
+  "w": 1400,
+  "h": 933
+ },
+ {
+  "key": "serving",
+  "file": "serving.jpg",
+  "title": "File:Robot de serveis Pudu 2022.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Marc Auledas-Noguera",
+  "page": "https://commons.wikimedia.org/wiki/File:Robot_de_serveis_Pudu_2022.jpg",
+  "w": 1400,
+  "h": 1050
+ },
+ {
+  "key": "quadruped",
+  "file": "quadruped.jpg",
+  "title": "File:Spot by Boston Dynamics.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Jonte",
+  "page": "https://commons.wikimedia.org/wiki/File:Spot_by_Boston_Dynamics.jpg",
+  "w": 1400,
+  "h": 933
+ },
+ {
+  "key": "cobot",
+  "file": "cobot.jpg",
+  "title": "File:UR16e robot arm.png",
+  "license": "CC BY-SA 4.0",
+  "artist": "Auledas",
+  "page": "https://commons.wikimedia.org/wiki/File:UR16e_robot_arm.png",
+  "w": 1400,
+  "h": 1133
+ },
+ {
+  "key": "humanoid_g1",
+  "file": "humanoid_g1.jpg",
+  "title": "File:Unitree G1.jpg",
+  "license": "CC0",
+  "artist": "Sayanesy",
+  "page": "https://commons.wikimedia.org/wiki/File:Unitree_G1.jpg",
+  "w": 1400,
+  "h": 2360
+ }
+]
