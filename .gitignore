@@ -1,0 +1,3 @@
+# YOLO 실행 결과 및 자동 다운로드 데이터셋
+runs/
+/datasets/

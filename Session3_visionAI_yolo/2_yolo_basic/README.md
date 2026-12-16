@@ -84,10 +84,10 @@ if __name__ == "__main__":
 	model = YOLO("yolo11n.yaml")
 
 	# Train the model on the COCO8 example dataset for 100 epochs
-	results = model.train(data="coco8.yaml", epochs=100, imgsz=640, device='cuda')
+	results = model.train(data="coco8.yaml", epochs=100, imgsz=640, device='cuda', name="coco8_test")
 
 	# Run inference with the YOLO11n model on the 'dog.png' image
-	results = model("image/dog.png", save=True)
+	results = model("image/dog.png", save=True, name="dog_result")
 ```
 
 - 해당코드는 yolo11n 모델을 생성하고, coco8 데이터셋을 이용하여 모델을 학습시킵니다.
@@ -117,8 +117,8 @@ if __name__ == "__main__":
 | **Box(P)**    | Precision (정밀도): 예측한 것 중 정답 비율 (0.821)            |
 | **R**         | Recall (재현율): 정답 중 맞춘 비율 (0.482)                  |
 
-- `runs/detect/train` 폴더에 train의 결과가 저장됩니다.
-- `runs/detect/train/val_batch0_pred.jpg` 에 검증용 데이터셋에 대한 검증 결과가 저장됩니다. `runs/detect/train/val_batch0_labels.jpg`와 비교해 봤을 때 검증에 실패함을 확인할 수 있습니다.
+- `runs/detect/coco8_test` 폴더에 train의 결과가 저장됩니다.
+- `runs/detect/coco8_test/val_batch0_pred.jpg` 에 검증용 데이터셋에 대한 검증 결과가 저장됩니다. `runs/detect/coco8_test/val_batch0_labels.jpg`와 비교해 봤을 때 검증에 실패함을 확인할 수 있습니다.
 
 #### 실패 원인
 
@@ -129,9 +129,9 @@ if __name__ == "__main__":
 
 #### 실행 결과
 
-- `runs/detect/train` 폴더에 train의 결과가 저장됩니다.
-- `runs/detect/train/val_batch0_pred.jpg` 에 검증용 데이터셋에 대한 검증 결과가 저장됩니다. `runs/detect/train/val_batch0_labels.jpg`와 비교해 봤을 때 검증에 성공함을 확인할 수 있습니다.
-- 또한, 학습 결과로 얻은 가중치는 `runs/detect/train/weight` 폴더에 저장됩니다. `best.pt`는 가장 오차가 적었던 epoch에서의 가중치이며, `last.pt`는 가장 마지막 epoch에서의 가중치 입니다. 저장된 가중치를 불러와 학습 단계를 생략하고 사용 가능합니다.
+- `runs/detect/coco8_pretrained_test` 폴더에 train의 결과가 저장됩니다.
+- `runs/detect/coco8_pretrained_test/val_batch0_pred.jpg` 에 검증용 데이터셋에 대한 검증 결과가 저장됩니다. `runs/detect/coco8_pretrained_test/val_batch0_labels.jpg`와 비교해 봤을 때 검증에 성공함을 확인할 수 있습니다.
+- 또한, 학습 결과로 얻은 가중치는 `runs/detect/coco8_pretrained_test/weights` 폴더에 저장됩니다. `best.pt`는 가장 오차가 적었던 epoch에서의 가중치이며, `last.pt`는 가장 마지막 epoch에서의 가중치 입니다. 저장된 가중치를 불러와 학습 단계를 생략하고 사용 가능합니다.
 
 #### 예제 코드 (`4_load_trained_model.py`)
 

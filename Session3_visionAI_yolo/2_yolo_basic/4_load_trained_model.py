@@ -3,10 +3,10 @@ import cv2
 
 if __name__ == "__main__":
     # Load trained weights
-    model = YOLO("runs/detect/train/weights/best.pt")
+    model = YOLO("runs/detect/coco8_pretrained_test/weights/best.pt")
 
-    # Open webcam (0번 카메라)
-    cap = cv2.VideoCapture(0)
+    # Open webcam (1번 카메라, 영상이 안 나오면 0, 1, 2로 바꿔보세요)
+    cap = cv2.VideoCapture(1)
 
     while True:
         ret, frame = cap.read()
