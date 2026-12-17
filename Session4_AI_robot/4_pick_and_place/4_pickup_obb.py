@@ -1,3 +1,8 @@
+import os, sys
+os.chdir(os.path.dirname(os.path.abspath(__file__)))   # 어디서 실행해도 이 파일이 있는 폴더를 기준으로 동작
+sys.path.append(os.path.abspath("../.."))                 # 맨 위 폴더의 ur_config.py 사용
+from ur_config import PC_IP, ROBOT_IP, sendScriptFile
+
 import pyrealsense2 as rs
 import numpy as np
 import cv2
@@ -10,11 +15,10 @@ import struct
 PORT_PRIMARY_CLIENT = 30001
 PORT_SECONDARY_CLIENT = 30002
 
-#TODO: IP 주소 바꾸기
-server_ip = "192.168.0.87"
-robot_ip = "192.168.0.31"
+server_ip = PC_IP
+robot_ip = ROBOT_IP
 script_path = "scripts/pickup.script"
-weight_path = "weights/obb/best.pt"
+weight_path = "weights/obb/weights_obb_v3_x.pt"
 obj_height = 0.045 # height offset for ring
 
 async def handle_client(reader, writer):
@@ -66,25 +70,6 @@ async def main(host='0.0.0.0', port=12345):
     async with server:
         await server.serve_forever()
 
-def getScriptFromPath(script_path):
-    with open(script_path, 'r', encoding='utf-8') as file:
-        script = file.read()
-    return script
-
-def sendScript(robot_url, script, port=PORT_PRIMARY_CLIENT):
-    socketClient = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    socketClient.connect((robot_url, port))
-    socketClient.send((script + "\n").encode())
-    socketClient.close()
-
-def sendScriptFile(robot_url, script_path, port=PORT_PRIMARY_CLIENT):
-    script = getScriptFromPath(script_path)
-    sendScript(robot_url, script, port)
-
-
-# 사용할 객체 이름 목록
-objects = ['circle', 'hexagon', 'oval', 'rectangle', 'ring', 'square']
-
 def get_3d_position(x, y, depth_frame, intrinsics):
     depth = depth_frame.get_distance(x, y)
     if depth == 0:
@@ -95,7 +80,11 @@ def get_3d_position(x, y, depth_frame, intrinsics):
 if __name__ == "__main__":
     global pos_3d
     # YOLO 모델 로딩
+    if os.path.getsize(weight_path) < 10000:      # Git LFS로 내려받지 않으면 작은 안내 파일만 있음
+        sys.exit("모델 파일이 아직 내려받아지지 않았습니다. 터미널에서 git lfs install, git lfs pull 을 실행하세요.")
     model = YOLO(weight_path)
+    # 사용할 객체 이름 목록 (모델에 저장된 이름을 그대로 사용)
+    objects = [model.names[i] for i in range(len(model.names))]
 
     # RealSense 파이프라인 설정
     pipeline = rs.pipeline()
@@ -139,23 +128,23 @@ if __name__ == "__main__":
         # 사용자 입력
         print("감지된 클래스 목록:")
         for i in box_dict:
-            print(f"- {objects[i]}")
+            print(f"- {objects[i]} ({box_dict[i]['conf']:.2f})")
+        names_lower = [name.lower() for name in objects]   # 대소문자 구분 없이 비교
         target_name = input("찾고자 하는 객체 이름을 입력하세요: ").strip().lower()
 
-        while target_name not in objects:
+        while target_name not in names_lower:
             print("지원되지 않는 객체입니다.")
             target_name = input("찾고자 하는 객체 이름을 입력하세요: ").strip().lower()
 
-        cls_id = objects.index(target_name)
+        cls_id = names_lower.index(target_name)
         if cls_id not in box_dict:
             print(f"{target_name} 감지되지 않음.")
+            sys.exit()
 
         box = box_dict[cls_id]
         print(box['xywhr'])
-        if box['xywhr'][2] < box['xywhr'][3]:
-            angle = box['xywhr'][4]
-        else:
-            angle = box['xywhr'][4] - np.pi/2
+        # 사각형은 90도마다 같은 모양이므로 가장 적게 돌리는 각도(-45~45도)를 사용
+        angle = (float(box['xywhr'][4]) + np.pi/4) % (np.pi/2) - np.pi/4
 
         cx=box['xyxy'][0] + box['xyxy'][2]
         cy=box['xyxy'][1] + box['xyxy'][3]
@@ -166,13 +155,14 @@ if __name__ == "__main__":
         intrinsics = depth_frame.profile.as_video_stream_profile().intrinsics
         pos_3d = get_3d_position(cx, cy, depth_frame, intrinsics)
 
+        if pos_3d is None:
+            print("해당 위치의 Depth 정보 없음.")
+            sys.exit()
+
         if target_name == "ring":
             pos_3d[2] -= obj_height
 
-        if pos_3d is None:
-            print("해당 위치의 Depth 정보 없음.")
-        else:
-            print(f"{target_name} 중심의 3D 위치 (X, Y, Z): {np.round(pos_3d, 4)} [m]")
+        print(f"{target_name} 중심의 3D 위치 (X, Y, Z): {np.round(pos_3d, 4)} [m]")
             
 
 

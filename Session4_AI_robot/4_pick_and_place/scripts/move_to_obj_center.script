@@ -1,10 +1,10 @@
 def move_to_obj_center():
-    server_ip = "192.168.0.87"
+    server_ip = "192.168.1.10"
     port = 12345
     socket_open(server_ip,port,"socket_0")
 
-    tcp_camera = p[-0.03, -0.06, 0.03, 0.0, 0.0, 0.0]
-    tcp_gripper = p[0.0, 0.0, 0.1456, 0.0, 0.0, 0.0]
+    tcp_camera = p[-0.0367, -0.0546, 0.0320, 0.0, 0.0, 0.0]
+    tcp_gripper = p[0.0, 0.0, 0.2387, 0.0, 0.0, 0.0]
     set_tcp(tcp_camera)
     set_tcp(tcp_gripper)
 

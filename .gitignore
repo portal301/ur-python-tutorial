@@ -1,3 +1,11 @@
 # YOLO 실행 결과 및 자동 다운로드 데이터셋
 runs/
 /datasets/
+
+# 학생마다 다른 로봇 IP (python ur_config.py 로봇IP 로 생성)
+robot_ip.txt
+
+__pycache__/
+
+# YOLO가 자동으로 내려받는 모델
+/yolo11n.pt

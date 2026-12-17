@@ -1,17 +1,41 @@
-import socket
+import os, sys
+os.chdir(os.path.dirname(os.path.abspath(__file__)))   # 어디서 실행해도 이 파일이 있는 폴더를 기준으로 동작
+sys.path.append(os.path.abspath("../.."))                 # 맨 위 폴더의 ur_config.py 사용
+from ur_config import ROBOT_IP
 
-robot_url = "192.168.0.31"
+import socket
+import time
+
+robot_ip = ROBOT_IP
 script = """
-def helloworld():
-    popup("Happy learning!")
-end
+popup("Happy learning!")
 """
 
-socketPrimaryClient = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-# change the robot IP address here
-socketPrimaryClient.connect((robot_url, 30001)) # 30001 --> Primary interface
-socketPrimaryClient.send((script + "\n").encode())
-socketPrimaryClient.close()
+Client = socket.socket(socket.AF_INET, socket.SOCK_STREAM) # TCP/IP 연결 설정
+
+Client.connect((robot_ip, 30001)) # 연결 하겠다. 어디에? (로봇에다가) 
+Client.send((script + "\n").encode())
+time.sleep(0.5) # 로봇이 다 받을 때까지 잠깐 기다리기
+Client.close() # 연결 종료
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

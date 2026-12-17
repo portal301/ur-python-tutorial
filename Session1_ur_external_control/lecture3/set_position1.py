@@ -1,3 +1,8 @@
+import os, sys
+os.chdir(os.path.dirname(os.path.abspath(__file__)))   # 어디서 실행해도 이 파일이 있는 폴더를 기준으로 동작
+sys.path.append(os.path.abspath("../.."))                 # 맨 위 폴더의 ur_config.py 사용
+from ur_config import PC_IP, ROBOT_IP, sendScriptFile
+
 import asyncio
 import socket
 import struct
@@ -20,8 +25,8 @@ def print2(str, color=Color.YELLOW):
 PORT_PRIMARY_CLIENT = 30001
 PORT_SECONDARY_CLIENT = 30002
 
-server_ip = "192.168.0.18"
-robot_ip = "192.168.0.15"
+server_ip = PC_IP
+robot_ip = ROBOT_IP
 script_path = "scripts/socket_set_position1.script"
 
 async def handle_client(reader, writer):
@@ -45,7 +50,7 @@ async def handle_client(reader, writer):
                 print2(f"q_: {q_}", Color.GREEN)
             elif message == "req_data":
                 print("Received data request")
-                p_rel = [0.0, 0.0, 0.03, 0.0, 0.0, 0.0]
+                p_rel = [0.0, 0.0, -0.20, 0.0, 0.0, 0.0] # x,y,z,rx,ry,rz
                 float_string = "({})\n".format(','.join(map(str, p_rel)))
                 writer.write(float_string.encode())
                 await writer.drain()
@@ -80,21 +85,6 @@ async def main(host='127.0.0.1', port=12345):
 
     async with server:
         await server.serve_forever()
-
-def getScriptFromPath(script_path):
-    with open(script_path, 'r') as file:
-        script = file.read()
-    return script
-
-def sendScript(robot_url, script, port=PORT_PRIMARY_CLIENT):
-    socketClient = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    socketClient.connect((robot_url, port))
-    socketClient.send((script + "\n").encode())
-    socketClient.close()
-
-def sendScriptFile(robot_url, script_path, port=PORT_PRIMARY_CLIENT):
-    script = getScriptFromPath(script_path)
-    sendScript(robot_url, script, port)
 
 if __name__ == "__main__":
     try:

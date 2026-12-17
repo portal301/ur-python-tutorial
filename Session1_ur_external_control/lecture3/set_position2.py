@@ -1,3 +1,8 @@
+import os, sys
+os.chdir(os.path.dirname(os.path.abspath(__file__)))   # 어디서 실행해도 이 파일이 있는 폴더를 기준으로 동작
+sys.path.append(os.path.abspath("../.."))                 # 맨 위 폴더의 ur_config.py 사용
+from ur_config import PC_IP, ROBOT_IP, sendScriptFile
+
 import asyncio
 import socket
 import struct
@@ -20,8 +25,8 @@ def print2(str, color=Color.YELLOW):
 PORT_PRIMARY_CLIENT = 30001
 PORT_SECONDARY_CLIENT = 30002
 
-server_ip = "192.168.0.77"
-robot_ip = "192.168.0.31"
+server_ip = PC_IP
+robot_ip = ROBOT_IP
 script_path = "scripts/socket_set_position2.script"
 
 async def handle_client(reader, writer):
@@ -45,9 +50,13 @@ async def handle_client(reader, writer):
                 print2(f"q_: {q_}", Color.GREEN)
             elif message == "req_data":
                 print("Received data request")
-                p_goal = [0.2626, -0.1777, 0.3691, 2.1936, 2.2199, -0.0141]
-                p_rel = [0.0, 0.0, -0.10, 0.0, 0.0, 0.0]
-                q_ref = [0.1232, -1.516, -1.6844, -1.4973, 1.5504, 3.2482]
+
+
+                p_goal = [-0.243, -0.606, 0.400, 2.577, 2.333, -0.751] # meter, rad 최종 목적값 (POSE값= 선형값)
+                p_rel = [0.0, 0.0, -0.1, 0.0, 0.0, 0.0] # meter, rad 오프셋 선형값 (툴좌표계 기준)
+                q_ref = [1.4486, -1.9722, 1.3614, -0.9425, -1.5708, -0.0653] # rad 첫번째 이동 값을 라디안 관절값
+
+
                 arr = p_goal + p_rel + q_ref # 18 floats
                 float_string = "({})\n".format(','.join(map(str, arr)))
                 writer.write(float_string.encode())
@@ -86,21 +95,6 @@ async def main(host='127.0.0.1', port=12345):
 
     async with server:
         await server.serve_forever()
-
-def getScriptFromPath(script_path):
-    with open(script_path, 'r') as file:
-        script = file.read()
-    return script
-
-def sendScript(robot_url, script, port=PORT_PRIMARY_CLIENT):
-    socketClient = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    socketClient.connect((robot_url, port))
-    socketClient.send((script + "\n").encode())
-    socketClient.close()
-
-def sendScriptFile(robot_url, script_path, port=PORT_PRIMARY_CLIENT):
-    script = getScriptFromPath(script_path)
-    sendScript(robot_url, script, port)
 
 if __name__ == "__main__":
     try:
