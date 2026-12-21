@@ -7,12 +7,12 @@
 
 | 일차 | 모듈 | 준비된 자료 |
 |---|---|---|
-| 1일차 | [1. 협동로봇의 이해](Day1/01_cobot_intro/README.md) | 있음 |
+| [1일차](Day1/README.md) | [1. 협동로봇의 이해](Day1/01_cobot_intro/README.md) | 있음 |
 | | [2. 로봇 하드웨어의 이해](Day1/02_robot_hardware/README.md) | 있음 (UR5e로 고칠 곳 있음) |
 | | [3. 전용 소프트웨어 사용법의 이해](Day1/03_polyscope_software/README.md) | 있음 |
 | | [4. 직접교시 및 조그 기능 실습](Day1/04_jog_freedrive/README.md) | 있음 |
 | | [5. 기본명령어의 이해](Day1/05_basic_commands/README.md) | 일부 |
-| 2일차 | [6. 기본명령어 활용 실습](Day2/06_basic_commands_practice/README.md) | 있음 |
+| [2일차](Day2/README.md) | [6. 기본명령어 활용 실습](Day2/06_basic_commands_practice/README.md) | 있음 |
 | | [7. 고급명령어의 이해 및 활용 실습](Day2/07_advanced_commands/README.md) | 없음 (새로 만듦) |
 | | [8. 그리퍼 및 TCP 설정 실습](Day2/08_gripper_tcp/README.md) | 일부 |
 | | [9. I/O 설정](Day2/09_io_setup/README.md) | 거의 없음 |

@@ -1,6 +1,6 @@
 # 5. 기본명령어의 이해
 
-1일차 · 준비된 자료: 일부
+[1일차 목차](../README.md) · 준비된 자료: 일부
 
 기본명령어는 PolyScope 프로그램 탭의 「기본」 목록에 있는 명령으로 본다(PolyScope 5.19 Software Handbook 4.7절 Basic program nodes). 교육장 교재로 범위를 확인해야 한다.
 
