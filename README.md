@@ -1,0 +1,43 @@
+# 협동로봇(UR) 기초 — 2일 과정
+
+티치펜던트로 UR 협동로봇을 켜고, 움직이고, 프로그램을 만드는 2일 과정 자료입니다.
+과정은 10개 모듈로 나뉩니다. 모듈마다 폴더가 있고, 폴더의 README에 그 모듈에서 쓰는 슬라이드 번호, 티치펜던트 README의 절, 고칠 것이 적혀 있습니다.
+
+## 일정
+
+| 일차 | 모듈 | 준비된 자료 |
+|---|---|---|
+| 1일차 | [1. 협동로봇의 이해](Day1/01_cobot_intro/README.md) | 있음 |
+| | [2. 로봇 하드웨어의 이해](Day1/02_robot_hardware/README.md) | 있음 (UR5e로 고칠 곳 있음) |
+| | [3. 전용 소프트웨어 사용법의 이해](Day1/03_polyscope_software/README.md) | 있음 |
+| | [4. 직접교시 및 조그 기능 실습](Day1/04_jog_freedrive/README.md) | 있음 |
+| | [5. 기본명령어의 이해](Day1/05_basic_commands/README.md) | 일부 |
+| 2일차 | [6. 기본명령어 활용 실습](Day2/06_basic_commands_practice/README.md) | 있음 |
+| | [7. 고급명령어의 이해 및 활용 실습](Day2/07_advanced_commands/README.md) | 없음 (새로 만듦) |
+| | [8. 그리퍼 및 TCP 설정 실습](Day2/08_gripper_tcp/README.md) | 일부 |
+| | [9. I/O 설정](Day2/09_io_setup/README.md) | 거의 없음 |
+| | [10. 안전 및 유지보수](Day2/10_safety_maintenance/README.md) | 일부 |
+
+## 폴더 구조
+
+```
+Day1/, Day2/        모듈별 폴더. README에 쓸 자료, 고칠 것, 빠진 것을 적음
+materials/
+  robot_intro/      슬라이드 robot_intro.pptx (16장)
+  teach_pendant/    티치펜던트 실습 README (0~12절)
+  gripper_urcaps/   URCaps 설명 (6일 과정 Session2 lecture1에서 두 절만 옮긴 사본)
+  scripts/          io_control.script (6일 과정 Session1 lecture2에서 복사)
+extra/              6일 과정 자료. 이 과정에서는 쓰지 않고, 모듈 README가 강사 참고용으로만 링크함
+```
+
+## 실습 환경
+
+- 로봇: Universal Robots UR5e (교육장 장비)
+- 그리퍼, PolyScope 버전: 교육장에 확인 중
+- `materials/`의 자료는 대부분 UR3e·OnRobot 2FG7 기준으로 쓰여 있습니다. 고칠 곳은 각 모듈 README의 「고칠 것」에 적었습니다.
+
+## 자료 출처
+
+- `materials/robot_intro`, `materials/teach_pendant`: main 브랜치의 `Session0_robot_basics`를 그대로 가져왔습니다. 슬라이드 사진의 출처는 슬라이드 16장과 `image_credits.json`에 있습니다. PolyScope 화면은 Universal Robots 「UR3e 사용자 설명서」(PolyScope 5)에서 가져왔습니다. © Universal Robots A/S
+- `extra/`: 6day-course 브랜치의 6일 과정 자료를 폴더 배치 그대로 옮겨 둔 것입니다. 파일 내용은 바꾸지 않았습니다.
+- 슬라이드(.pptx)는 GitHub에서 미리 보기가 되지 않습니다. 내려받아 PowerPoint로 엽니다.
