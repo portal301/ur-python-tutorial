@@ -35,7 +35,7 @@ async def handle_client(reader, writer):
             if message == "initialize":
                 print("Received initialization request")
                 #TODO: 로봇의 초기 위치(관절값) 조정
-                p_init = [-90.000/180*pi, -100.000/180*pi, 70.000/180*pi, -60.000/180*pi, -90.000/180*pi, 0.000] # 로봇의 초기 joint state
+                p_init = [90.000/180*pi, -100.000/180*pi, 70.000/180*pi, -60.000/180*pi, -90.000/180*pi, 0.000] # 로봇의 초기 joint state
                 # p_init = [90.000/180*pi, -90.000/180*pi, 90.000/180*pi, -90.000/180*pi, -90.000/180*pi, 0.000]
                 float_string = "({})\n".format(','.join(map(str, p_init)))
                 writer.write(float_string.encode())

@@ -17,8 +17,8 @@ PORT_SECONDARY_CLIENT = 30002
 
 server_ip = PC_IP
 robot_ip = ROBOT_IP
-script_path = f"scripts/pickup_{GRIPPER}.script"   # 그리퍼 설정: python ur_config.py 2fg7 (또는 rg2ft)
-weight_path = "weights/obb/best.pt"
+script_path = f"scripts/pickup_{GRIPPER}.script"   # 그리퍼 설정: python ur_config.py rg2ft (또는 2fg7)
+weight_path = "weights/obb/weights_obb_v3_x.pt"
 obj_height = 0.045 # height offset for ring
 
 async def handle_client(reader, writer):
@@ -80,6 +80,8 @@ def get_3d_position(x, y, depth_frame, intrinsics):
 if __name__ == "__main__":
     global pos_3d
     # YOLO 모델 로딩
+    if os.path.getsize(weight_path) < 10000:      # Git LFS로 내려받지 않으면 작은 안내 파일만 있음
+        sys.exit("모델 파일이 아직 내려받아지지 않았습니다. 터미널에서 git lfs install, git lfs pull 을 실행하세요.")
     model = YOLO(weight_path)
     # 사용할 객체 이름 목록 (모델에 저장된 이름을 그대로 사용)
     objects = [model.names[i] for i in range(len(model.names))]
@@ -141,10 +143,8 @@ if __name__ == "__main__":
 
         box = box_dict[cls_id]
         print(box['xywhr'])
-        if box['xywhr'][2] < box['xywhr'][3]:
-            angle = box['xywhr'][4]
-        else:
-            angle = box['xywhr'][4] - np.pi/2
+        # 사각형은 90도마다 같은 모양이므로 가장 적게 돌리는 각도(-45~45도)를 사용
+        angle = (float(box['xywhr'][4]) + np.pi/4) % (np.pi/2) - np.pi/4
 
         cx=box['xyxy'][0] + box['xyxy'][2]
         cy=box['xyxy'][1] + box['xyxy'][3]

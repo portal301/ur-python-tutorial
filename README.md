@@ -1,3 +1,5 @@
+> **KIRO 브랜치**: 한국로봇융합연구원 교육센터 장비에 맞춘 판입니다. `main`과 다른 점은 기본 그리퍼(RG2-FT), 글자 블록 인식 모델(Git LFS 필요), 카메라 위치와 초기 자세 값, 정사각형 블록용 회전각 계산입니다.
+
 # Universal Robots Quick Tutorial 
 <div align="center">
   <img src="./readmeImages/MicheloRobotics_logo.png" alt="image" style="width:100%;">
@@ -126,17 +128,25 @@ AI를 학습하는 세션까지 진행하실 분들은 아래의 명령어로 �
 
 그리퍼를 쓰는 예제(`Session4_AI_robot/4_pick_and_place`)는 로봇에 달린 그리퍼에 맞는 스크립트를 골라서 보냅니다. 그리퍼도 **한 번만** 설정하면 됩니다.
 ```
-  python ur_config.py rg2ft
+  python ur_config.py 2fg7
 ```
 | 그리퍼 | 설정값 | 보내는 스크립트 |
 |---|---|---|
-| OnRobot 2FG7 (기본값) | `2fg7` | `scripts/gripper_example_2fg7.script`, `scripts/pickup_2fg7.script` |
-| OnRobot RG2-FT | `rg2ft` | `scripts/gripper_example_rg2ft.script`, `scripts/pickup_rg2ft.script` |
+| OnRobot 2FG7 | `2fg7` | `scripts/gripper_example_2fg7.script`, `scripts/pickup_2fg7.script` |
+| OnRobot RG2-FT (기본값) | `rg2ft` | `scripts/gripper_example_rg2ft.script`, `scripts/pickup_rg2ft.script` |
 
 - 설정한 값은 `gripper.txt`에 저장됩니다. 로봇 IP와 한 번에 설정해도 됩니다: `python ur_config.py 192.168.1.104 rg2ft`
-- 설정하지 않으면 `2fg7`을 사용합니다.
+- 설정하지 않으면 `rg2ft`를 사용합니다.
 - 스크립트 앞부분은 티치펜던트에서 내보낸 코드라서 로봇에 설치된 OnRobot URCap 버전이 다르면 동작하지 않을 수 있습니다. 그럴 때는 `Session1_ur_external_control/lecture4`의 방법으로 그 로봇에서 스크립트를 다시 내보내세요.
 - 다른 그리퍼를 추가하려면 `scripts/`에 `gripper_example_<이름>.script`, `pickup_<이름>.script`를 넣고 `ur_config.py`의 `GRIPPERS`에 이름을 추가합니다.
+
+### 큰 모델 파일 받기 (Git LFS)
+
+`Session4_AI_robot/4_pick_and_place`의 블록 인식 모델은 용량이 커서 Git LFS로 관리합니다. clone 또는 pull을 받은 뒤 아래 명령을 한 번 실행하세요. (`Download ZIP`으로는 받아지지 않을 수 있습니다)
+```
+  git lfs install
+  git lfs pull
+```
 
 ### (optional) 파이썬 가상환경 설정하기
   아나콘다 설치하러가기

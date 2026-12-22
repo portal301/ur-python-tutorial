@@ -17,7 +17,7 @@ import time
 DEFAULT_ROBOT_IP = "192.168.1.104"
 PORT_PRIMARY_CLIENT = 30001
 GRIPPERS = ("2fg7", "rg2ft")     # 그리퍼를 추가하면 scripts/ 에 이름_<그리퍼>.script 도 같이 추가
-DEFAULT_GRIPPER = "2fg7"
+DEFAULT_GRIPPER = "rg2ft"
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROBOT_IP_FILE = os.path.join(ROOT_DIR, "robot_ip.txt")

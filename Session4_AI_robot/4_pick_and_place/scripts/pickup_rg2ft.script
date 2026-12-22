@@ -3092,7 +3092,7 @@ def pickup():
     ##### settings #####
     server_ip = "192.168.1.10"
     port = 12345
-    tcp_camera = p[-0.03, -0.06, 0.03, 0.0, 0.0, 0.0]
+    tcp_camera = p[-0.0367, -0.0546, 0.0320, 0.0, 0.0, 0.0]
     tcp_gripper = p[0.0, 0.0, 0.2387, 0.0, 0.0, 0.0]   # RG2-FT
     open_width = 100.0   # [mm]
     grip_width = 20.0    # [mm] closes until it touches the object

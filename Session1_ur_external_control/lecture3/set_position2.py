@@ -50,9 +50,13 @@ async def handle_client(reader, writer):
                 print2(f"q_: {q_}", Color.GREEN)
             elif message == "req_data":
                 print("Received data request")
-                p_goal = [0.2626, -0.1777, 0.3691, 2.1936, 2.2199, -0.0141]
-                p_rel = [0.0, 0.0, -0.10, 0.0, 0.0, 0.0]
-                q_ref = [0.1232, -1.516, -1.6844, -1.4973, 1.5504, 3.2482]
+
+
+                p_goal = [-0.243, -0.606, 0.400, 2.577, 2.333, -0.751] # meter, rad 최종 목적값 (POSE값= 선형값)
+                p_rel = [0.0, 0.0, -0.1, 0.0, 0.0, 0.0] # meter, rad 오프셋 선형값 (툴좌표계 기준)
+                q_ref = [1.4486, -1.9722, 1.3614, -0.9425, -1.5708, -0.0653] # rad 첫번째 이동 값을 라디안 관절값
+
+
                 arr = p_goal + p_rel + q_ref # 18 floats
                 float_string = "({})\n".format(','.join(map(str, arr)))
                 writer.write(float_string.encode())
