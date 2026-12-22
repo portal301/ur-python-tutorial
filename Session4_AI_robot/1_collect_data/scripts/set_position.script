@@ -7,6 +7,10 @@ def set_position1():
     sleep(0.1)
     
     buf=socket_read_ascii_float(6,socket_name="socket_0", timeout=2)
+    if buf[0] != 6:   # did not get all 6 values from the PC -> do not move
+        popup("No data from PC. Robot did not move.", title = "set_position", error = True, blocking = False)
+        halt
+    end
     #p_rel = p[0,0,0.05,0,0,0]
     p_rel = p[buf[1],buf[2],buf[3],buf[4],buf[5],buf[6]]
 

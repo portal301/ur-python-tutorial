@@ -9,6 +9,10 @@ def init_pose():
     sleep(0.5)
 
     buf=socket_read_ascii_float(6,socket_name="socket_0", timeout=2)
+    if buf[0] != 6:   # did not get all 6 values from the PC -> do not move
+        popup("No data from PC. Robot did not move.", title = "init_pose", error = True, blocking = False)
+        halt
+    end
 
     popup(buf)
     p_init = [buf[1],buf[2],buf[3],buf[4],buf[5],buf[6]]

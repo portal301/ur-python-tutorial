@@ -111,6 +111,33 @@ AI를 학습하는 세션까지 진행하실 분들은 아래의 명령어로 �
 
 
 
+### 로봇 IP 설정하기
+
+로봇 IP는 **한 번만** 설정하면 모든 예제에 적용됩니다. 프로젝트 맨 위 폴더에서 아래 명령을 실행하세요. (IP는 내가 쓰는 로봇의 IP로 바꾸세요)
+```
+  python ur_config.py 192.168.1.104
+```
+- 설정한 IP는 `robot_ip.txt`에 저장됩니다. 이 파일은 git에 올라가지 않으므로 pull을 받아도 그대로 유지됩니다.
+- 설정하지 않으면 기본값 `192.168.1.104`를 사용합니다.
+- 내 PC의 IP는 자동으로 찾습니다. `.script` 파일의 `server_ip`도 로봇에 보낼 때 자동으로 바뀌므로 고치지 않아도 됩니다.
+- 지금 설정을 확인하려면 `python ur_config.py`를 실행하세요.
+
+### 그리퍼 설정하기
+
+그리퍼를 쓰는 예제(`Session4_AI_robot/4_pick_and_place`)는 로봇에 달린 그리퍼에 맞는 스크립트를 골라서 보냅니다. 그리퍼도 **한 번만** 설정하면 됩니다.
+```
+  python ur_config.py rg2ft
+```
+| 그리퍼 | 설정값 | 보내는 스크립트 |
+|---|---|---|
+| OnRobot 2FG7 (기본값) | `2fg7` | `scripts/gripper_example_2fg7.script`, `scripts/pickup_2fg7.script` |
+| OnRobot RG2-FT | `rg2ft` | `scripts/gripper_example_rg2ft.script`, `scripts/pickup_rg2ft.script` |
+
+- 설정한 값은 `gripper.txt`에 저장됩니다. 로봇 IP와 한 번에 설정해도 됩니다: `python ur_config.py 192.168.1.104 rg2ft`
+- 설정하지 않으면 `2fg7`을 사용합니다.
+- 스크립트 앞부분은 티치펜던트에서 내보낸 코드라서 로봇에 설치된 OnRobot URCap 버전이 다르면 동작하지 않을 수 있습니다. 그럴 때는 `Session1_ur_external_control/lecture4`의 방법으로 그 로봇에서 스크립트를 다시 내보내세요.
+- 다른 그리퍼를 추가하려면 `scripts/`에 `gripper_example_<이름>.script`, `pickup_<이름>.script`를 넣고 `ur_config.py`의 `GRIPPERS`에 이름을 추가합니다.
+
 ### (optional) 파이썬 가상환경 설정하기
   아나콘다 설치하러가기
 파이썬 프로젝트를 동시에 여러가지 진행할 경우 라이브러리 충돌이 발생할 수 있습니다. 가상환경은 라이브러리 저장공간을 분리하여 라이브러리 간의 충돌을 방지합니다.

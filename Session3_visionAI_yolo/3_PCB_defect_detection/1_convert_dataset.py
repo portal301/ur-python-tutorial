@@ -1,8 +1,10 @@
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))   # 어디서 실행해도 이 파일이 있는 폴더를 기준으로 동작
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import cv2
-import os
 import shutil
 import random
 import xml.etree.ElementTree as ET

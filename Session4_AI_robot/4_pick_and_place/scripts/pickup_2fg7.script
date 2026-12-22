@@ -1334,6 +1334,10 @@ def pickup():
     socket_send_line("req_data", "socket_0")
     sleep(0.1)
     buf = socket_read_ascii_float(6, socket_name = "socket_0", timeout = 2)
+    if buf[0] != 6:   # did not get all 6 values from the PC -> do not move
+        popup("No data from PC. Robot did not move.", title = "pickup", error = True, blocking = False)
+        halt
+    end
     p_tot = p[buf[1], buf[2], buf[3], 0.0, 0.0, buf[6]]
 
     textmsg("tool flange: ", get_actual_tool_flange_pose())
@@ -1355,7 +1359,7 @@ def pickup():
 
 
     #hold
-    # on_return = twofg_grip(width = 33.0, force = 50, speed = 100, external_grip = True, tool_index = 0)
+    on_return = twofg_grip(width = 33.0, force = 50, speed = 100, external_grip = True, tool_index = 0)
     textmsg("hold")
 
     #move to initial position
@@ -1371,7 +1375,7 @@ def pickup():
     p_final_ = p[p_[0], p_[1], 0.10, p_[3], p_[4], p_[5]]
     movel(p_final_, a = 1.2, v = 0.1, t = 0, r = 0)
 
-    # on_return = twofg_release(width = 70.0, speed = 100, external_release = True, tool_index = 0)
+    on_return = twofg_release(width = 70.0, speed = 100, external_release = True, tool_index = 0)
     textmsg("release")
 
     set_tcp(p[0.0, 0.0, 0.0, 0.0, 0.0, 0.0])

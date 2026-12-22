@@ -24,10 +24,22 @@
 > 참고 영상: [YouTube - 2FG7 세팅 영상](https://www.youtube.com/watch?v=OU_1vsGAWz4)  
 > 참고 링크: [Onrobot urp 다운로드 링크](https://df.onrobot.com/)
 
+#### 다른 그리퍼를 쓰는 경우
+예제는 그리퍼 설정에 따라 `scripts/` 폴더에서 맞는 스크립트를 골라 보냅니다. 설정은 프로젝트 맨 위 폴더에서 한 번만 합니다. (설정하지 않으면 2FG7)
+```
+python ur_config.py rg2ft
+```
+| 그리퍼 | 설정값 | 스크립트 | 잡기 | 놓기 |
+|---|---|---|---|---|
+| OnRobot 2FG7 | `2fg7` | `gripper_example_2fg7.script`, `pickup_2fg7.script` | `twofg_grip(width, force, speed, ...)` | `twofg_release(width, speed, ...)` |
+| OnRobot RG2-FT | `rg2ft` | `gripper_example_rg2ft.script`, `pickup_rg2ft.script` | `rg2ft_grip(좁은 폭, force, ...)` | `rg2ft_grip(넓은 폭, force, ...)` |
+
+아래 설명은 2FG7 기준입니다. RG2-FT는 잡기와 놓기를 같은 함수로 하고 폭만 다르게 줍니다. 그리퍼 길이(`tcp_gripper`)도 스크립트마다 그 그리퍼에 맞는 값이 들어 있습니다.
+
 ### 1.1 gripper 스크립트를 전송하는 파이썬
 #### 예제코드(1_grippper_example.py):
 ```python
-script_path = "scripts/gripper_example.script"
+script_path = f"scripts/gripper_example_{GRIPPER}.script"   # 2FG7이면 gripper_example_2fg7.script
 
 async def main(host='0.0.0.0', port=12345):
     server = await asyncio.start_server(handle_client, host, port)
@@ -41,10 +53,10 @@ async def main(host='0.0.0.0', port=12345):
     async with server:
         await server.serve_forever()
 ```
-본 코드에서는 서버의 역할이 크게 중요하지 않습니다. 단순하게 `gripper_example.script`를 로봇에세 보내는 역할만을 수행합니다.
+본 코드에서는 서버의 역할이 크게 중요하지 않습니다. 단순하게 `gripper_example_2fg7.script`를 로봇에세 보내는 역할만을 수행합니다.
 
 ### 1.2 gripper를 작동시키는 스크립트
-#### 예제코드(gripper_example.script):
+#### 예제코드(gripper_example_2fg7.script):
 ```python
   cnt = 0
   while (cnt < 2):
@@ -202,7 +214,7 @@ pos_3d = get_3d_position(cx, cy, depth_frame, intrinsics)
 obb 모델의 결과값은 Detection 모델과 유사하나, 추가적으로 `xywhr` 속성이 포함되어 있으며, 이는 바운딩 박스의 회전각 `r`을 포함합니다. 해당 각도를 이용하여 UR 로봇의 손목에 `r`만큼 회전하도록 명령을 내림으로서 물체와 그리퍼를 정렬시킬 수 있습니다. 회전각과 물체의 중심좌표를 `handle_client()`에서 로봇으로 전달합니다.
 
 ### 3.2 그리퍼의 `pose`를 받아와서 Pick and Place 작동하는 스크립트
-#### 예제코드(pickup.script):
+#### 예제코드(pickup_2fg7.script):
 ```python
     #######################
     # request pose_add data
