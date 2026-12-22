@@ -1,11 +1,16 @@
+import os, sys
+os.chdir(os.path.dirname(os.path.abspath(__file__)))   # 어디서 실행해도 이 파일이 있는 폴더를 기준으로 동작
+sys.path.append(os.path.abspath("../.."))                 # 맨 위 폴더의 ur_config.py 사용
+from ur_config import PC_IP, ROBOT_IP, sendScriptFile
+
 import asyncio
 import socket
 
 PORT_PRIMARY_CLIENT = 30001
 PORT_SECONDARY_CLIENT = 30002
 
-server_ip = "192.168.0.77"
-robot_ip = "192.168.0.31"
+server_ip = PC_IP
+robot_ip = ROBOT_IP
 script_path = "scripts/hellosocket.script"
 
 async def handle_client(reader, writer):
@@ -22,6 +27,8 @@ async def handle_client(reader, writer):
             await writer.drain()
     except asyncio.CancelledError:
         pass
+    except ConnectionResetError:
+        pass    # 로봇이 먼저 연결을 끊은 경우 (정상)
     finally:
         print(f"Connection with {addr} closed")
         writer.close()
@@ -37,22 +44,6 @@ async def main(host='127.0.0.1', port=12345):
 
     async with server:
         await server.serve_forever()
-
-
-def getScriptFromPath(script_path):
-    with open(script_path, 'r') as file:
-        script = file.read()
-    return script
-
-def sendScript(robot_url, script, port=PORT_PRIMARY_CLIENT):
-    socketClient = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    socketClient.connect((robot_url, port))
-    socketClient.send((script + "\n").encode())
-    socketClient.close()
-
-def sendScriptFile(robot_url, script_path, port=PORT_PRIMARY_CLIENT):
-    script = getScriptFromPath(script_path)
-    sendScript(robot_url, script, port)
 
 if __name__ == "__main__":
     try:
