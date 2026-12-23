@@ -6,7 +6,9 @@
 - [Lecture 4: Pick and Place](#lecture-4-pick-and-place)
 	- [목차](#목차)
 	- [1. gripper 연습해보기](#1-gripper-연습해보기)
-		- [1.1 그리퍼를 여닫는 스크립트 (Day2 복습)](#11-그리퍼를-여닫는-스크립트-day2-복습)
+		- [1.1 로봇 IP와 그리퍼 설정 (한 번만)](#11-로봇-ip와-그리퍼-설정-한-번만)
+		- [1.2 모델 파일 받기 (Git LFS)](#12-모델-파일-받기-git-lfs)
+		- [1.3 그리퍼를 여닫는 스크립트 (Day2 복습)](#13-그리퍼를-여닫는-스크립트-day2-복습)
 	- [2. 물체 Detect 후 중앙 이동](#2-물체-detect-후-중앙-이동)
 	- [3. OBB 모델로 그리퍼와 물체 정렬 및 집기](#3-obb-모델로-그리퍼와-물체-정렬-및-집기)
 		- [3.1 OBB 모델로 물체의 회전각과 중심의 3D 좌표를 전송하는 파이썬](#31-obb-모델로-물체의-회전각과-중심의-3d-좌표를-전송하는-파이썬)
@@ -22,7 +24,37 @@
 
 > 그리퍼 연습은 Day2 그리퍼 스크립트를 복사해 둔 [`scripts/gripper_open_close.script`](../scripts/gripper_open_close.script)를 사용합니다.
 
-### 1.1 그리퍼를 여닫는 스크립트 (Day2 복습)
+### 1.1 로봇 IP와 그리퍼 설정 (한 번만)
+이 폴더의 예제는 [`extra/ur_config.py`](../../ur_config.py)에서 로봇 IP와 그리퍼를 읽습니다. `extra` 폴더에서 한 번만 실행하면 됩니다. (IP는 쓰는 로봇의 IP로 바꾸세요)
+```
+cd extra
+python ur_config.py 192.168.1.104 rg2ft
+```
+- 설정한 값은 `extra/robot_ip.txt`, `extra/gripper.txt`에 저장됩니다. 이 두 파일은 git에 올라가지 않습니다.
+- 설정하지 않으면 로봇 IP `192.168.1.104`, 그리퍼 `rg2ft`(교육장 장비)를 씁니다.
+- 내 PC의 IP는 자동으로 찾습니다. `.script` 파일의 `server_ip`도 로봇에 보낼 때 자동으로 바뀌므로 고치지 않아도 됩니다.
+- 지금 설정을 확인하려면 `python ur_config.py`를 실행하세요.
+
+예제는 그리퍼 설정에 따라 `scripts/` 폴더에서 맞는 스크립트를 골라 보냅니다.
+
+| 그리퍼 | 설정값 | 스크립트 | 잡기 | 놓기 |
+|---|---|---|---|---|
+| OnRobot RG2-FT (기본값) | `rg2ft` | `gripper_example_rg2ft.script`, `pickup_rg2ft.script` | `rg2ft_grip(좁은 폭, force, ...)` | `rg2ft_grip(넓은 폭, force, ...)` |
+| OnRobot 2FG7 | `2fg7` | `gripper_example_2fg7.script`, `pickup_2fg7.script` | `twofg_grip(width, force, speed, ...)` | `twofg_release(width, speed, ...)` |
+
+- 그리퍼 길이(`tcp_gripper`)와 카메라 위치(`tcp_camera`)는 스크립트마다 그 그리퍼에 맞는 값이 들어 있습니다. RG2-FT 스크립트의 `tcp_camera`는 교육장에서 잰 값입니다.
+- 스크립트 앞부분은 티치펜던트에서 내보낸 코드라서 로봇에 설치된 OnRobot URCap 버전이 다르면 동작하지 않을 수 있습니다. 그럴 때는 Day2 [Lecture 1](../../Session2_gripper_urcaps/lecture1/README.md)의 방법으로 그 로봇에서 스크립트를 다시 내보내세요.
+- 그리퍼가 열리고 닫히는지 먼저 보려면 `python 1_gripper_example.py`를 실행합니다. 로봇 팔은 움직이지 않고 그리퍼만 두 번 닫았다 엽니다(RG2-FT 기준).
+
+### 1.2 모델 파일 받기 (Git LFS)
+OBB 모델 `weights/obb/weights_obb_v3_x.pt`(글자 블록, 약 118 MB)는 용량이 커서 Git LFS로 관리합니다. clone 또는 pull을 받은 뒤 아래 명령을 한 번 실행하세요. (`Download ZIP`으로는 받아지지 않을 수 있습니다)
+```
+git lfs install
+git lfs pull
+```
+받지 않은 상태로 `4_pickup_obb.py`를 실행하면 이 명령을 실행하라는 안내를 띄우고 멈춥니다. Detection 모델 `weights/detection/best.pt`는 LFS 없이 바로 받아집니다.
+
+### 1.3 그리퍼를 여닫는 스크립트 (Day2 복습)
 #### 예제코드(Day2 gripper_open_close.script 본문):
 ```python
   rg2ft_grip(100.0, 40.0, tool_index=0, blocking=True, depth_comp=False, popupmsg=True)    # 열기 (폭 100mm)
@@ -42,7 +74,9 @@ URCaps로 만든 스크립트는 본문 앞에 **그리퍼 설정과 함수 정�
 ## 2. 물체 Detect 후 중앙 이동
 여러 물체 중 원하는 물체의 중심 위로 로봇을 보내는 과정입니다. Day4 4단계 [`practice/4_yolo_move.py`](../../Session4_visionAI_yolo/practice/4_yolo_move.py)와 같은 동작이라 여기서는 다시 다루지 않습니다.
 
-> 원본 예제 `2_pose_init.py`(초기 위치로 이동)와 `3_move_to_obj_center.py`(Detection 모델로 물체 중심 위로 이동)는 이 폴더에 그대로 있습니다.
+> 원본 예제 `2_pose_init.py`(초기 위치로 이동)와 `3_move_to_obj_center.py`(Detection 모델로 물체 중심 위로 이동)는 이 폴더에 그대로 있습니다. 초기 자세는 교육장 로봇에 맞춰 첫 관절이 +90°이고, `move_to_obj_center.script`의 카메라 위치(`tcp_camera`)는 교육장에서 잰 값입니다.
+
+> PC에서 값을 받지 못하면(`buf[0] != 6`) 로봇은 움직이지 않고 팝업을 띄운 뒤 멈춥니다. `pose_init.script`, `move_to_obj_center.script`, `pickup_<그리퍼>.script`에 모두 들어 있습니다.
 
 ## 3. OBB 모델로 그리퍼와 물체 정렬 및 집기
 원하는 물체의 중심 위로 이동한 후 OBB 모델을 사용하여 물체의 회전각을 구합니다. 물체의 중심 3D 좌표와 회전각을 함께 전달하여 그리퍼의 `pose`를 전달합니다. 로봇은 `pose`를 받아와서 이동한 후 그리퍼를 이용하여 물체를 잡고 지정된 위치에 가져다 놓습니다.
@@ -54,10 +88,8 @@ URCaps로 만든 스크립트는 본문 앞에 **그리퍼 설정과 함수 정�
 ```Python
 box = box_dict[cls_id]
 print(box['xywhr'])
-if box['xywhr'][2] < box['xywhr'][3]:
-	angle = box['xywhr'][4]
-else:
-	angle = box['xywhr'][4] - np.pi/2
+# 사각형은 90도마다 같은 모양이므로 가장 적게 돌리는 각도(-45~45도)를 사용
+angle = (float(box['xywhr'][4]) + np.pi/4) % (np.pi/2) - np.pi/4
 
 cx=box['xyxy'][0] + box['xyxy'][2]
 cy=box['xyxy'][1] + box['xyxy'][3]
@@ -71,9 +103,11 @@ pos_3d = get_3d_position(cx, cy, depth_frame, intrinsics)
 
 obb 모델의 결과값은 Detection 모델과 유사하나, 추가적으로 `xywhr` 속성이 포함되어 있으며, 이는 바운딩 박스의 회전각 `r`을 포함합니다. 해당 각도를 이용하여 UR 로봇의 손목에 `r`만큼 회전하도록 명령을 내림으로서 물체와 그리퍼를 정렬시킬 수 있습니다. 회전각과 물체의 중심좌표를 `handle_client()`에서 로봇으로 전달합니다.
 
+정사각형 블록은 90°를 돌려도 모양이 같습니다. 그래서 위 코드는 `r`을 -45°~45° 범위로 바꿔, 손목을 가장 적게 돌리는 각도를 씁니다. 모델은 글자 블록을 학습한 `weights/obb/weights_obb_v3_x.pt`입니다.
+
 ### 3.2 그리퍼의 `pose`를 받아와서 Pick and Place 작동하는 스크립트
-#### 예제코드(pickup.script):
-> 아래 코드는 원본 장비(OnRobot 2FG7) 기준입니다. RG2-FT에서는 `twofg_grip`/`twofg_release` 대신 `rg2ft_grip(폭, 힘, ...)`을 씁니다. RG2-FT로 집고 놓는 전체 흐름은 아래 실습 3을 참고합니다.
+#### 예제코드(pickup_2fg7.script):
+> 아래 코드는 OnRobot 2FG7 판(`pickup_2fg7.script`)입니다. 교육장 장비인 RG2-FT 판은 `pickup_rg2ft.script`이고, `4_pickup_obb.py`가 그리퍼 설정(기본값 `rg2ft`)에 따라 둘 중 하나를 보냅니다. RG2-FT 판은 `twofg_grip`/`twofg_release` 대신 `rg2ft_grip(폭, 힘, ...)` 하나로 폭만 바꿔 잡고 놓습니다.
 
 ```python
     #######################
@@ -82,6 +116,10 @@ obb 모델의 결과값은 Detection 모델과 유사하나, 추가적으로 `xy
     socket_send_line("req_data", "socket_0")
     sleep(0.1)
     buf = socket_read_ascii_float(6, socket_name = "socket_0", timeout = 2)
+    if buf[0] != 6:   # did not get all 6 values from the PC -> do not move
+        popup("No data from PC. Robot did not move.", title = "pickup", error = True, blocking = False)
+        halt
+    end
     p_tot = p[buf[1], buf[2], buf[3], 0.0, 0.0, buf[6]]
 
     textmsg("tool flange: ", get_actual_tool_flange_pose())
@@ -131,6 +169,7 @@ obb 모델의 결과값은 Detection 모델과 유사하나, 추가적으로 `xy
 1. **좌표 수신 (카메라 기준 상대 pose)**
    - `socket_send_line("req_data", "socket_0")`로 외부에 pose 데이터 요청
    - `socket_read_ascii_float(6, ...)`로 6개의 float 데이터 수신 (`buf`)
+   - 6개를 다 받지 못하면(`buf[0] != 6`) 팝업을 띄우고 멈춤 → 받은 값이 없을 때 로봇이 엉뚱한 자리로 가지 않음
    - `p_tot = p[buf[1], buf[2], buf[3], 0.0, 0.0, buf[6]]`  
      → X, Y, Z, RZ 정보를 활용해 **카메라 TCP 기준 상대 pose** 구성
 

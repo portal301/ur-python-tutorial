@@ -1,1 +1,5 @@
 __pycache__/
+
+# ur_config.py 가 PC마다 만드는 설정 파일
+robot_ip.txt
+gripper.txt

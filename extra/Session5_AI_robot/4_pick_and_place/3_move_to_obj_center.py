@@ -1,3 +1,8 @@
+import os, sys
+os.chdir(os.path.dirname(os.path.abspath(__file__)))   # 어디서 실행해도 이 파일이 있는 폴더를 기준으로 동작
+sys.path.append(os.path.abspath("../.."))                 # 맨 위 폴더의 ur_config.py 사용
+from ur_config import PC_IP, ROBOT_IP, sendScriptFile
+
 import pyrealsense2 as rs
 import numpy as np
 import cv2
@@ -24,8 +29,8 @@ def print2(str, color=Color.YELLOW):
 PORT_PRIMARY_CLIENT = 30001
 PORT_SECONDARY_CLIENT = 30002
 
-server_ip = "192.168.0.87"
-robot_ip = "192.168.1.104"
+server_ip = PC_IP
+robot_ip = ROBOT_IP
 script_path = "scripts/move_to_obj_center.script"
 weight_path = "weights/detection/best.pt"
 
@@ -71,25 +76,6 @@ async def main(host='0.0.0.0', port=12345):
     async with server:
         await server.serve_forever()
 
-def getScriptFromPath(script_path):
-    with open(script_path, 'r') as file:
-        script = file.read()
-    return script
-
-def sendScript(robot_url, script, port=PORT_PRIMARY_CLIENT):
-    socketClient = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    socketClient.connect((robot_url, port))
-    socketClient.send((script + "\n").encode())
-    socketClient.close()
-
-def sendScriptFile(robot_url, script_path, port=PORT_PRIMARY_CLIENT):
-    script = getScriptFromPath(script_path)
-    sendScript(robot_url, script, port)
-
-
-# 사용할 객체 이름 목록
-objects = ['circle', 'ring', 'square', 'rectangle', 'hexagon', 'oval']
-
 def get_3d_position(x, y, depth_frame, intrinsics):
     depth = depth_frame.get_distance(x, y)
     if depth == 0:
@@ -101,6 +87,8 @@ if __name__ == "__main__":
     global pos_3d
     # YOLO 모델 로딩
     model = YOLO(weight_path)
+    # 사용할 객체 이름 목록 (모델에 저장된 이름을 그대로 사용)
+    objects = [model.names[i] for i in range(len(model.names))]
 
     # RealSense 파이프라인 설정
     pipeline = rs.pipeline()
@@ -141,17 +129,19 @@ if __name__ == "__main__":
         # 사용자 입력
         print("감지된 클래스 목록:")
         for i in box_dict:
-            print(f"- {objects[i]}")
+            print(f"- {objects[i]} ({float(box_dict[i].conf[0]):.2f})")
+        names_lower = [name.lower() for name in objects]   # 대소문자 구분 없이 비교
         target_name = input("찾고자 하는 객체 이름을 입력하세요: ").strip().lower()
 
-        while target_name not in objects:
+        while target_name not in names_lower:
             print("지원되지 않는 객체입니다.")
             target_name = input("찾고자 하는 객체 이름을 입력하세요: ").strip().lower()
             
-        cls_id = objects.index(target_name)
+        cls_id = names_lower.index(target_name)
 
         if cls_id not in box_dict:
             print(f"{target_name} 감지되지 않음.")
+            sys.exit()
 
         box = box_dict[cls_id]
         x1, y1, x2, y2 = map(int, box.xyxy[0])
@@ -165,6 +155,7 @@ if __name__ == "__main__":
 
         if pos_3d is None:
             print("해당 위치의 Depth 정보 없음.")
+            sys.exit()
         else:
             print(f"{target_name} 중심의 3D 위치 (X, Y, Z): {np.round(pos_3d, 4)} [m]")
 

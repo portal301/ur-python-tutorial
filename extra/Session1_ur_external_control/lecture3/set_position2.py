@@ -23,9 +23,9 @@ async def handle_client(reader, writer):
 
             if message == "req_data":
                 print("Received data request")
-                p_goal = [0.2626, -0.1777, 0.3691, 2.1936, 2.2199, -0.0141]
+                p_goal = [-0.243, -0.606, 0.400, 2.577, 2.333, -0.751]   # 교육장 로봇에 맞춘 목표 자세 (meter, rad)
                 p_rel = [0.0, 0.0, 0.10, 0.0, 0.0, 0.0]     # 목표에서 10cm 위 (베이스 기준)
-                q_ref = [0.1232, -1.516, -1.6844, -1.4973, 1.5504, 3.2482]
+                q_ref = [1.4486, -1.9722, 1.3614, -0.9425, -1.5708, -0.0653]   # 교육장 로봇에서 처음 가는 관절값 (rad)
                 arr = p_goal + p_rel + q_ref # 18 floats
                 float_string = "({})".format(','.join(map(str, arr)))
                 writer.write(float_string.encode())
