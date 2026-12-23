@@ -11,6 +11,12 @@
   - 11: 조인트와 포즈, TCP
   - 12: 값이 6개인 이유 (6자유도)
 
+## 도전 과제
+
+[Practice](../../Practice/README.md) 가운데 이 모듈에 이어지는 실습:
+
+- [2. 특이점에서 로봇이 무거워지고 멈춘다](../../Practice/02_singularity/README.md): 프리드라이브로 특이점 가까이 밀어 보기
+
 ## 정할 것
 
 - 프리드라이브 순서: README 5절은 「반드시 로봇을 먼저 잡고 나서 버튼을 누릅니다」라고 가르친다. PolyScope 5.19 Software Handbook 1.4절 Freedrive의 NOTICE는 「Do not enable Freedrive while you are pushing or touching the robot.」이다. 두 문장이 반대로 읽히므로 가르칠 순서를 정해야 한다.

@@ -18,10 +18,13 @@
 | | [9. I/O 설정](Day2/09_io_setup/README.md) | 거의 없음 |
 | | [10. 안전 및 유지보수](Day2/10_safety_maintenance/README.md) | 일부 |
 
+모듈 실습을 빨리 끝낸 학생에게 줄 도전 과제 8개는 [Practice](Practice/README.md)에 있습니다. 설정 값을 틀리게 넣거나 바꾸면 로봇이 어떻게 움직이는지 직접 보는 실습입니다.
+
 ## 폴더 구조
 
 ```
 Day1/, Day2/        모듈별 폴더. README에 쓸 자료, 고칠 것, 빠진 것을 적음
+Practice/           모듈 실습 다음에 쓰는 도전 과제 실습 8개 (강사용 README)
 materials/
   robot_intro/      슬라이드 robot_intro.pptx (16장)
   teach_pendant/    티치펜던트 실습 README (0~12절)

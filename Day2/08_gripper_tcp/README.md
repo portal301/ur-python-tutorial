@@ -11,6 +11,14 @@
   - [URCaps](../../materials/gripper_urcaps/README.md#urcaps)
   - [URCaps 파일을 로봇에서 불러오는 방법](../../materials/gripper_urcaps/README.md#urcaps-파일을-로봇에서-불러오는-방법)
 
+## 도전 과제
+
+[Practice](../../Practice/README.md) 가운데 이 모듈에 이어지는 실습:
+
+- [1. TCP를 틀리게 넣으면 펜 끝이 원을 그린다](../../Practice/01_tcp_check/README.md): 아래 「빠진 것」의 TCP 설정 실습으로 쓸 수 있다
+- [3. 페이로드를 틀리게 넣으면](../../Practice/03_payload/README.md) (강사 시연)
+- [8. AI가 모양을 찾고 로봇이 집기](../../Practice/08_ai_pick/README.md): 이 모듈 다음, 2일차 마지막 강사 시연
+
 ## 강사 참고
 
 6일 과정 `pick_and_place.script` 앞부분에는 로봇에서 내보낸 설치 탭 값이 들어 있다. 설치 탭에 어떤 값이 들어가는지 볼 때 쓴다.
