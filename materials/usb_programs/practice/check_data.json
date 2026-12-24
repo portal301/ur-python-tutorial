@@ -1,0 +1,527 @@
+{
+ "1": {
+  "name": "1_go_home_practice",
+  "items": [
+   "def go_home():",
+   "  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   {
+    "mark": "①",
+    "re": "movej\\(home,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      1.0
+     ],
+     [
+      0.1,
+      0.5
+     ]
+    ],
+    "hint": "movej(home, a=1.0, v=0.5)처럼 쓰기. 속도는 0.1 ~ 0.5"
+   },
+   "end",
+   "go_home()"
+  ],
+  "script": "# 연습 1: 시작 자세로 이동\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰기\n\ndef go_home():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]   # 관절 6개의 각도\n  # ① home으로 이동. movej(도착 자세, a=가속도, v=속도)\n  #    가속도 1.0, 속도 0.1 ~ 0.5\n\nend\n\ngo_home()\n",
+  "py": "# 연습 1: 시작 자세로 이동\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰고, 저장한 뒤 실행 버튼(▶)\nfrom send_practice import check_and_send\n\nscript = \"\"\"\ndef go_home():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]   # 관절 6개의 각도\n  # ① home으로 이동. movej(도착 자세, a=가속도, v=속도)\n  #    가속도 1.0, 속도 0.1 ~ 0.5\n\nend\n\ngo_home()\n\"\"\"\n\ncheck_and_send(1, script)\n"
+ },
+ "2": {
+  "name": "2_singularity_practice",
+  "items": [
+   "def singularity_elbow():",
+   "  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   {
+    "mark": "①",
+    "re": "movej\\(home,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      1.0
+     ],
+     [
+      0.1,
+      0.6
+     ]
+    ],
+    "hint": "movej(home, a=1.0, v=0.6)처럼 쓰기"
+   },
+   "  sleep(1.0)",
+   "  p0 = get_forward_kin(home)",
+   "  r = sqrt(p0[0]*p0[0] + p0[1]*p0[1])",
+   "  far = p[p0[0] + p0[0]/r, p0[1] + p0[1]/r, p0[2], p0[3], p0[4], p0[5]]",
+   {
+    "mark": "②",
+    "re": "movel\\(far,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.3
+     ],
+     [
+      0.02,
+      0.05
+     ]
+    ],
+    "hint": "movel(far, a=0.3, v=0.05). 속도는 0.05 이하"
+   },
+   "end",
+   "singularity_elbow()"
+  ],
+  "script": "# 연습 2: 팔을 펴서 특이점에서 멈추기\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰기\n\ndef singularity_elbow():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  # ① home으로 이동. movej 사용\n  #    가속도 1.0, 속도 0.1 ~ 0.6\n\n  sleep(1.0)\n  p0 = get_forward_kin(home)   # home일 때 툴 끝점의 위치\n  r = sqrt(p0[0]*p0[0] + p0[1]*p0[1])   # 베이스에서 툴 끝점까지의 거리\n  # far: 같은 높이에서 바깥쪽으로 1 m 떨어진 위치. 로봇 팔이 닿지 않는 곳\n  far = p[p0[0] + p0[0]/r, p0[1] + p0[1]/r, p0[2], p0[3], p0[4], p0[5]]\n  # ② far를 향해 직선으로 이동. movel 사용\n  #    가속도 0.3, 속도 0.05\n\nend\n\nsingularity_elbow()\n",
+  "py": "# 연습 2: 팔을 펴서 특이점에서 멈추기\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰고, 저장한 뒤 실행 버튼(▶)\nfrom send_practice import check_and_send\n\nscript = \"\"\"\ndef singularity_elbow():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  # ① home으로 이동. movej 사용\n  #    가속도 1.0, 속도 0.1 ~ 0.6\n\n  sleep(1.0)\n  p0 = get_forward_kin(home)   # home일 때 툴 끝점의 위치\n  r = sqrt(p0[0]*p0[0] + p0[1]*p0[1])   # 베이스에서 툴 끝점까지의 거리\n  # far: 같은 높이에서 바깥쪽으로 1 m 떨어진 위치. 로봇 팔이 닿지 않는 곳\n  far = p[p0[0] + p0[0]/r, p0[1] + p0[1]/r, p0[2], p0[3], p0[4], p0[5]]\n  # ② far를 향해 직선으로 이동. movel 사용\n  #    가속도 0.3, 속도 0.05\n\nend\n\nsingularity_elbow()\n\"\"\"\n\ncheck_and_send(2, script)\n"
+ },
+ "3": {
+  "name": "3_path_compare_practice",
+  "items": [
+   "def path_compare():",
+   "  qA = [d2r(-45), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   "  qB = [d2r(45), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   "  pA = get_forward_kin(qA)",
+   "  pB = get_forward_kin(qB)",
+   "  movej(qA, a=1.0, v=0.6)",
+   "  sleep(1.0)",
+   "  i = 0",
+   "  while (i < 2):",
+   {
+    "mark": "①",
+    "re": "movej\\(qB,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      1.0
+     ],
+     [
+      0.1,
+      0.6
+     ]
+    ],
+    "hint": "movej(qB, a=1.0, v=0.6)처럼 쓰기"
+   },
+   "    sleep(1.0)",
+   {
+    "mark": "②",
+    "re": "movej\\(qA,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      1.0
+     ],
+     [
+      0.1,
+      0.6
+     ]
+    ],
+    "hint": "①과 같은 모양. 도착 자세만 qA"
+   },
+   "    sleep(1.0)",
+   {
+    "mark": "③",
+    "re": "movel\\(pB,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.2
+     ]
+    ],
+    "hint": "movel(pB, a=0.5, v=0.2)처럼 쓰기"
+   },
+   "    sleep(1.0)",
+   {
+    "mark": "④",
+    "re": "movel\\(pA,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.2
+     ]
+    ],
+    "hint": "③과 같은 모양. 도착 위치만 pA"
+   },
+   "    sleep(1.0)",
+   "    i = i + 1",
+   "  end",
+   "end",
+   "path_compare()"
+  ],
+  "script": "# 연습 3: 같은 두 점을 다른 경로로 왕복\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰기\n\ndef path_compare():\n  # A와 B는 Base 각도만 다름 (-45도, 45도)\n  qA = [d2r(-45), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  qB = [d2r(45), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  pA = get_forward_kin(qA)   # 관절 각도를 툴 끝점의 위치로 바꿈\n  pB = get_forward_kin(qB)\n  movej(qA, a=1.0, v=0.6)\n  sleep(1.0)\n  i = 0\n  while (i < 2):\n    # ① movej로 qB까지 이동. 속도 0.1 ~ 0.6\n\n    sleep(1.0)\n    # ② movej로 qA까지 되돌아오기\n\n    sleep(1.0)\n    # ③ movel로 pB까지 이동. 속도 0.05 ~ 0.2\n\n    sleep(1.0)\n    # ④ movel로 pA까지 되돌아오기\n\n    sleep(1.0)\n    i = i + 1\n  end\nend\n\npath_compare()\n",
+  "py": "# 연습 3: 같은 두 점을 다른 경로로 왕복\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰고, 저장한 뒤 실행 버튼(▶)\nfrom send_practice import check_and_send\n\nscript = \"\"\"\ndef path_compare():\n  # A와 B는 Base 각도만 다름 (-45도, 45도)\n  qA = [d2r(-45), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  qB = [d2r(45), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  pA = get_forward_kin(qA)   # 관절 각도를 툴 끝점의 위치로 바꿈\n  pB = get_forward_kin(qB)\n  movej(qA, a=1.0, v=0.6)\n  sleep(1.0)\n  i = 0\n  while (i < 2):\n    # ① movej로 qB까지 이동. 속도 0.1 ~ 0.6\n\n    sleep(1.0)\n    # ② movej로 qA까지 되돌아오기\n\n    sleep(1.0)\n    # ③ movel로 pB까지 이동. 속도 0.05 ~ 0.2\n\n    sleep(1.0)\n    # ④ movel로 pA까지 되돌아오기\n\n    sleep(1.0)\n    i = i + 1\n  end\nend\n\npath_compare()\n\"\"\"\n\ncheck_and_send(3, script)\n"
+ },
+ "4": {
+  "name": "4_fixed_tip_practice",
+  "items": [
+   "def fixed_tip():",
+   "  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   "  movej(home, a=1.0, v=0.6)",
+   "  sleep(1.0)",
+   "  p0 = get_target_tcp_pose()",
+   {
+    "mark": "①",
+    "re": "tilt=(-?\\d*\\.?\\d+)",
+    "range": [
+     [
+      10,
+      25
+     ]
+    ],
+    "hint": "tilt = 20처럼 쓰기. 10 ~ 25"
+   },
+   "  total = 16.0",
+   "  t = 0.0",
+   "  while (t < total):",
+   "    amp = d2r(tilt)",
+   "    if (t < 2.0):",
+   "      amp = d2r(tilt) * (1 - cos(t/2.0*3.141593))/2",
+   "    elif (t > total - 2.0):",
+   "      amp = d2r(tilt) * (1 - cos((total - t)/2.0*3.141593))/2",
+   "    end",
+   "    w = 2*3.141593*t/6.0",
+   "    rx = amp*cos(w)",
+   "    ry = amp*sin(w)",
+   {
+    "mark": "②",
+    "re": "pt=pose_trans\\(p0,p\\[0,0,0,rx,ry,0\\]\\)",
+    "range": [],
+    "hint": "pt = pose_trans(p0, p[0, 0, 0, rx, ry, 0])"
+   },
+   "    servoj(get_inverse_kin(pt, get_target_joint_positions()), t=0.008, lookahead_time=0.1, gain=300)",
+   {
+    "mark": "③",
+    "re": "t=(?:t\\+0?\\.008|0?\\.008\\+t)",
+    "range": [],
+    "hint": "t = t + 0.008"
+   },
+   "  end",
+   "  stopj(1.0)",
+   "  movej(home, a=1.0, v=0.4)",
+   "end",
+   "fixed_tip()"
+  ],
+  "script": "# 연습 4: 툴 끝점은 그대로, 팔만 기울이기\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰기\n\ndef fixed_tip():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  movej(home, a=1.0, v=0.6)\n  sleep(1.0)\n  p0 = get_target_tcp_pose()   # 지금 툴 끝점의 위치와 방향\n  # ① 기울이는 각도 tilt 정하기. 10 ~ 25\n\n  total = 16.0   # 움직이는 시간(초)\n  t = 0.0\n  while (t < total):\n    amp = d2r(tilt)\n    if (t < 2.0):   # 처음 2초는 천천히 기울임\n      amp = d2r(tilt) * (1 - cos(t/2.0*3.141593))/2\n    elif (t > total - 2.0):   # 마지막 2초는 천천히 되돌림\n      amp = d2r(tilt) * (1 - cos((total - t)/2.0*3.141593))/2\n    end\n    w = 2*3.141593*t/6.0   # 6초에 한 바퀴 도는 각도\n    rx = amp*cos(w)\n    ry = amp*sin(w)\n    # ② 다음 위치 pt 만들기\n    #    pt = pose_trans(p0, p[X, Y, Z, 방향 세 개])\n    #    위치 X, Y, Z는 0, 방향은 rx, ry, 0\n\n    servoj(get_inverse_kin(pt, get_target_joint_positions()), t=0.008, lookahead_time=0.1, gain=300)\n    # ③ 시간 t를 0.008초 늘리기\n\n  end\n  stopj(1.0)\n  movej(home, a=1.0, v=0.4)\nend\n\nfixed_tip()\n",
+  "py": "# 연습 4: 툴 끝점은 그대로, 팔만 기울이기\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰고, 저장한 뒤 실행 버튼(▶)\nfrom send_practice import check_and_send\n\nscript = \"\"\"\ndef fixed_tip():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  movej(home, a=1.0, v=0.6)\n  sleep(1.0)\n  p0 = get_target_tcp_pose()   # 지금 툴 끝점의 위치와 방향\n  # ① 기울이는 각도 tilt 정하기. 10 ~ 25\n\n  total = 16.0   # 움직이는 시간(초)\n  t = 0.0\n  while (t < total):\n    amp = d2r(tilt)\n    if (t < 2.0):   # 처음 2초는 천천히 기울임\n      amp = d2r(tilt) * (1 - cos(t/2.0*3.141593))/2\n    elif (t > total - 2.0):   # 마지막 2초는 천천히 되돌림\n      amp = d2r(tilt) * (1 - cos((total - t)/2.0*3.141593))/2\n    end\n    w = 2*3.141593*t/6.0   # 6초에 한 바퀴 도는 각도\n    rx = amp*cos(w)\n    ry = amp*sin(w)\n    # ② 다음 위치 pt 만들기\n    #    pt = pose_trans(p0, p[X, Y, Z, 방향 세 개])\n    #    위치 X, Y, Z는 0, 방향은 rx, ry, 0\n\n    servoj(get_inverse_kin(pt, get_target_joint_positions()), t=0.008, lookahead_time=0.1, gain=300)\n    # ③ 시간 t를 0.008초 늘리기\n\n  end\n  stopj(1.0)\n  movej(home, a=1.0, v=0.4)\nend\n\nfixed_tip()\n\"\"\"\n\ncheck_and_send(4, script)\n"
+ },
+ "5": {
+  "name": "5_heart_practice",
+  "items": [
+   "def heart():",
+   "  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   "  movej(home, a=1.0, v=0.6)",
+   "  sleep(1.0)",
+   "  p0 = get_target_tcp_pose()",
+   {
+    "mark": "①",
+    "re": "k=(-?\\d*\\.?\\d+)",
+    "range": [
+     [
+      0.003,
+      0.005
+     ]
+    ],
+    "hint": "k = 0.004처럼 쓰기. 0.003 ~ 0.005"
+   },
+   "  total = 10.0",
+   "  t = 0.0",
+   "  while (t <= total):",
+   "    u = 2*3.141593*(1 - cos(3.141593*t/total))",
+   "    s = sin(u)",
+   {
+    "mark": "②",
+    "re": "dx=(?=.*k)(?=.*16)(?=.*s.*s.*s)(?:(?:k|16|s)\\*){4}(?:k|16|s)",
+    "range": [],
+    "hint": "dx = k*16*s*s*s"
+   },
+   "    dy = k*(13*cos(u) - 5*cos(2*u) - 2*cos(3*u) - cos(4*u) - 5)",
+   {
+    "mark": "③",
+    "re": "pt=pose_trans\\(p0,p\\[dx,dy,0,0,0,0\\]\\)",
+    "range": [],
+    "hint": "pt = pose_trans(p0, p[dx, dy, 0, 0, 0, 0])"
+   },
+   "    servoj(get_inverse_kin(pt, get_target_joint_positions()), t=0.008, lookahead_time=0.1, gain=300)",
+   {
+    "mark": "④",
+    "re": "t=(?:t\\+0?\\.008|0?\\.008\\+t)",
+    "range": [],
+    "hint": "t = t + 0.008"
+   },
+   "  end",
+   "  stopj(1.0)",
+   "  movej(home, a=1.0, v=0.4)",
+   "end",
+   "heart()"
+  ],
+  "script": "# 연습 5: 툴 끝점으로 하트 그리기\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰기\n\ndef heart():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  movej(home, a=1.0, v=0.6)\n  sleep(1.0)\n  p0 = get_target_tcp_pose()   # 지금 툴 끝점의 위치와 방향\n  # ① 하트 크기 k 정하기. 0.003 ~ 0.005\n\n  total = 10.0   # 그리는 시간(초). 10 ~ 20\n  t = 0.0\n  while (t <= total):\n    u = 2*3.141593*(1 - cos(3.141593*t/total))   # 0부터 두 바퀴까지 커지는 각도\n    s = sin(u)\n    # ② 가로 이동량 dx 계산하기\n    #    k, 16, s, s, s를 모두 곱하기. 곱하기는 *\n\n    dy = k*(13*cos(u) - 5*cos(2*u) - 2*cos(3*u) - cos(4*u) - 5)   # 세로 이동량\n    # ③ 다음 위치 pt 만들기\n    #    pt = pose_trans(p0, p[가로, 세로, 0, 0, 0, 0])\n\n    servoj(get_inverse_kin(pt, get_target_joint_positions()), t=0.008, lookahead_time=0.1, gain=300)\n    # ④ 시간 t를 0.008초 늘리기\n\n  end\n  stopj(1.0)\n  movej(home, a=1.0, v=0.4)\nend\n\nheart()\n",
+  "py": "# 연습 5: 툴 끝점으로 하트 그리기\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰고, 저장한 뒤 실행 버튼(▶)\nfrom send_practice import check_and_send\n\nscript = \"\"\"\ndef heart():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  movej(home, a=1.0, v=0.6)\n  sleep(1.0)\n  p0 = get_target_tcp_pose()   # 지금 툴 끝점의 위치와 방향\n  # ① 하트 크기 k 정하기. 0.003 ~ 0.005\n\n  total = 10.0   # 그리는 시간(초). 10 ~ 20\n  t = 0.0\n  while (t <= total):\n    u = 2*3.141593*(1 - cos(3.141593*t/total))   # 0부터 두 바퀴까지 커지는 각도\n    s = sin(u)\n    # ② 가로 이동량 dx 계산하기\n    #    k, 16, s, s, s를 모두 곱하기. 곱하기는 *\n\n    dy = k*(13*cos(u) - 5*cos(2*u) - 2*cos(3*u) - cos(4*u) - 5)   # 세로 이동량\n    # ③ 다음 위치 pt 만들기\n    #    pt = pose_trans(p0, p[가로, 세로, 0, 0, 0, 0])\n\n    servoj(get_inverse_kin(pt, get_target_joint_positions()), t=0.008, lookahead_time=0.1, gain=300)\n    # ④ 시간 t를 0.008초 늘리기\n\n  end\n  stopj(1.0)\n  movej(home, a=1.0, v=0.4)\nend\n\nheart()\n\"\"\"\n\ncheck_and_send(5, script)\n"
+ },
+ "6": {
+  "name": "6_freedrive_plane_practice",
+  "items": [
+   "def freedrive_plane():",
+   "  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   "  movej(home, a=1.0, v=0.6)",
+   "  sleep(1.0)",
+   {
+    "mark": "①",
+    "re": "freedrive_mode\\(freeAxes=\\[1,1,0,0,0,0\\]\\)",
+    "range": [],
+    "hint": "앞뒤 X와 좌우 Y만 1, 나머지는 0"
+   },
+   {
+    "mark": "②",
+    "re": "sleep\\((-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      5,
+      30
+     ]
+    ],
+    "hint": "sleep(30.0)처럼 쓰기. 5 ~ 30"
+   },
+   {
+    "mark": "③",
+    "re": "end_freedrive_mode\\(\\)",
+    "range": [],
+    "hint": "end_freedrive_mode()"
+   },
+   "end",
+   "freedrive_plane()"
+  ],
+  "script": "# 연습 6: 수평면 위에서만 손으로 밀기\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰기\n\ndef freedrive_plane():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  movej(home, a=1.0, v=0.6)\n  sleep(1.0)\n  # ① 프리드라이브 켜기\n  #    freedrive_mode(freeAxes=[X, Y, Z, RX, RY, RZ])\n  #    밀 수 있는 방향은 1, 고정할 방향은 0\n\n  # ② 밀 수 있는 시간만큼 기다리기. 5 ~ 30초\n\n  # ③ 프리드라이브 끄기. end_freedrive_mode()\n\nend\n\nfreedrive_plane()\n",
+  "py": "# 연습 6: 수평면 위에서만 손으로 밀기\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰고, 저장한 뒤 실행 버튼(▶)\nfrom send_practice import check_and_send\n\nscript = \"\"\"\ndef freedrive_plane():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  movej(home, a=1.0, v=0.6)\n  sleep(1.0)\n  # ① 프리드라이브 켜기\n  #    freedrive_mode(freeAxes=[X, Y, Z, RX, RY, RZ])\n  #    밀 수 있는 방향은 1, 고정할 방향은 0\n\n  # ② 밀 수 있는 시간만큼 기다리기. 5 ~ 30초\n\n  # ③ 프리드라이브 끄기. end_freedrive_mode()\n\nend\n\nfreedrive_plane()\n\"\"\"\n\ncheck_and_send(6, script)\n"
+ },
+ "7": {
+  "name": "7_cycle_time_A_practice",
+  "items": [
+   "def cycle_a():",
+   "  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   "  movej(home, a=1.0, v=0.6)",
+   "  c = get_forward_kin(home)",
+   "  p1 = p[c[0]-0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]",
+   "  p2 = p[c[0]+0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]",
+   "  p3 = p[c[0]+0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]",
+   "  p4 = p[c[0]-0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]",
+   "  movel(p1, a=0.5, v=0.25)",
+   "  sleep(2.0)",
+   "  i = 0",
+   "  while (i < 3):",
+   {
+    "mark": "①",
+    "re": "movel\\(p2,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.25
+     ]
+    ],
+    "hint": "movel(p2, a=0.5, v=0.25)"
+   },
+   {
+    "mark": "②",
+    "re": "movel\\(p3,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.25
+     ]
+    ],
+    "hint": "movel(p3, a=0.5, v=0.25)"
+   },
+   {
+    "mark": "③",
+    "re": "movel\\(p4,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.25
+     ]
+    ],
+    "hint": "movel(p4, a=0.5, v=0.25)"
+   },
+   {
+    "mark": "④",
+    "re": "movel\\(p1,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.25
+     ]
+    ],
+    "hint": "movel(p1, a=0.5, v=0.25)"
+   },
+   "    i = i + 1",
+   "  end",
+   "  sleep(2.0)",
+   "end",
+   "cycle_a()"
+  ],
+  "script": "# 연습 7: 블렌드 없이 사각형 3바퀴\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰기\n\ndef cycle_a():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  movej(home, a=1.0, v=0.6)\n  c = get_forward_kin(home)   # 사각형의 가운데 점\n  # p1 ~ p4: 가운데에서 X, Y로 0.1 m씩 떨어진 네 모서리\n  p1 = p[c[0]-0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]\n  p2 = p[c[0]+0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]\n  p3 = p[c[0]+0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]\n  p4 = p[c[0]-0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]\n  movel(p1, a=0.5, v=0.25)\n  sleep(2.0)   # 시간을 재기 전 2초 멈춤\n  i = 0\n  while (i < 3):   # 3바퀴\n    # ① movel로 p2까지 이동. 가속도 0.5, 속도 0.25\n\n    # ② p3까지 이동\n\n    # ③ p4까지 이동\n\n    # ④ 출발점 p1으로 돌아오기\n\n    i = i + 1\n  end\n  sleep(2.0)\nend\n\ncycle_a()\n",
+  "py": "# 연습 7: 블렌드 없이 사각형 3바퀴\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰고, 저장한 뒤 실행 버튼(▶)\nfrom send_practice import check_and_send\n\nscript = \"\"\"\ndef cycle_a():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  movej(home, a=1.0, v=0.6)\n  c = get_forward_kin(home)   # 사각형의 가운데 점\n  # p1 ~ p4: 가운데에서 X, Y로 0.1 m씩 떨어진 네 모서리\n  p1 = p[c[0]-0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]\n  p2 = p[c[0]+0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]\n  p3 = p[c[0]+0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]\n  p4 = p[c[0]-0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]\n  movel(p1, a=0.5, v=0.25)\n  sleep(2.0)   # 시간을 재기 전 2초 멈춤\n  i = 0\n  while (i < 3):   # 3바퀴\n    # ① movel로 p2까지 이동. 가속도 0.5, 속도 0.25\n\n    # ② p3까지 이동\n\n    # ③ p4까지 이동\n\n    # ④ 출발점 p1으로 돌아오기\n\n    i = i + 1\n  end\n  sleep(2.0)\nend\n\ncycle_a()\n\"\"\"\n\ncheck_and_send(7, script)\n"
+ },
+ "8": {
+  "name": "8_cycle_time_B_practice",
+  "items": [
+   "def cycle_b():",
+   "  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   "  movej(home, a=1.0, v=0.6)",
+   "  c = get_forward_kin(home)",
+   "  p1 = p[c[0]-0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]",
+   "  p2 = p[c[0]+0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]",
+   "  p3 = p[c[0]+0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]",
+   "  p4 = p[c[0]-0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]",
+   "  movel(p1, a=0.5, v=0.25)",
+   "  sleep(2.0)",
+   "  i = 0",
+   "  while (i < 3):",
+   {
+    "mark": "①",
+    "re": "movel\\(p2,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+),r=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.25
+     ],
+     [
+      0.01,
+      0.05
+     ]
+    ],
+    "hint": "movel(p2, a=0.5, v=0.25, r=0.05). r은 0.01 ~ 0.05"
+   },
+   {
+    "mark": "②",
+    "re": "movel\\(p3,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+),r=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.25
+     ],
+     [
+      0.01,
+      0.05
+     ]
+    ],
+    "hint": "movel(p3, a=0.5, v=0.25, r=0.05). r은 0.01 ~ 0.05"
+   },
+   {
+    "mark": "③",
+    "re": "movel\\(p4,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+),r=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.25
+     ],
+     [
+      0.01,
+      0.05
+     ]
+    ],
+    "hint": "movel(p4, a=0.5, v=0.25, r=0.05). r은 0.01 ~ 0.05"
+   },
+   {
+    "mark": "④",
+    "re": "movel\\(p1,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.25
+     ]
+    ],
+    "hint": "movel(p1, a=0.5, v=0.25). r 없음"
+   },
+   "    i = i + 1",
+   "  end",
+   "  sleep(2.0)",
+   "end",
+   "cycle_b()"
+  ],
+  "script": "# 연습 8: 블렌드 넣어 사각형 3바퀴\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰기\n\ndef cycle_b():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  movej(home, a=1.0, v=0.6)\n  c = get_forward_kin(home)   # 사각형의 가운데 점\n  # p1 ~ p4: 가운데에서 X, Y로 0.1 m씩 떨어진 네 모서리\n  p1 = p[c[0]-0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]\n  p2 = p[c[0]+0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]\n  p3 = p[c[0]+0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]\n  p4 = p[c[0]-0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]\n  movel(p1, a=0.5, v=0.25)\n  sleep(2.0)   # 시간을 재기 전 2초 멈춤\n  i = 0\n  while (i < 3):   # 3바퀴\n    # ① movel로 p2까지 이동. 괄호 끝에 블렌드 반지름 r 넣기\n    #    50 mm는 r=0.05 (단위 m)\n\n    # ② p3까지 이동. r도 넣기\n\n    # ③ p4까지 이동. r도 넣기\n\n    # ④ p1으로 돌아오기. 정확히 도착해야 하므로 r 없이\n\n    i = i + 1\n  end\n  sleep(2.0)\nend\n\ncycle_b()\n",
+  "py": "# 연습 8: 블렌드 넣어 사각형 3바퀴\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰고, 저장한 뒤 실행 버튼(▶)\nfrom send_practice import check_and_send\n\nscript = \"\"\"\ndef cycle_b():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  movej(home, a=1.0, v=0.6)\n  c = get_forward_kin(home)   # 사각형의 가운데 점\n  # p1 ~ p4: 가운데에서 X, Y로 0.1 m씩 떨어진 네 모서리\n  p1 = p[c[0]-0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]\n  p2 = p[c[0]+0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]\n  p3 = p[c[0]+0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]\n  p4 = p[c[0]-0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]\n  movel(p1, a=0.5, v=0.25)\n  sleep(2.0)   # 시간을 재기 전 2초 멈춤\n  i = 0\n  while (i < 3):   # 3바퀴\n    # ① movel로 p2까지 이동. 괄호 끝에 블렌드 반지름 r 넣기\n    #    50 mm는 r=0.05 (단위 m)\n\n    # ② p3까지 이동. r도 넣기\n\n    # ③ p4까지 이동. r도 넣기\n\n    # ④ p1으로 돌아오기. 정확히 도착해야 하므로 r 없이\n\n    i = i + 1\n  end\n  sleep(2.0)\nend\n\ncycle_b()\n\"\"\"\n\ncheck_and_send(8, script)\n"
+ },
+ "9": {
+  "name": "9_gripper_rg2ft_practice",
+  "items": [
+   {
+    "mark": "①",
+    "re": "rg2ft_grip\\((-?\\d*\\.?\\d+),(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0,
+      100
+     ],
+     [
+      3,
+      40
+     ]
+    ],
+    "hint": "rg2ft_grip(20.0, 20.0). 폭 0 ~ 100 mm, 힘 3 ~ 40 N"
+   },
+   {
+    "mark": "②",
+    "re": "sleep\\((-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      1,
+      10
+     ]
+    ],
+    "hint": "sleep(2.0)"
+   },
+   {
+    "mark": "③",
+    "re": "rg2ft_grip\\((-?\\d*\\.?\\d+),(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0,
+      100
+     ],
+     [
+      3,
+      40
+     ]
+    ],
+    "hint": "rg2ft_grip(50.0, 20.0)"
+   }
+  ],
+  "script": "# 연습 9: 그리퍼 닫고 열기\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰기\n\n# ① 그리퍼 닫기. rg2ft_grip(폭, 힘)\n#    폭 20 mm, 힘 20 N\n\n# ② 2초 기다리기\n\n# ③ 그리퍼 열기. 폭 50 mm, 힘 20 N\n\n",
+  "py": "# 연습 9: 그리퍼 닫고 열기\n# 번호가 붙은 주석 아래에 코드를 한 줄씩 쓰고, 저장한 뒤 실행 버튼(▶)\nfrom send_practice import check_and_send\n\nscript = \"\"\"\n# ① 그리퍼 닫기. rg2ft_grip(폭, 힘)\n#    폭 20 mm, 힘 20 N\n\n# ② 2초 기다리기\n\n# ③ 그리퍼 열기. 폭 50 mm, 힘 20 N\n\n\"\"\"\n\ncheck_and_send(9, script)\n"
+ }
+}
