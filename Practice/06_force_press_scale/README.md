@@ -8,7 +8,7 @@
 
 Handbook 4.9.2절 Force는 「Force mode is suited to applications where the actual TCP position along a predefined axis is not important, but instead a desired force along that axis is required.」라고 적습니다. 정한 축 방향으로 TCP가 정확히 어디 있는지보다, 그 방향으로 원하는 힘을 내는 것이 중요한 작업에 맞는다는 뜻입니다.
 
-로봇은 툴 플랜지에 들어 있는 힘/토크 센서로 힘을 잽니다. 이 센서는 UR3e 데이터시트의 「Force sensing, tool flange」 항목에서 확인했습니다. UR5e도 같은 e-Series이지만, UR5e 데이터시트로는 아직 확인하지 않았습니다.
+로봇은 툴 플랜지에 들어 있는 힘/토크 센서로 힘을 잽니다. 이 센서는 UR3e 데이터시트의 「Force sensing, tool flange」 항목에서 확인했습니다.
 
 ## 현장에서 왜 중요한가
 
@@ -78,4 +78,3 @@ Handbook 4.9.2절 Force는 「Force mode is suited to applications where the act
 - 로봇이 누르는 동안 저울 숫자가 멈춰 있어 읽을 수 있는지.
 - 설정값과 저울 값이 얼마나 다른지. 수업에서 이 차이를 설명합니다.
 - 교육장 PolyScope 버전에 Force 템플릿과 Test 버튼이 있는지.
-- UR5e 데이터시트에 툴 플랜지 힘/토크 센서 항목이 있는지.

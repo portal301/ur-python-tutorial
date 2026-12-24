@@ -16,7 +16,7 @@
 
 ## 강사 참고
 
-PC에서 PolyScope 화면을 띄워 미리 보거나 슬라이드용 화면을 찍을 때 쓴다. 6일 과정 자료이고, 기본 모델이 UR5e다.
+PC에서 PolyScope 화면을 띄워 미리 보거나 슬라이드용 화면을 찍을 때 쓴다. 6일 과정 자료이고, 기본 모델이 UR5e이므로 교육장 로봇에 맞춰 UR3e로 바꿔 실행한다.
 
 - [URSim 실행과 PolyScope 열기](../../extra/SessionExtra_ursim_docker/lecture2/README.md) (1. URSim 실행 · 2. PolyScope 열기)
 - Docker Desktop 설치: [SessionExtra lecture1](../../extra/SessionExtra_ursim_docker/lecture1/README.md)

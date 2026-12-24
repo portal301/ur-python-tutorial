@@ -1,0 +1,11 @@
+# 프리드라이브를 30초 동안 켬. 손으로 밀면 수평면 위에서만 움직임
+def freedrive_plane():
+  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]
+  movej(home, a=1.0, v=0.6)
+  sleep(1.0)
+  freedrive_mode(freeAxes=[1, 1, 0, 0, 0, 0])   # 앞뒤(X)와 좌우(Y)만 풀기
+  sleep(30.0)   # 30초 동안 밀 수 있음
+  end_freedrive_mode()   # 프리드라이브 끄기
+end
+
+freedrive_plane()

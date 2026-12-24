@@ -1,0 +1,13 @@
+# 로봇 팔을 직선으로 펴다가 특이점에서 보호 정지
+def singularity_elbow():
+  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]
+  movej(home, a=1.0, v=0.6)   # 시작 자세로 이동
+  sleep(1.0)
+  p0 = get_forward_kin(home)   # home일 때 툴 끝점의 위치
+  r = sqrt(p0[0]*p0[0] + p0[1]*p0[1])   # 베이스에서 툴 끝점까지의 거리
+  # far: 같은 높이에서 바깥쪽으로 1 m 떨어진 위치. 로봇 팔이 닿지 않는 곳
+  far = p[p0[0] + p0[0]/r, p0[1] + p0[1]/r, p0[2], p0[3], p0[4], p0[5]]
+  movel(far, a=0.3, v=0.05)   # 직선으로 팔을 펴다가 특이점에서 보호 정지
+end
+
+singularity_elbow()

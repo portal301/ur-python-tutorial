@@ -1,6 +1,6 @@
 # 4. 블렌드 반경으로 사이클 타임 줄이기 시합
 
-[Practice 목차](../README.md) · 이어지는 모듈: [5. 기본명령어의 이해](../../Day1/05_basic_commands/README.md), [6. 기본명령어 활용 실습](../../Day2/06_basic_commands_practice/README.md) (도전의 Timer는 [7. 고급명령어](../../Day2/07_advanced_commands/README.md)) · 수준: 기초, 심화 · 진행: 학생 실습 (팀)
+[Practice 목차](../README.md) · 이어지는 모듈: [6. 기본명령어 활용 실습](../../Day2/06_basic_commands_practice/README.md) (도전의 Timer는 [7. 고급명령어](../../Day2/07_advanced_commands/README.md)) · 수준: 기초, 심화 · 진행: 학생 실습 (팀)
 
 ## 보여 주는 것
 

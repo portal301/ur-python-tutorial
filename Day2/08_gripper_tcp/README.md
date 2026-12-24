@@ -5,7 +5,7 @@
 ## 쓸 자료
 
 - 티치펜던트 README
-  - [8. 그리퍼 열고 닫기](../../materials/teach_pendant/README.md#8-그리퍼-열고-닫기) · [실습 5: 그리퍼 동작 확인](../../materials/teach_pendant/README.md#실습-5-그리퍼-동작-확인)
+  - [8. 그리퍼 열고 닫기](../../materials/teach_pendant/README.md#8-그리퍼-열고-닫기) · [실습 5: 그리퍼 동작 확인](../../materials/teach_pendant/README.md#실습-5-그리퍼-동작-확인) (1일차 모듈 4 다음에 먼저 한다)
   - [11. (참고) 설치 탭: TCP와 페이로드](../../materials/teach_pendant/README.md#11-참고-설치-탭-tcp와-페이로드)
 - URCaps 설명 ([materials/gripper_urcaps/README.md](../../materials/gripper_urcaps/README.md))
   - [URCaps](../../materials/gripper_urcaps/README.md#urcaps)

@@ -1,0 +1,7 @@
+# 시작 자세로 이동
+def go_home():
+  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]   # 관절 6개의 각도
+  movej(home, a=1.0, v=0.5)   # 관절을 돌려 home으로 이동
+end
+
+go_home()
