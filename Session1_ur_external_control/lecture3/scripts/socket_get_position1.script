@@ -6,7 +6,9 @@ def socket_set_position2():
     socket_send_line("current_pos","socket_0")
     sleep(0.1)
 
-    p_=get_actual_tcp_pose()
+    p_=get_actual_tcp_pose() # get: 얻다 / actual : 실제 / tcp:로봇의위치 / pose : xyz로 줘
+    # 로봇의 위치를 실제 xyz로 표현된 값으로 얻을래
+    
 
     i=0
     while (i<6):
