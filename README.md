@@ -13,10 +13,11 @@
 | | [4. 직접교시 및 조그 기능 실습](Day1/04_jog_freedrive/README.md) | 있음 |
 | | [5. 기본명령어의 이해](Day1/05_basic_commands/README.md) | 일부 |
 | [2일차](Day2/README.md) | [6. 기본명령어 활용 실습](Day2/06_basic_commands_practice/README.md) | 있음 |
-| | [7. 고급명령어의 이해 및 활용 실습](Day2/07_advanced_commands/README.md) | 없음 (새로 만듦) |
+| | [7. 고급명령어의 이해 및 활용 실습](Day2/07_advanced_commands/README.md) | 일부 (day2_v2.pptx) |
 | | [8. 그리퍼 및 TCP 설정 실습](Day2/08_gripper_tcp/README.md) | 일부 |
-| | [9. I/O 설정](Day2/09_io_setup/README.md) | 거의 없음 |
+| | [9. I/O 설정](Day2/09_io_setup/README.md) | 일부 (day2_v2.pptx) |
 | | [10. 안전 및 유지보수](Day2/10_safety_maintenance/README.md) | 일부 |
+| [3일차](Day3/README.md) | 시간이 남을 때: RealSense 카메라 실습 3개 | 있음 |
 
 실습은 로봇을 직접 움직여 익숙해지는 것부터 하고, 프로그램 만들기는 뒤에 합니다. 그래서 실습 순서가 모듈 순서와 조금 다릅니다. 실습 순서는 [1일차](Day1/README.md#실습-순서)와 [2일차](Day2/README.md#실습-순서) 목차에 있습니다.
 
@@ -27,6 +28,7 @@
 ```
 pc_practice.pptx    1일차·2일차 로봇 스크립트 실습 PPT
 Day1/, Day2/        모듈별 폴더. README에 쓸 자료, 고칠 것, 빠진 것을 적음
+Day3/               시간이 남을 때 하는 카메라 실습. PPT, 연습 파일(practice/), 완성본(answer/)
 Practice/           모듈 실습 다음에 쓰는 도전 과제 실습 8개 (강사용 README)
 materials/
   robot_intro/      슬라이드 robot_intro.pptx (16장)

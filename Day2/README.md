@@ -1,10 +1,10 @@
 # 2일차 목차
 
-[과정 전체](../README.md) · 이전: [1일차 목차](../Day1/README.md)
+[과정 전체](../README.md) · 이전: [1일차 목차](../Day1/README.md) · 시간이 남으면: [3일차 카메라 실습](../Day3/README.md)
 
 2일차에는 1일차에 배운 명령으로 물체를 옮기는 프로그램을 만들고, 고급명령어, 그리퍼와 TCP, I/O 설정, 안전과 유지보수를 다룹니다.
 
-수업은 [day2.pptx](day2.pptx)로 하고, 로봇 스크립트 실습(연습 7~9)은 [pc_practice.pptx](../pc_practice.pptx)로 합니다.
+수업은 [day2_v2.pptx](day2_v2.pptx)로 하고, 로봇 스크립트 실습(연습 7~9)은 [pc_practice.pptx](../pc_practice.pptx)로 합니다.
 
 바탕 자료는 1일차와 같은 두 파일을 쓰고, 모듈 8·9에서 두 파일을 더 씁니다.
 
@@ -28,14 +28,14 @@
 | 5 | [Practice 8: AI 집기](../Practice/08_ai_pick/README.md) | AI가 찾은 물체를 로봇이 집는 것을 본다 | 강사 시연 |
 
 - 빨리 끝낸 학생에게만: 미션의 [도전 과제](../materials/teach_pendant/README.md#도전-과제), Practice 4의 팀 시합, Practice 6(저울 누르기), Practice 7(블록 쌓기). 프로그램을 더 만들어야 하는 실습들입니다.
-- 모듈 7(고급명령어)과 모듈 9(I/O 설정)는 실습 자료가 없어 이 표에 없습니다.
+- 모듈 7(고급명령어)과 모듈 9(I/O 설정)는 [day2_v2.pptx](day2_v2.pptx)의 티치펜던트 화면을 따라 합니다. 교육장 로봇에서는 아직 해 보지 않았습니다.
 
 | 모듈 | 다루는 내용 | 준비된 자료 |
 |---|---|---|
 | [6. 기본명령어 활용 실습](06_basic_commands_practice/README.md) | 사이클 타임 비교, 미션 Pick & Place | 있음 |
-| [7. 고급명령어의 이해 및 활용 실습](07_advanced_commands/README.md) | 「고급」 목록의 명령 (반복, 조건 등) | 없음 (새로 만듦) |
+| [7. 고급명령어의 이해 및 활용 실습](07_advanced_commands/README.md) | 「고급」 목록의 명령 (반복, 조건 등) | 일부 (day2_v2.pptx) |
 | [8. 그리퍼 및 TCP 설정 실습](08_gripper_tcp/README.md) | 그리퍼 열고 닫기, URCaps, 설치 탭의 TCP와 페이로드 | 일부 |
-| [9. I/O 설정](09_io_setup/README.md) | 디지털 입력·출력 | 거의 없음 |
+| [9. I/O 설정](09_io_setup/README.md) | 디지털 입력·출력 | 일부 (day2_v2.pptx) |
 | [10. 안전 및 유지보수](10_safety_maintenance/README.md) | 안전 수칙, 보호 정지와 비상 정지 | 일부 |
 
 ## 6. [기본명령어 활용 실습](06_basic_commands_practice/README.md)
@@ -47,7 +47,7 @@
 
 ## 7. [고급명령어의 이해 및 활용 실습](07_advanced_commands/README.md)
 
-- 펜던트 실습 자료가 없습니다. 과제를 만들 때 쓸 재료는 모듈 README에 적었습니다.
+- 펜던트 실습은 [day2_v2.pptx](day2_v2.pptx)의 7번(루프, 타이머, 조건)으로 합니다. 과제를 만들 때 쓸 재료는 모듈 README에 적었습니다.
 - 도전 과제: [실습 4](../Practice/04_cycle_time_blend/README.md)의 Timer, [실습 6. 저울을 정해진 힘으로 누르기](../Practice/06_force_press_scale/README.md), [실습 7. 팔레타이징 템플릿으로 블록 쌓기](../Practice/07_palletizing/README.md)
 
 ## 8. [그리퍼 및 TCP 설정 실습](08_gripper_tcp/README.md)
