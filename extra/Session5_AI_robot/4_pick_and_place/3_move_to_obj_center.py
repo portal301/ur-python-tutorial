@@ -33,6 +33,7 @@ server_ip = PC_IP
 robot_ip = ROBOT_IP
 script_path = "scripts/move_to_obj_center.script"
 weight_path = "weights/detection/best.pt"
+TARGET = "M"      # 집을 블록. 모델에 있는 이름을 대소문자까지 그대로 쓰기
 
 async def handle_client(reader, writer):
     global pos_3d
@@ -126,22 +127,14 @@ if __name__ == "__main__":
             else:
                 box_dict[cls_id] = box
         print(box_dict)
-        # 사용자 입력
         print("감지된 클래스 목록:")
         for i in box_dict:
             print(f"- {objects[i]} ({float(box_dict[i].conf[0]):.2f})")
-        names_lower = [name.lower() for name in objects]   # 대소문자 구분 없이 비교
-        target_name = input("찾고자 하는 객체 이름을 입력하세요: ").strip().lower()
-
-        while target_name not in names_lower:
-            print("지원되지 않는 객체입니다.")
-            target_name = input("찾고자 하는 객체 이름을 입력하세요: ").strip().lower()
-            
-        cls_id = names_lower.index(target_name)
-
+        if TARGET not in objects:
+            sys.exit(f"모델이 모르는 이름: {TARGET}. 쓸 수 있는 이름: {objects}")
+        cls_id = objects.index(TARGET)
         if cls_id not in box_dict:
-            print(f"{target_name} 감지되지 않음.")
-            sys.exit()
+            sys.exit(f"{TARGET} 블록이 보이지 않음. 블록을 카메라 아래로 옮기고 다시 실행")
 
         box = box_dict[cls_id]
         x1, y1, x2, y2 = map(int, box.xyxy[0])
@@ -157,7 +150,7 @@ if __name__ == "__main__":
             print("해당 위치의 Depth 정보 없음.")
             sys.exit()
         else:
-            print(f"{target_name} 중심의 3D 위치 (X, Y, Z): {np.round(pos_3d, 4)} [m]")
+            print(f"{TARGET} 중심의 3D 위치 (X, Y, Z): {np.round(pos_3d, 4)} [m]")
 
 
 

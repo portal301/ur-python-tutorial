@@ -4,7 +4,7 @@
 
 ## 보여 주는 것
 
-학생이 노트북에 모양 이름을 입력하면, 그리퍼에 단 카메라가 판 위의 블록을 찍습니다. 미리 학습한 YOLO 모델이 그 모양의 위치와 회전 각도를 찾고, 로봇은 손목을 그 각도만큼 돌려 블록을 집어 정해진 곳에 놓습니다. 모델이 아는 모양은 circle, ring, square, rectangle, hexagon, oval 여섯 가지입니다.
+그리퍼에 단 카메라가 판 위의 글자 블록을 찍고, 미리 학습한 YOLO 모델이 블록마다 이름, 위치, 회전 각도를 찾습니다. 로봇은 그 가운데 `M` 블록만 골라, 손목을 그 각도만큼 돌려 집고 정해진 곳에 놓습니다. 모델이 아는 이름은 `MR`, `MR_back`, `M`, `R`, `AI`, `LOGO` 여섯 가지입니다.
 
 6일 과정 Session5의 마지막 단계 코드를 그대로 실행합니다. 이 시연에서는 코드를 고치지 않습니다.
 
@@ -20,9 +20,9 @@
 
 ### 기본
 
-1. 강사가 판 위에 모양 블록 3~4개를 놓습니다.
-2. 학생이 노트북 화면의 「찾고자 하는 객체 이름을 입력하세요:」에 모양 이름을 입력합니다([4_pickup_obb.py 143행](../../extra/Session5_AI_robot/4_pick_and_place/4_pickup_obb.py#L143)).
-3. 로봇이 그 블록을 집어 옮기는 것을 봅니다.
+1. 학생이 판 위에 `M` 블록과 다른 글자 블록 2~3개를 놓습니다.
+2. 강사가 [4_pickup_obb.py](../../extra/Session5_AI_robot/4_pick_and_place/4_pickup_obb.py)를 실행합니다. 이름은 입력하지 않습니다. 집을 블록은 22행의 `TARGET = "M"`으로 정해 두었습니다.
+3. 로봇이 `M` 블록만 집어 옮기는 것을 봅니다. `M` 블록이 없으면 안내 문구만 나오고 로봇은 움직이지 않습니다.
 
 ### 도전
 
@@ -37,34 +37,36 @@
 | 항목 | 이 코드가 쓰는 것 | 교육장 장비가 다르면 |
 |---|---|---|
 | 카메라 | Intel RealSense 깊이 카메라, 그리퍼에 부착. 파이썬에서 `pyrealsense2`로 읽음 | 카메라가 없으면 시연 영상으로 대신함 |
-| 카메라 거치대 | [extra/CAD/realsense_mount.stl](../../extra/CAD/realsense_mount.stl) (3D 프린트) | 카메라 위치가 바뀌면 카메라 TCP 값 `tcp_camera`([move_to_obj_center.script 6행](../../extra/Session5_AI_robot/4_pick_and_place/scripts/move_to_obj_center.script#L6), [pickup.script 1326행](../../extra/Session5_AI_robot/4_pick_and_place/scripts/pickup.script#L1326))를 다시 재야 함 |
-| 그리퍼 | `pickup.script`는 OnRobot 2FG7 함수(`twofg_grip`, `twofg_release`)를 씀 | 교육장 그리퍼의 URCap 함수로 바꿔야 함 |
-| 블록 | 학습한 여섯 가지 모양. [extra/CAD](../../extra/CAD)의 `onrobot_*.stl` 6개 (3D 프린트) | |
+| 카메라 거치대 | [extra/CAD/realsense_mount.stl](../../extra/CAD/realsense_mount.stl) (3D 프린트) | 카메라 위치가 바뀌면 `tcp_camera` 값을 다시 재야 함. [move_to_obj_center.script](../../extra/Session5_AI_robot/4_pick_and_place/scripts/move_to_obj_center.script)와 [pickup_rg2ft.script](../../extra/Session5_AI_robot/4_pick_and_place/scripts/pickup_rg2ft.script)에 있음 |
+| 그리퍼 | 기본값은 OnRobot RG2-FT(`pickup_rg2ft.script`) | 2FG7이면 아래 설정에서 `rg2ft` 대신 `2fg7`을 씀 |
+| 블록 | 학습한 여섯 가지 글자 블록 | 다른 블록은 사진을 모아 다시 학습해야 함 |
 | 노트북 | Python과 [extra/requirements.txt](../../extra/requirements.txt)의 패키지(opencv-python, pyrealsense2, ultralytics) | |
-| 학습한 모델 | `weights/obb/best.pt`([4_pickup_obb.py 17행](../../extra/Session5_AI_robot/4_pick_and_place/4_pickup_obb.py#L17)) | |
-| 네트워크 | 아래 「IP를 넣을 곳」 | 노트북과 로봇이 같은 네트워크에 있어야 함 |
+| 학습한 모델 | [weights/obb/weights_obb_v3_x.pt](../../extra/Session5_AI_robot/4_pick_and_place/weights/obb/weights_obb_v3_x.pt) (약 118 MB) | Git LFS로 받아야 함 |
 
-### IP를 넣을 곳
+### 처음 한 번만 할 설정
 
-세 단계 파일과 로봇에 보내는 스크립트 세 개에 IP가 따로 적혀 있습니다. 모두 같은 값으로 바꿉니다.
+```bash
+git lfs install
+git lfs pull                                # 모델 파일 받기
+cd extra
+python ur_config.py 192.168.1.104 rg2ft     # 로봇 IP와 그리퍼. IP는 쓰는 로봇의 IP로 바꾸기
+```
 
-| 값 | 파일과 줄 |
-|---|---|
-| 노트북 IP (`server_ip`) | [2_pose_init.py 13행](../../extra/Session5_AI_robot/4_pick_and_place/2_pose_init.py#L13), [3_move_to_obj_center.py 27행](../../extra/Session5_AI_robot/4_pick_and_place/3_move_to_obj_center.py#L27), [4_pickup_obb.py 14행](../../extra/Session5_AI_robot/4_pick_and_place/4_pickup_obb.py#L14), [pose_init.script 2행](../../extra/Session5_AI_robot/4_pick_and_place/scripts/pose_init.script#L2), [move_to_obj_center.script 2행](../../extra/Session5_AI_robot/4_pick_and_place/scripts/move_to_obj_center.script#L2), [pickup.script 1322행](../../extra/Session5_AI_robot/4_pick_and_place/scripts/pickup.script#L1322) |
-| 로봇 IP (`robot_ip`) | [2_pose_init.py 14행](../../extra/Session5_AI_robot/4_pick_and_place/2_pose_init.py#L14), [3_move_to_obj_center.py 28행](../../extra/Session5_AI_robot/4_pick_and_place/3_move_to_obj_center.py#L28), [4_pickup_obb.py 15행](../../extra/Session5_AI_robot/4_pick_and_place/4_pickup_obb.py#L15) |
+노트북 IP는 자동으로 찾으므로 파일마다 고치지 않습니다. 지금 설정은 `python ur_config.py`로 봅니다.
 
 ## 실행 순서 (강사)
 
-스크립트가 `scripts/`, `weights/`를 상대 경로로 읽으므로 그 폴더에서 실행합니다.
-
 ```bash
 cd extra/Session5_AI_robot/4_pick_and_place
+python 1_gripper_example.py      # 그리퍼가 열리고 닫히는지 확인. 팔은 움직이지 않음
 python 2_pose_init.py            # 로봇을 시작 자세로 보냄
-python 3_move_to_obj_center.py   # Detection 모델로 고른 물체의 중심 위로 이동
-python 4_pickup_obb.py           # OBB 모델로 회전 각도를 구해 집고 옮김
+python 3_move_to_obj_center.py   # M 블록의 중심 위로 이동
+python 4_pickup_obb.py           # M 블록의 회전 각도를 맞춰 집고 옮김
 ```
 
-각 단계의 설명은 코드 README의 [2. 물체 Detect 후 중앙 이동](../../extra/Session5_AI_robot/4_pick_and_place/README.md#2-물체-detect-후-중앙-이동)과 [3. OBB 모델로 그리퍼와 물체 정렬 및 집기](../../extra/Session5_AI_robot/4_pick_and_place/README.md#3-obb-모델로-그리퍼와-물체-정렬-및-집기)에 있습니다.
+`1_gripper_example.py`는 그리퍼가 닫혔다 열리면 정상입니다. 네 파일 모두 로봇이 다 움직여도 PC 프로그램이 계속 기다리므로 `Ctrl+C`로 끝낸 뒤 다음 파일을 실행합니다.
+
+각 단계의 설명은 코드 README의 [2. 물체 Detect 후 중앙 이동](../../extra/Session5_AI_robot/4_pick_and_place/README.md#2-물체-detect-후-중앙-이동)과 [3. OBB 모델로 그리퍼와 물체 정렬 및 집기](../../extra/Session5_AI_robot/4_pick_and_place/README.md#3-obb-모델로-그리퍼와-물체-정렬-및-집기)에 있습니다. 학생이 빈칸을 채우며 해 볼 때는 [practice](../../extra/Session5_AI_robot/practice)와 [answer](../../extra/Session5_AI_robot/answer) 폴더를 씁니다.
 
 ## 안전 주의
 
@@ -74,6 +76,6 @@ python 4_pickup_obb.py           # OBB 모델로 회전 각도를 구해 집고 
 ## 수업 전에 교육장 로봇에서 확인할 것
 
 - 교육장에 RealSense 카메라가 있는지. 없으면 가져갈지, 시연 영상으로 대신할지.
-- 교육장 그리퍼의 기종과 URCap 함수.
+- 교육장 그리퍼가 RG2-FT인지, OnRobot URCap이 설치되어 있는지.
 - 노트북과 로봇을 같은 네트워크에 연결할 수 있는지, 각각의 IP.
 - 노트북이 30001번 포트로 보낸 스크립트에도 펜던트 속도 슬라이더가 적용되는지.

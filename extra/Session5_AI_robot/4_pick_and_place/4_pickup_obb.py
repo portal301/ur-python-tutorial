@@ -19,6 +19,7 @@ server_ip = PC_IP
 robot_ip = ROBOT_IP
 script_path = f"scripts/pickup_{GRIPPER}.script"   # 그리퍼 설정: python ur_config.py rg2ft (또는 2fg7)
 weight_path = "weights/obb/weights_obb_v3_x.pt"
+TARGET = "M"      # 집을 블록. 모델에 있는 이름을 대소문자까지 그대로 쓰기
 obj_height = 0.045 # height offset for ring
 
 async def handle_client(reader, writer):
@@ -125,21 +126,14 @@ if __name__ == "__main__":
             else:
                 box_dict[cls_id] = {'conf': conf, 'xywhr': xywhr, 'xyxy': xyxy}
 
-        # 사용자 입력
         print("감지된 클래스 목록:")
         for i in box_dict:
             print(f"- {objects[i]} ({box_dict[i]['conf']:.2f})")
-        names_lower = [name.lower() for name in objects]   # 대소문자 구분 없이 비교
-        target_name = input("찾고자 하는 객체 이름을 입력하세요: ").strip().lower()
-
-        while target_name not in names_lower:
-            print("지원되지 않는 객체입니다.")
-            target_name = input("찾고자 하는 객체 이름을 입력하세요: ").strip().lower()
-
-        cls_id = names_lower.index(target_name)
+        if TARGET not in objects:
+            sys.exit(f"모델이 모르는 이름: {TARGET}. 쓸 수 있는 이름: {objects}")
+        cls_id = objects.index(TARGET)
         if cls_id not in box_dict:
-            print(f"{target_name} 감지되지 않음.")
-            sys.exit()
+            sys.exit(f"{TARGET} 블록이 보이지 않음. 블록을 카메라 아래로 옮기고 다시 실행")
 
         box = box_dict[cls_id]
         print(box['xywhr'])
@@ -159,10 +153,10 @@ if __name__ == "__main__":
             print("해당 위치의 Depth 정보 없음.")
             sys.exit()
 
-        if target_name == "ring":
+        if TARGET == "ring":
             pos_3d[2] -= obj_height
 
-        print(f"{target_name} 중심의 3D 위치 (X, Y, Z): {np.round(pos_3d, 4)} [m]")
+        print(f"{TARGET} 중심의 3D 위치 (X, Y, Z): {np.round(pos_3d, 4)} [m]")
             
 
 
