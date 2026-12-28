@@ -4,6 +4,7 @@
 | --- | --- |
 | [answer](answer) | 완성본(정답) 1~9번. 막히면 언제든 열어 봐도 됩니다. |
 | [practice](practice) | 핵심 줄을 비워 둔 연습 파일 1~9번과, 검사하고 보내는 프로그램 |
+| [tutorial](tutorial) | 연습 전에 한 줄씩 따라 쓰는 파일과, 로봇과 연결되는지 확인하는 코드 |
 
 ## 완성본 1~9번
 
@@ -22,6 +23,16 @@
 | `7_cycle_time_A` | 블렌드 없이 사각형 3바퀴 |
 | `8_cycle_time_B` | 블렌드 50 mm로 같은 사각형 3바퀴 |
 | `9_gripper_rg2ft` | RG2-FT 그리퍼를 폭 20 mm로 닫고 2초 뒤 50 mm로 열기 |
+
+## 처음부터 따라 쓰기
+
+`tutorial` 폴더는 VS Code로 여는 실습 폴더입니다. 설치와 연결 확인 순서는 [Day1/day1_pc_script.pptx](../../Day1/day1_pc_script.pptx)에, 로봇 스크립트를 한 줄씩 쓰는 순서는 [pc_practice.pptx](../../pc_practice.pptx)에 있습니다.
+
+- `hello.py`: 파이썬이 실행되는지 확인하는 한 줄짜리 코드
+- `check_robot.py`: 로봇과 연결되는지 확인하는 코드. 로봇은 움직이지 않고 티치펜던트에 Hello 창만 뜹니다. `ROBOT_IP`를 따로 바꿔야 합니다.
+- `my_robot.script`: 학생이 고치는 파일
+- `send_my.py`: 숫자 범위와 `end` 개수를 검사하고 로봇으로 보내는 프로그램. `python send_my.py 3`은 3단계 완성본을 보냅니다. `ROBOT_IP`를 따로 바꿔야 합니다.
+- `steps`: 1~5단계 완성본. 가상 로봇에서만 실행했습니다.
 
 ## 연습 파일
 

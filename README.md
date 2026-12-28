@@ -32,7 +32,7 @@ materials/
   robot_intro/      슬라이드 robot_intro.pptx (16장)
   teach_pendant/    티치펜던트 실습 README (0~12절)
   gripper_urcaps/   URCaps 설명 (6일 과정 Session2 lecture1에서 두 절만 옮긴 사본)
-  usb_programs/     로봇 스크립트 실습. 빈칸을 채우는 연습 파일 1~9번(practice/), 완성본 1~9번(answer/)
+  usb_programs/     로봇 스크립트 실습. 한 줄씩 따라 쓰는 파일(tutorial/), 빈칸을 채우는 연습 파일 1~9번(practice/), 완성본 1~9번(answer/)
   scripts/          io_control.script (6일 과정 Session1 lecture2에서 복사)
 extra/              6일 과정 자료. 이 과정에서는 쓰지 않고, 모듈 README가 강사 참고용으로만 링크함
 ```
