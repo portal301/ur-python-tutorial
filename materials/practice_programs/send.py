@@ -73,14 +73,20 @@ def send(text):
     error = None
     for port in PORTS:
         try:
-            with socket.create_connection((ROBOT_IP, port), timeout=5) as robot:
+            robot = socket.create_connection((ROBOT_IP, port), timeout=5)
+        except OSError as e:
+            error = e
+            continue
+        with robot:
+            try:
                 robot.sendall(text.encode())
                 end = time.time() + 1.0
                 while time.time() < end:
-                    robot.recv(65536)
-            return
-        except OSError as e:
-            error = e
+                    if not robot.recv(65536):
+                        raise OSError("로봇이 연결을 끊음")
+            except OSError as e:      # 접속한 뒤의 오류. 이미 받았을 수 있으므로 다시 보내지 않음
+                print(f"보냈지만 로봇의 답이 끊김: {e}\n로봇이 이미 받았을 수 있음. 다시 보내지 말고 로봇이 움직이는지, 티치펜던트에 창이 떴는지 먼저 확인\n위험하면 비상 정지 버튼 누르기")
+        return
     raise SystemExit(f"로봇({ROBOT_IP})에 보내지 못함: {error}\n"
                      "실제 로봇: 로봇 IP, 랜 케이블, 로봇 전원, 원격 제어 상태 확인\n"
                      "URSim: send.py의 ROBOT_IP를 127.0.0.1로 바꾸고 저장, URSim이 켜져 있는지 확인")
@@ -97,6 +103,16 @@ def pack(text):
     else:
         library = read("library", "rg2ft_library.script")
     return "def program():\n" + textwrap.indent(library + text, "  ") + "end\n"      # 들여쓰지 않으면 로봇이 받지 못함
+
+
+def confirm_and_send(text):
+    """주변을 확인하게 한 뒤 보내고, Enter를 누르면 멈춤"""
+    if input("로봇 주변에 사람과 물체가 없으면 Enter (그만두려면 q): ").strip():
+        print("보내지 않음")      # 아무것도 쓰지 않은 Enter일 때만 보냄. q가 한글 ㅂ으로 들어가도 보내지 않음
+        return
+    send(text)
+    input("보냄. 로봇을 멈추려면 Enter (다 움직였으면 Enter로 끝내기): ")
+    send("stopj(2.0)\n")
 
 
 def main():
@@ -128,12 +144,7 @@ def main():
         print("\n".join(messages))
         if not ok:
             raise SystemExit("아직 보내지 않음. 고쳐서 저장한 뒤 다시 실행")
-    text = pack(text)
-    if input("로봇 주변에 사람과 물체가 없으면 Enter (그만두려면 q): ").strip().lower() == "q":
-        return
-    send(text)
-    input("보냄. 로봇을 멈추려면 Enter (다 움직였으면 Enter로 끝내기): ")
-    send("stopj(2.0)\n")
+    confirm_and_send(pack(text))
 
 
 if __name__ == "__main__":

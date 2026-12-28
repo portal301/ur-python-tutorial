@@ -13,12 +13,13 @@
 
 ## 이어서 모두 함께 하는 실습
 
-- [특이점에서 로봇이 무거워지고 멈춘다](../../Practice/02_singularity/README.md). 보호 정지를 보여 주고, 프리드라이브와 이동 탭의 관절 화살표로 푸는 방법까지 보여 준다
+- [특이점에서 로봇이 무거워지고 멈춘다](../../Practice/02_singularity/README.md). 미리보기([motion.html](../../Day2/motion.html))로 보호 정지를 보여 주고, 프리드라이브와 이동 탭의 관절 화살표로 푸는 방법까지 보여 준다
 - 실습 1: 손과 화살표로 움직인 뒤 시작 자세로 되돌리기 ([day1_v2.pptx](../day1_v2.pptx))
 
-## 정할 것
+## 프리드라이브 순서
 
-- 프리드라이브 순서: README 5절은 「반드시 로봇을 먼저 잡고 나서 버튼을 누릅니다」라고 가르친다. PolyScope 5.19 Software Handbook 1.4절 Freedrive의 NOTICE는 「Do not enable Freedrive while you are pushing or touching the robot.」이다. 두 문장이 반대로 읽히므로 가르칠 순서를 정해야 한다.
+- 로봇 팔에 닿지 않은 채 버튼을 누르고, 팔이 가만히 있는 것을 본 뒤에 잡는다. PPT와 README 5절을 이 순서로 맞췄다.
+- 근거: PolyScope 5.19 Software Handbook 1.4절 Freedrive의 NOTICE 「Do not enable Freedrive while you are pushing or touching the robot.」
 
 ## 더할 것
 

@@ -31,7 +31,7 @@ URCaps 확인과 설치, TCP와 페이로드 입력은 1일차에 프리드라�
 
 ## 고칠 것
 
-- 티치펜던트 README 8절은 OnRobot 2FG7 노드 기준이고, URCaps 설명의 사진은 Robotiq 그리퍼 화면이다. 교육장 그리퍼를 확인한 뒤 맞춘다.
+- 티치펜던트 README 8절은 OnRobot 2FG7 노드 기준이고, URCaps 설명과 PPT의 사진은 Robotiq 그리퍼 화면이며, 실습 4, 6의 코드는 OnRobot RG2-FT용이다. 교육장 그리퍼를 확인한 뒤 맞춘다.
 - 티치펜던트 README의 「[사진 필요]」 자리: 8절 2곳, 11절 1곳.
 
 ## 빠진 것

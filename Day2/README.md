@@ -26,7 +26,7 @@
 | 4 | 실습 6: [Pick & Place](../materials/teach_pendant/README.md#9-미션-pick--place) | 물체를 집어 다른 곳에 옮긴다 |
 | 5 | 실습 7: 루프, 실습 8: 서브프로그램 | 같은 동작을 되풀이하고, 이름을 붙여 부른다 |
 | 6 | 손으로 밀되 높이는 고정, 수식으로 하트 그리기 | 로봇이 움직이는 것을 본다 |
-| 7 | [힘 한계](../Practice/05_force_limit_stop/README.md) 낮추기 | 로봇이 스펀지에 닿아 멈추는 것을 본다 |
+| 7 | [힘 한계](../Practice/05_force_limit_stop/README.md)를 낮추면 어떻게 되는지 설명 | 설정 화면을 읽고, 값이 작으면 어디에서 멈출지 예상한다. 실제 설정은 바꾸지 않는다 |
 
 빨리 끝낸 학생에게만: Pick & Place의 [도전 과제](../materials/teach_pendant/README.md#도전-과제), Practice 4의 팀 시합, Practice 6(저울 누르기), Practice 7(블록 쌓기). 프로그램을 더 만들어야 합니다.
 

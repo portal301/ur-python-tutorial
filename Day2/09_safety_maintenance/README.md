@@ -20,4 +20,4 @@
 ## 빠진 것
 
 - 안전 설정 화면: PolyScope 5.19 Software Handbook 2장(Software Safety Configuration)과 5.13절(Safety).
-- 유지보수 점검: 소프트웨어 Handbook에는 유지보수 장이 없다. UR3e 사용자 설명서(하드웨어)가 필요하다.
+- 유지보수 점검: PPT 39장의 노트에 1분 설명만 있다. 점검 항목과 주기는 [UR3e 사용자 설명서의 Cleaning and Inspection](https://www.universal-robots.com/manuals/EN/HTML/SW5_26/Content/prod-usr-man/complianceUR3e/H_g5_sections/maintenance_and_repair/cleaning_inspection_en.htm) 표를 보고 교육장 담당자와 정한다.

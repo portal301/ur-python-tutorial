@@ -55,12 +55,7 @@ def main():
         raise SystemExit("\n".join(problems) + "\n아직 보내지 않음. 고쳐서 저장한 뒤 다시 실행")
     if choice == "f":
         print("전체 코드의 각도는 예시 값. 실제 로봇이면 내 로봇에서 잰 값으로 바꿨는지 확인")
-    text = robot.pack(text)
-    if input("로봇 주변에 사람과 물체가 없으면 Enter (그만두려면 q): ").strip().lower() == "q":
-        return
-    robot.send(text)
-    input("보냄. 로봇을 멈추려면 Enter (다 움직였으면 Enter로 끝내기): ")
-    robot.send("stopj(2.0)\n")
+    robot.confirm_and_send(robot.pack(text))
 
 
 if __name__ == "__main__":
