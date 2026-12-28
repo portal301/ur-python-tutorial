@@ -15,7 +15,7 @@
 | [2일차](Day2/README.md) | [6. 기본명령어 활용 실습](Day2/06_basic_commands_practice/README.md) | 있음 |
 | | [7. 고급명령어의 이해 및 활용 실습](Day2/07_advanced_commands/README.md) | 일부 (day2_v2.pptx) |
 | | [8. 그리퍼 및 TCP 설정 실습](Day2/08_gripper_tcp/README.md) | 일부 |
-| | [9. I/O 설정](Day2/09_io_setup/README.md) | 일부 (day2_v2.pptx) |
+| | [9. I/O 설정](Day2/09_io_setup/README.md) | 수업에서 뺌 |
 | | [10. 안전 및 유지보수](Day2/10_safety_maintenance/README.md) | 일부 |
 | [3일차](Day3/README.md) | 시간이 남을 때: RealSense 카메라 실습 3개 | 있음 |
 
@@ -26,7 +26,6 @@
 ## 폴더 구조
 
 ```
-pc_practice.pptx    1일차·2일차 로봇 스크립트 실습 PPT
 Day1/, Day2/        모듈별 폴더. README에 쓸 자료, 고칠 것, 빠진 것을 적음
 Day3/               시간이 남을 때 하는 카메라 실습. PPT, 연습 파일(practice/), 완성본(answer/)
 Practice/           모듈 실습 다음에 쓰는 도전 과제 실습 8개 (강사용 README)
@@ -34,7 +33,7 @@ materials/
   robot_intro/      슬라이드 robot_intro.pptx (16장)
   teach_pendant/    티치펜던트 실습 README (0~12절)
   gripper_urcaps/   URCaps 설명 (6일 과정 Session2 lecture1에서 두 절만 옮긴 사본)
-  usb_programs/     로봇 스크립트 실습. 한 줄씩 따라 쓰는 파일(tutorial/), 빈칸을 채우는 연습 파일 1~9번(practice/), 완성본 1~9번(answer/)
+  practice_programs/ 로봇 스크립트 실습 1~8. 빈칸 파일(practice/), 전체 코드(full_code/), 로봇으로 보내는 send.py
   scripts/          io_control.script (6일 과정 Session1 lecture2에서 복사)
 extra/              6일 과정 자료. 이 과정에서는 쓰지 않고, 모듈 README가 강사 참고용으로만 링크함
 ```

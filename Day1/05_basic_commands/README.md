@@ -9,9 +9,8 @@
 티치펜던트 README
 
 - [6. 첫 프로그램: 두 점 왕복하기](../../materials/teach_pendant/README.md#6-첫-프로그램-두-점-왕복하기) · [6.1 프로그램 만들기](../../materials/teach_pendant/README.md#61-프로그램-만들기): 이동, 웨이포인트
-- [실습 3: 두 점 왕복](../../materials/teach_pendant/README.md#실습-3-두-점-왕복): 학생이 처음 만드는 프로그램
-- [7. MoveJ와 MoveL 비교하기](../../materials/teach_pendant/README.md#7-movej와-movel-비교하기) · [실습 4: 경로 비교](../../materials/teach_pendant/README.md#실습-4-경로-비교): 실습 3에서 만든 프로그램을 쓴다
-- [실습 5: 그리퍼 동작 확인](../../materials/teach_pendant/README.md#실습-5-그리퍼-동작-확인)의 1번: 「기본」 > 「기다림」 명령
+- [두 점 왕복](../../materials/teach_pendant/README.md#실습-3-두-점-왕복): 학생이 처음 만드는 프로그램
+- [7. MoveJ와 MoveL 비교하기](../../materials/teach_pendant/README.md#7-movej와-movel-비교하기) · [경로 비교](../../materials/teach_pendant/README.md#실습-4-경로-비교): 두 점 왕복 프로그램을 고쳐 쓴다. PPT에서는 두 가지를 묶어 실습 3이라고 부른다
 
 ## 도전 과제
 
