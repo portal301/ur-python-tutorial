@@ -1,0 +1,33 @@
+# 심화 실습 전체 코드: 내가 정한 위치에서 물체 집어 오기
+# 각도는 UR3e의 예시 값. 집는 위치는 실습 6의 '집기'와 같은 곳
+
+# deg([각도 6개]): 도(°)로 쓴 각도 6개를 한 번에 라디안으로 바꾸기
+def deg(q):
+  return [d2r(q[0]), d2r(q[1]), d2r(q[2]), d2r(q[3]), d2r(q[4]), d2r(q[5])]
+end
+
+def pick_mission():
+  # 1. 값 정하기
+  start_joints = deg([0, -90, 90, -90, -90, 0])   # 시작 자세
+  goal_joints = deg([20.4, -72.7, 83.2, -100.5, -90, 20.4])   # 물체를 집는 자세
+  back = 0.10   # 집기 전에 물러나 있을 거리(m)
+  open_width = 70.0   # 그리퍼를 여는 폭(mm)
+  grip_width = 20.0   # 그리퍼를 닫는 폭(mm)
+  grip_force = 20.0   # 잡는 힘(N)
+
+  # 2. 위치 계산
+  goal_pos = get_forward_kin(goal_joints)   # 집는 위치
+  wait_pos = pose_trans(goal_pos, p[0, 0, 0-back, 0, 0, 0])   # 대기 위치
+
+  # 3. 동작
+  movej(start_joints, a=1.0, v=0.3)   # 시작 자세로 이동
+  rg2ft_grip(open_width, grip_force)   # 그리퍼 열기
+  movej(wait_pos, a=1.0, v=0.3)   # 대기 위치로 이동
+  movel(goal_pos, a=0.5, v=0.1)   # 집는 위치까지 직선으로 다가가기
+  rg2ft_grip(grip_width, grip_force)   # 그리퍼 닫기
+  movel(wait_pos, a=0.5, v=0.1)   # 대기 위치까지 직선으로 물러나기
+  movej(start_joints, a=1.0, v=0.3)   # 시작 자세로 돌아가기
+  rg2ft_grip(open_width, grip_force)   # 그리퍼 열기
+end
+
+pick_mission()
