@@ -1,10 +1,10 @@
-# 로봇 스크립트(.script)를 로봇으로 보내는 프로그램. 실습 1 ~ 8과 강사 시연에 모두 이 파일 하나만 사용
+# 로봇 스크립트(.script)를 로봇으로 보내는 프로그램. 이 파일 하나만 사용
 # 실행 버튼(▶)을 누르고 아래쪽 터미널에 입력
 #   0        연결 확인. 티치펜던트에 Hello 창이 뜨고 로봇은 움직이지 않음
 #   1 ~ 8    practice 폴더의 실습 파일을 검사하고, 빈칸이 모두 맞으면 보냄
 #   3f       3번의 전체 코드(full_code 폴더)를 보냄
 #   3r       3번의 실습 파일을 처음 상태로 되돌림. 쓴 내용은 지워짐
-#   21 ~ 24  demo 폴더의 강사 시연 파일을 보냄
+#   heart    demo 폴더의 파일은 번호 대신 이름을 써서 보냄
 import glob
 import json
 import os
@@ -101,19 +101,19 @@ def pack(text):
 
 def main():
     data = json.loads(read("library", "check_data.json"))
-    demos = {os.path.basename(p).split("_")[0]: os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "demo", "[0-9]*.script"))}
+    demos = sorted(os.path.basename(p)[:-len(".script")] for p in glob.glob(os.path.join(FOLDER, "demo", "*.script")))
     print("실습:", "  ".join(d["name"] for d in data.values()))
-    print("시연:", "  ".join(demos[n].replace(".script", "") for n in sorted(demos)))
-    choice = input("보낼 번호 (0은 연결 확인): ").strip().lower()
+    print("이름으로 보내기:", "  ".join(demos))
+    choice = input("보낼 번호나 이름 (0은 연결 확인): ").strip().lower()
     number, kind = (choice[:-1], choice[-1]) if choice[-1:] in ("f", "r") else (choice, "")
     if choice == "0":
         send('popup("Hello")\n')
         print("보냄. 티치펜던트에 Hello 창이 뜨면 연결된 것")
         return
     if choice in demos:
-        text = read("demo", demos[choice])
+        text = read("demo", choice + ".script")
     elif number not in data:
-        raise SystemExit(f"없는 번호: {choice}")
+        raise SystemExit(f"없는 번호나 이름: {choice}")
     elif kind == "r":
         if input(f"실습 {number}에 쓴 내용을 지우고 처음 상태로 되돌리려면 y 입력 후 Enter: ").strip().lower() == "y":
             with open(os.path.join(FOLDER, "practice", data[number]["name"] + "_practice.script"), "w", encoding="utf-8", newline="\n") as f:

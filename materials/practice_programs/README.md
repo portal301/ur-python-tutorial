@@ -7,12 +7,12 @@
 | [practice](practice) | 학생이 고치는 실습 파일 1~8번. 핵심 줄이 비어 있습니다. |
 | [full_code](full_code) | 빈칸 없는 전체 코드 1~8번 |
 | [send.py](send.py) | 빈칸을 검사하고 로봇으로 보내는 프로그램 |
-| [demo](demo) | 강사 시연 21~24번 |
+| [demo](demo) | 특이점, 하트 그리기처럼 보여 주는 동작 4개 |
 | [library](library) | `send.py`가 쓰는 파일. 고치지 않습니다. |
 
 ## 보내는 방법
 
-설치와 네트워크 연결은 [Day2/day2_pc_script.pptx](../../Day2/day2_pc_script.pptx)에 있습니다.
+설치와 네트워크 연결은 [Day1/day1_pc_script.pptx](../../Day1/day1_pc_script.pptx)에 있습니다.
 
 1. `send.py`의 `ROBOT_IP`를 로봇의 IP 주소로 바꾸고 저장합니다. 처음 한 번만 합니다. 내 PC의 가상 로봇(URSim)으로 보낼 때는 `"127.0.0.1"`을 씁니다.
 2. 실습 파일의 빈칸을 채우고 저장합니다(Ctrl + S).
@@ -26,35 +26,35 @@
 | `1` ~ `8` | 실습 파일을 검사하고 보냅니다. 틀리거나 비어 있으면 알려 주고 보내지 않습니다. |
 | `1f` ~ `8f` | 전체 코드를 보냅니다. |
 | `1r` ~ `8r` | 실습 파일을 처음 상태로 되돌립니다. 쓴 내용은 지워집니다. |
-| `21` ~ `24` | 강사 시연을 보냅니다. |
+| `heart` 등 이름 | [demo](demo) 폴더의 파일을 보냅니다. |
 
 「보내지 못함: timed out」은 `ROBOT_IP`에 적은 주소에 로봇이 없다는 뜻입니다. 실제 로봇이면 IP 주소, 랜 케이블, 전원을 확인하고, URSim이면 `ROBOT_IP`가 `"127.0.0.1"`인지 확인합니다.
 
 ## 실습
 
-코드 설명과 빈칸 채우기 화면은 [Day2/day2_v2.pptx](../../Day2/day2_v2.pptx)에 있습니다. 실습마다 「코드 설명 → 빈칸 채우기 → 티치펜던트에서 하기」 순서입니다. 움직임은 [Day2/motion.html](../../Day2/motion.html)에서 같은 번호로 미리 볼 수 있습니다.
+코드 설명과 빈칸 채우기 화면은 실습 1~3이 [Day1/day1_v2.pptx](../../Day1/day1_v2.pptx), 실습 4~8이 [Day2/day2_v2.pptx](../../Day2/day2_v2.pptx)에 있습니다. 실습 4~8은 「코드 설명 → 빈칸 채우기 → 티치펜던트에서 하기」 순서이고, 실습 1~3은 티치펜던트로 먼저 만든 뒤 코드로 씁니다. 움직임은 [Day2/motion.html](../../Day2/motion.html)에서 같은 번호로 미리 볼 수 있습니다.
 
-| 번호 | 실습 | 쓰는 내용 | 1일차에 티치펜던트로 |
+| 번호 | 실습 | 쓰는 내용 | 일차 |
 | --- | --- | --- | --- |
-| 1 | `1_go_home` 시작 자세로 이동 | `movej` | 만듦 |
-| 2 | `2_up_side` 위로, 옆으로 옮기기 | `movel`, `sleep` | 만듦 |
-| 3 | `3_path_compare` 같은 두 점을 두 방법으로 왕복 | `movej`와 `movel` | 만듦 |
-| 4 | `4_blend` 모서리를 둥글게 지나는 사각형 | 블렌드 반지름 `r` | |
-| 5 | `5_gripper` 그리퍼 닫고 열기 (RG2-FT 전용) | `rg2ft_grip` | |
-| 6 | `6_pick_place` 물체 옮기기 (RG2-FT 전용) | `movej`, `movel`, `rg2ft_grip` | |
-| 7 | `7_loop` 왕복하고 10초 쉬기를 3번 | `while`, `sleep` | |
-| 8 | `8_subprogram` 같은 동작을 두 곳에서 부르기 | `down_up()` | |
+| 1 | `1_go_home` 시작 자세로 이동 | `movej` | 1 |
+| 2 | `2_up_side` 위로, 옆으로 옮기기 | `movel`, `sleep` | 1 |
+| 3 | `3_path_compare` 같은 두 점을 두 방법으로 왕복 | `movej`와 `movel` | 1 |
+| 4 | `4_gripper` 그리퍼 닫고 열기 (RG2-FT 전용) | `rg2ft_grip` | 2 |
+| 5 | `5_blend` 모서리를 둥글게 지나는 사각형 | 블렌드 반지름 `r` | 2 |
+| 6 | `6_pick_place` 물체 옮기기 (RG2-FT 전용) | `movej`, `movel`, `rg2ft_grip` | 2 |
+| 7 | `7_loop` 왕복하고 10초 쉬기를 3번 | `while`, `sleep` | 2 |
+| 8 | `8_subprogram` 같은 동작을 두 곳에서 부르기 | `down_up()` | 2 |
 
-## 강사 시연
+## 이름으로 보내는 동작
 
-| 번호 | 동작 | 바꿔 볼 숫자 |
+| 이름 | 동작 | 바꿔 볼 숫자 |
 | --- | --- | --- |
-| 21 `21_singularity` | 팔을 직선으로 펴다가 특이점에서 보호 정지 | 없음 |
-| 22 `22_freedrive_plane` | 30초 동안 손으로 밀 수 있음. 높이는 고정 | 없음 |
-| 23 `23_fixed_tip` | 툴 끝점을 한 점에 두고 팔만 기울임 | `tilt` 10 ~ 25 |
-| 24 `24_heart` | 공중에 하트를 그림 | `k` 0.003 ~ 0.005, `total` 10 ~ 20 |
+| `singularity` | 팔을 직선으로 펴다가 특이점에서 보호 정지 | 없음 |
+| `freedrive_plane` | 30초 동안 손으로 밀 수 있음. 높이는 고정 | 없음 |
+| `fixed_tip` | 툴 끝점을 한 점에 두고 팔만 기울임 | `tilt` 10 ~ 25 |
+| `heart` | 공중에 하트를 그림 | `k` 0.003 ~ 0.005, `total` 10 ~ 20 |
 
-21번은 1일차에, 22 ~ 24번은 2일차에 보여 줍니다. 21번이 멈춘 뒤 푸는 방법은 [Day1/day1_v2.pptx](../../Day1/day1_v2.pptx)의 「특이점 푸는 방법」 두 장에 있습니다.
+`singularity`는 1일차에, 나머지는 2일차에 보여 줍니다. `singularity`로 로봇이 멈춘 뒤 푸는 방법은 [Day1/day1_v2.pptx](../../Day1/day1_v2.pptx)의 「특이점 푸는 방법」 두 장에 있습니다.
 
 ## 근거와 참고 자료
 
@@ -63,11 +63,11 @@
 | 파일 | 근거 |
 | --- | --- |
 | `1_go_home`, `2_up_side`, `3_path_compare` | `movej`·`movel` 46쪽 |
-| `4_blend` | [Practice 4](../../Practice/04_cycle_time_blend/README.md) |
-| `5_gripper`, `6_pick_place` | [gripper_example_rg2ft.script](../../extra/Session5_AI_robot/4_pick_and_place/scripts/gripper_example_rg2ft.script) |
-| `21_singularity` | [Practice 2](../../Practice/02_singularity/README.md) |
-| `22_freedrive_plane` | `freedrive_mode` 43쪽 |
-| `23_fixed_tip`, `24_heart` | `servoj` 53쪽, `get_inverse_kin` 62쪽, `pose_trans` 91쪽. 하트 수식은 [MathWorld의 Heart Curve](https://mathworld.wolfram.com/HeartCurve.html) |
+| `5_blend` | [Practice 4](../../Practice/04_cycle_time_blend/README.md) |
+| `4_gripper`, `6_pick_place` | [gripper_example_rg2ft.script](../../extra/Session5_AI_robot/4_pick_and_place/scripts/gripper_example_rg2ft.script) |
+| `singularity` | [Practice 2](../../Practice/02_singularity/README.md) |
+| `freedrive_plane` | `freedrive_mode` 43쪽 |
+| `fixed_tip`, `heart` | `servoj` 53쪽, `get_inverse_kin` 62쪽, `pose_trans` 91쪽. 하트 수식은 [MathWorld의 Heart Curve](https://mathworld.wolfram.com/HeartCurve.html) |
 | `send.py` | [외부 제어 강의 2](../../extra/Session1_ur_external_control/lecture2/README.md) |
 
 ## 주의

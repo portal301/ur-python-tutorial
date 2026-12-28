@@ -174,7 +174,57 @@
   "practice": "# 실습 3: 같은 두 점을 MoveJ와 MoveL로 왕복\n# 번호가 붙은 주석 아래의 빈 줄에 코드를 한 줄씩 쓰기\n\ndef path_compare():\n  # A와 B는 Base 각도만 다름 (-45도, 45도)\n  qA = [d2r(-45), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  qB = [d2r(45), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  pA = get_forward_kin(qA)   # 관절 각도 qA를 툴 끝점의 위치로 바꿈\n  pB = get_forward_kin(qB)\n  movej(qA, a=1.0, v=0.6)   # A에서 시작\n  sleep(1.0)\n  # ① movej로 qB까지 이동. 속도 0.1 ~ 0.6\n\n  sleep(1.0)\n  # ② movej로 qA까지 되돌아오기\n\n  sleep(1.0)\n  # ③ movel로 pB까지 이동. 가속도 0.5, 속도 0.05 ~ 0.2\n\n  sleep(1.0)\n  # ④ movel로 pA까지 되돌아오기\n\nend\n\npath_compare()\n"
  },
  "4": {
-  "name": "4_blend",
+  "name": "4_gripper",
+  "items": [
+   "def gripper_test():",
+   {
+    "mark": "①",
+    "re": "rg2ft_grip\\((-?\\d*\\.?\\d+),(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.0,
+      100.0
+     ],
+     [
+      3.0,
+      40.0
+     ]
+    ],
+    "hint": "rg2ft_grip(20.0, 20.0). 0 ~ 100, 3 ~ 40"
+   },
+   {
+    "mark": "②",
+    "re": "sleep\\((-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      1.0,
+      10.0
+     ]
+    ],
+    "hint": "sleep(2.0). 1 ~ 10"
+   },
+   {
+    "mark": "③",
+    "re": "rg2ft_grip\\((-?\\d*\\.?\\d+),(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.0,
+      100.0
+     ],
+     [
+      3.0,
+      40.0
+     ]
+    ],
+    "hint": "rg2ft_grip(50.0, 20.0). 0 ~ 100, 3 ~ 40"
+   },
+   "end",
+   "gripper_test()"
+  ],
+  "practice": "# 실습 4: 그리퍼 닫고 열기\n# 번호가 붙은 주석 아래의 빈 줄에 코드를 한 줄씩 쓰기\n\n# rg2ft_grip(폭, 힘): 그리퍼 회사(OnRobot)가 만든 명령\ndef gripper_test():\n  # ① 그리퍼 닫기. 폭 20 mm, 힘 20 N\n\n  # ② 2초 기다리기\n\n  # ③ 그리퍼 열기. 폭 50 mm, 힘 20 N\n\nend\n\ngripper_test()\n"
+ },
+ "5": {
+  "name": "5_blend",
   "items": [
    "def blend():",
    "  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
@@ -260,57 +310,7 @@
    "end",
    "blend()"
   ],
-  "practice": "# 실습 4: 블렌드 넣어 사각형 돌기\n# 번호가 붙은 주석 아래의 빈 줄에 코드를 한 줄씩 쓰기\n\ndef blend():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  movej(home, a=1.0, v=0.6)\n  c = get_forward_kin(home)   # home 자세일 때 툴 끝점의 값 6개\n  #   c[0] = X, c[1] = Y, c[2] = Z   c[3], c[4], c[5] = 방향\n  # p[X, Y, Z, RX, RY, RZ]는 툴 끝점의 값. 관절 각도가 아님\n  #   X, Y, Z: 위치(m)   RX, RY, RZ: 툴의 방향(rad)\n  # 네 모서리: 가운데 c에서 X, Y로 0.1 m씩 떨어진 위치\n  p1 = p[c[0]-0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]\n  p2 = p[c[0]+0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]\n  p3 = p[c[0]+0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]\n  p4 = p[c[0]-0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]\n  movel(p1, a=0.5, v=0.25)   # 출발점\n  # ① movel로 p2까지. 괄호 끝에 블렌드 반지름 r 넣기\n  #    50 mm는 r=0.05 (단위 m)\n\n  # ② p3까지. r도 넣기\n\n  # ③ p4까지. r도 넣기\n\n  # ④ p1으로 돌아오기. 정확히 도착해야 하므로 r 없이\n\nend\n\nblend()\n"
- },
- "5": {
-  "name": "5_gripper",
-  "items": [
-   "def gripper_test():",
-   {
-    "mark": "①",
-    "re": "rg2ft_grip\\((-?\\d*\\.?\\d+),(-?\\d*\\.?\\d+)\\)",
-    "range": [
-     [
-      0.0,
-      100.0
-     ],
-     [
-      3.0,
-      40.0
-     ]
-    ],
-    "hint": "rg2ft_grip(20.0, 20.0). 0 ~ 100, 3 ~ 40"
-   },
-   {
-    "mark": "②",
-    "re": "sleep\\((-?\\d*\\.?\\d+)\\)",
-    "range": [
-     [
-      1.0,
-      10.0
-     ]
-    ],
-    "hint": "sleep(2.0). 1 ~ 10"
-   },
-   {
-    "mark": "③",
-    "re": "rg2ft_grip\\((-?\\d*\\.?\\d+),(-?\\d*\\.?\\d+)\\)",
-    "range": [
-     [
-      0.0,
-      100.0
-     ],
-     [
-      3.0,
-      40.0
-     ]
-    ],
-    "hint": "rg2ft_grip(50.0, 20.0). 0 ~ 100, 3 ~ 40"
-   },
-   "end",
-   "gripper_test()"
-  ],
-  "practice": "# 실습 5: 그리퍼 닫고 열기\n# 번호가 붙은 주석 아래의 빈 줄에 코드를 한 줄씩 쓰기\n\n# rg2ft_grip(폭, 힘): 그리퍼 회사(OnRobot)가 만든 명령\ndef gripper_test():\n  # ① 그리퍼 닫기. 폭 20 mm, 힘 20 N\n\n  # ② 2초 기다리기\n\n  # ③ 그리퍼 열기. 폭 50 mm, 힘 20 N\n\nend\n\ngripper_test()\n"
+  "practice": "# 실습 5: 블렌드 넣어 사각형 돌기\n# 번호가 붙은 주석 아래의 빈 줄에 코드를 한 줄씩 쓰기\n\ndef blend():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  movej(home, a=1.0, v=0.6)\n  c = get_forward_kin(home)   # home 자세일 때 툴 끝점의 값 6개\n  #   c[0] = X, c[1] = Y, c[2] = Z   c[3], c[4], c[5] = 방향\n  # p[X, Y, Z, RX, RY, RZ]는 툴 끝점의 값. 관절 각도가 아님\n  #   X, Y, Z: 위치(m)   RX, RY, RZ: 툴의 방향(rad)\n  # 네 모서리: 가운데 c에서 X, Y로 0.1 m씩 떨어진 위치\n  p1 = p[c[0]-0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]\n  p2 = p[c[0]+0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]\n  p3 = p[c[0]+0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]\n  p4 = p[c[0]-0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]\n  movel(p1, a=0.5, v=0.25)   # 출발점\n  # ① movel로 p2까지. 괄호 끝에 블렌드 반지름 r 넣기\n  #    50 mm는 r=0.05 (단위 m)\n\n  # ② p3까지. r도 넣기\n\n  # ③ p4까지. r도 넣기\n\n  # ④ p1으로 돌아오기. 정확히 도착해야 하므로 r 없이\n\nend\n\nblend()\n"
  },
  "6": {
   "name": "6_pick_place",
