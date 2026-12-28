@@ -1,4 +1,4 @@
-# 실습 1: 화면을 클릭한 곳까지의 거리 재기
+# 카메라 실습 1: 화면을 클릭한 곳까지의 거리 재기
 # 끝낼 때는 카메라 화면을 누르고 q
 import cv2
 from camera import Camera

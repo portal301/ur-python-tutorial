@@ -27,7 +27,7 @@
 
 ```
 Day1/, Day2/        모듈별 폴더. README에 쓸 자료, 고칠 것, 빠진 것을 적음
-Day3/               시간이 남을 때 하는 카메라 실습. PPT, 연습 파일(practice/), 완성본(answer/)
+Day3/               시간이 남을 때 하는 카메라 실습. PPT, 빈칸 파일(practice/), 전체 코드(full_code/)
 Practice/           모듈 실습 다음에 쓰는 도전 과제 실습 8개 (강사용 README)
 materials/
   robot_intro/      슬라이드 robot_intro.pptx (16장)
