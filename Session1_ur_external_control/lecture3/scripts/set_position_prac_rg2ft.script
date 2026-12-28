@@ -3106,12 +3106,12 @@ def set_position_prac():
     end
 
     # ---------- 1. 값 정하기 ----------
-    # q_ref  : 기준 자세. 관절값 6개 [도]  → deg([ ... ]) 안에 펜던트에 보이는 각도를 그대로 적기
-    # p_goal : 도착 위치. x, y, z [m] / rx, ry, rz [rad]   (펜던트는 mm 이므로 1000으로 나눠서 적기)
-    # p_rel  : 도착 위치에서 얼마나 떨어져서 대기할지. 툴 방향 기준 [m]
-    q_ref = deg([86.50, -76.52, 66.76, -169.57, -86.18, -6.83])
-    p_goal = p[-0.3904, -0.5719, 0.4883, -1.9879, -1.8757, 0.6752]
-    p_rel = p[0.0, 0.0, -0.15, 0.0, 0.0, 0.0]
+    # start_joints : 시작 자세. 관절값 6개 [도]  → deg([ ... ]) 안에 펜던트에 보이는 각도를 그대로 적기
+    # goal_pos     : 도착 위치. x, y, z [m] / rx, ry, rz [rad]   (펜던트는 mm 이므로 1000으로 나눠서 적기)
+    # back_pos     : 도착 위치에서 얼마나 떨어져서 대기할지. 툴 방향 기준 [m]
+    start_joints = deg([86.50, -76.52, 66.76, -169.57, -86.18, -6.83])
+    goal_pos = p[-0.3904, -0.5719, 0.4883, -1.9879, -1.8757, 0.6752]
+    back_pos = p[0.0, 0.0, -0.15, 0.0, 0.0, 0.0]
 
     # 그리퍼: 벌리는 폭 [mm], 잡는 폭 [mm], 잡는 힘 [N]
     open_width = 100.0
@@ -3121,23 +3121,23 @@ def set_position_prac():
     # 그리퍼 초기화
     rg2ft_grip(open_width, 40.0)
 
-    # 대기 위치 = 도착 위치에서 p_rel 만큼 떨어진 곳
-    p_ready = pose_trans(p_goal, p_rel)
+    # wait_pos     : 대기 위치 = 도착 위치에서 back_pos 만큼 떨어진 곳
+    wait_pos = pose_trans(goal_pos, back_pos)
 
     # ---------- 2. 움직이기 ----------
     # movej(목표, a=가속도, v=속도) : 관절을 돌려서 이동 (빠르고 자유로운 이동)
     # movel(목표, a=가속도, v=속도) : 툴이 직선으로 이동 (물체에 다가갈 때)
     # 목표에는 관절값 deg([ ... ]) 또는 위치값 p[ ... ] 을 넣을 수 있습니다.
 
-    # 기준 자세로 이동
-    movej(q_ref, a = 1.2, v = 0.3)
+    # 시작 자세로 이동
+    movej(start_joints, a = 1.2, v = 0.3)
 
     # 그리퍼 벌리기
     rg2ft_grip(open_width, 40.0)
 
     # 대기 위치로 이동한 뒤, 도착 위치까지 직선으로 천천히 접근
-    movej(p_ready, a = 1.2, v = 0.3)
-    movel(p_goal, a = 1.2, v = 0.1)
+    movej(wait_pos, a = 1.2, v = 0.3)
+    movel(goal_pos, a = 1.2, v = 0.1)
 
     # 그리퍼 닫기 (잡기)
     rg2ft_grip(grip_width, grip_force)
@@ -3146,10 +3146,10 @@ def set_position_prac():
     # 아래 줄 앞의 # 을 지우면 실행됩니다. 숫자를 바꾸거나 줄을 더 추가해 보세요.
 
     # 잡은 채로 대기 위치까지 직선으로 물러나기
-    movel(p_ready, a = 1.2, v = 0.1)
+    movel(wait_pos, a = 1.2, v = 0.1)
 
-    # 기준 자세로 돌아가기
-    movej(q_ref, a = 1.2, v = 0.3)
+    # 시작 자세로 돌아가기
+    movej(start_joints, a = 1.2, v = 0.3)
 
     # 그리퍼 벌려서 놓기
     rg2ft_grip(open_width, 40.0)
