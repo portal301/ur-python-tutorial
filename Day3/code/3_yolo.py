@@ -1,4 +1,4 @@
-# 카메라 실습 3: AI(YOLO)로 물체를 찾아 이름과 거리 표시하기
+# 카메라 3: AI(YOLO)로 물체를 찾아 이름과 거리 표시하기
 # 끝낼 때는 카메라 화면을 누르고 q
 import cv2
 from ultralytics import YOLO

@@ -1,4 +1,4 @@
-# 카메라에서 사진과 거리를 읽는 코드. 카메라 실습 1~3이 함께 사용. 고칠 곳 없음
+# 카메라에서 사진과 거리를 읽는 코드. 1_distance, 2_color, 3_yolo가 함께 사용. 고칠 곳 없음
 import cv2
 import numpy as np
 

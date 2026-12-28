@@ -1,4 +1,4 @@
-# 카메라 실습 1: 화면을 클릭한 곳까지의 거리 재기
+# 카메라 1: 화면을 클릭한 곳까지의 거리 재기
 # 끝낼 때는 카메라 화면을 누르고 q
 import cv2
 from camera import Camera
@@ -19,10 +19,9 @@ while cv2.waitKey(30) != ord("q"):
     image = cam.read()
     x, y = point
     # ① (x, y)까지의 거리 읽기. 단위는 m
-    #    cam.distance(x, y) 사용
-    distance = 0
-    # ② m를 cm로 바꾸기. 1 m = 100 cm
-    cm = distance
+    distance = cam.distance(x, y)
+    # ② m를 cm로 바꾸기
+    cm = distance * 100
     cv2.circle(image, (x, y), 6, (0, 0, 255), -1)
     cv2.putText(image, f"{cm:.0f} cm", (x + 12, y),
                 0, 1, (0, 0, 255), 2)
