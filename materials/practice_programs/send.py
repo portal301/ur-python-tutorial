@@ -1,0 +1,140 @@
+# 로봇 스크립트(.script)를 로봇으로 보내는 프로그램. 실습 1 ~ 8과 강사 시연에 모두 이 파일 하나만 사용
+# 실행 버튼(▶)을 누르고 아래쪽 터미널에 입력
+#   0        연결 확인. 티치펜던트에 Hello 창이 뜨고 로봇은 움직이지 않음
+#   1 ~ 8    practice 폴더의 실습 파일을 검사하고, 빈칸이 모두 맞으면 보냄
+#   3f       3번의 전체 코드(full_code 폴더)를 보냄
+#   3r       3번의 실습 파일을 처음 상태로 되돌림. 쓴 내용은 지워짐
+#   21 ~ 24  demo 폴더의 강사 시연 파일을 보냄
+import glob
+import json
+import os
+import re
+import socket
+import textwrap
+import time
+
+ROBOT_IP = "127.0.0.1"     # 로봇의 IP 주소로 바꾸기. 내 PC의 가상 로봇(URSim)이면 "127.0.0.1"
+
+URSIM = ROBOT_IP in ("127.0.0.1", "localhost")
+PORTS = [30002, 32002] if URSIM else [30002]      # 로봇이 스크립트를 받는 포트. URSim은 32002로 열어 둔 경우도 있음
+FOLDER = os.path.dirname(os.path.abspath(__file__))      # 이 파일이 있는 폴더. 어디에 복사해도 여기서부터 찾음
+
+
+def read(*path):
+    with open(os.path.join(FOLDER, *path), encoding="utf-8-sig") as f:
+        return f.read()
+
+
+def code_lines(text):
+    """주석과 빈 줄을 뺀 줄만 (줄 번호, 내용)으로 반환"""
+    lines = [(n, line.split("#")[0].rstrip()) for n, line in enumerate(text.split("\n"), 1)]
+    return [(n, line) for n, line in lines if line.strip()]
+
+
+def fits(item, line):
+    """원래 있던 줄(글자) 또는 빈칸(검사식)과 모양이 맞는지. 띄어쓰기 차이는 무시"""
+    line = re.sub(r"\s+", "", line)
+    if isinstance(item, str):
+        return re.sub(r"\s+", "", item) == line
+    return re.fullmatch(item["re"], line)
+
+
+def check(text, items):
+    """빈칸을 검사해 (모두 맞는지, 보여 줄 말 목록)을 반환"""
+    lines, messages, ok = code_lines(text), [], True
+    for k, item in enumerate(items):
+        number, line = lines[0] if lines else (0, "")
+        found = fits(item, line)
+        if isinstance(item, str):
+            if not found:
+                now = f"{number}번째 줄이 다름: {line.strip()}" if lines else "뒤쪽 줄이 지워짐"
+                return False, messages + [f"{now}\n   원래 줄: {item.strip()}"]
+        elif not found:
+            ok = False
+            rest = items[k + 1:]
+            until = next((i for i, x in enumerate(rest) if isinstance(x, str)), len(rest) - 1)
+            if not lines or any(fits(x, line) for x in rest[:until + 1]):
+                messages.append(f"{item['mark']} 비어 있음")
+                continue                  # 이 줄은 다음 빈칸이나 원래 줄에서 다시 확인
+            messages.append(f"{item['mark']} 다시 확인: {line.strip()}\n   힌트: {item['hint']}")
+        elif all(low <= float(v) <= high for v, (low, high) in zip(found.groups(), item["range"])):
+            messages.append(f"{item['mark']} 맞음: {line.strip()}")
+        else:
+            ok = False
+            messages.append(f"{item['mark']} 숫자가 범위를 벗어남: {line.strip()}\n   힌트: {item['hint']}")
+        lines = lines[1:]
+    if lines:
+        return False, messages + [f"{lines[0][0]}번째 줄은 원래 없던 줄: {lines[0][1].strip()}"]
+    return ok, messages
+
+
+def send(text):
+    """로봇으로 보내고, 스크립트를 다 받을 때까지 1초 동안 연결 유지"""
+    error = None
+    for port in PORTS:
+        try:
+            with socket.create_connection((ROBOT_IP, port), timeout=5) as robot:
+                robot.sendall(text.encode())
+                end = time.time() + 1.0
+                while time.time() < end:
+                    robot.recv(65536)
+            return
+        except OSError as e:
+            error = e
+    raise SystemExit(f"로봇({ROBOT_IP})에 보내지 못함: {error}\n"
+                     "실제 로봇: 로봇 IP, 랜 케이블, 로봇 전원, 원격 제어 상태 확인\n"
+                     "URSim: send.py의 ROBOT_IP를 127.0.0.1로 바꾸고 저장, URSim이 켜져 있는지 확인")
+
+
+def pack(text):
+    """주석을 빼고, 그리퍼를 쓰는 파일이면 그리퍼 회사의 명령 모음과 하나로 묶음"""
+    text = "\n".join(line for _, line in code_lines(text)) + "\n"
+    if "rg2ft_grip(" not in text:
+        return text
+    if URSIM:
+        print("URSim에는 그리퍼가 없어서 그리퍼 명령을 1초 기다림으로 바꿔 보냄")
+        library = "def rg2ft_grip(width, force):\n  sleep(1.0)\nend\n"
+    else:
+        library = read("library", "rg2ft_library.script")
+    return "def program():\n" + textwrap.indent(library + text, "  ") + "end\n"      # 들여쓰지 않으면 로봇이 받지 못함
+
+
+def main():
+    data = json.loads(read("library", "check_data.json"))
+    demos = {os.path.basename(p).split("_")[0]: os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "demo", "[0-9]*.script"))}
+    print("실습:", "  ".join(d["name"] for d in data.values()))
+    print("시연:", "  ".join(demos[n].replace(".script", "") for n in sorted(demos)))
+    choice = input("보낼 번호 (0은 연결 확인): ").strip().lower()
+    number, kind = (choice[:-1], choice[-1]) if choice[-1:] in ("f", "r") else (choice, "")
+    if choice == "0":
+        send('popup("Hello")\n')
+        print("보냄. 티치펜던트에 Hello 창이 뜨면 연결된 것")
+        return
+    if choice in demos:
+        text = read("demo", demos[choice])
+    elif number not in data:
+        raise SystemExit(f"없는 번호: {choice}")
+    elif kind == "r":
+        if input(f"실습 {number}에 쓴 내용을 지우고 처음 상태로 되돌리려면 y 입력 후 Enter: ").strip().lower() == "y":
+            with open(os.path.join(FOLDER, "practice", data[number]["name"] + "_practice.script"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(data[number]["practice"])
+            print("처음 상태로 되돌림")
+        return
+    elif kind == "f":
+        text = read("full_code", data[number]["name"] + ".script")
+    else:
+        text = read("practice", data[number]["name"] + "_practice.script")
+        ok, messages = check(text, data[number]["items"])
+        print("\n".join(messages))
+        if not ok:
+            raise SystemExit("아직 보내지 않음. 고쳐서 저장한 뒤 다시 실행")
+    text = pack(text)
+    if input("로봇 주변에 사람과 물체가 없으면 Enter (그만두려면 q): ").strip().lower() == "q":
+        return
+    send(text)
+    input("보냄. 로봇을 멈추려면 Enter (다 움직였으면 Enter로 끝내기): ")
+    send("stopj(2.0)\n")
+
+
+if __name__ == "__main__":
+    main()

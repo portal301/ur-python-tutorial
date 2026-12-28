@@ -1,0 +1,24 @@
+# 실습 2: 위로 올라갔다가 옆으로 옮기기
+# 번호가 붙은 주석 아래의 빈 줄에 코드를 한 줄씩 쓰기
+
+def up_side():
+  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]
+  movej(home, a=1.0, v=0.5)   # 시작 자세로 이동
+  # p[X, Y, Z, RX, RY, RZ]는 툴 끝점의 값. 관절 각도가 아님
+  #   X, Y, Z: 위치(m)   RX, RY, RZ: 툴의 방향(rad)
+  low = get_target_tcp_pose()   # 지금 툴 끝점의 위치
+  high = pose_add(low, p[0, 0, 0.1, 0, 0, 0])   # low에서 Z로 0.1 m 위
+  side = pose_add(high, p[0, -0.1, 0, 0, 0, 0])   # high에서 Y로 0.1 m 옆
+  # ① high까지 직선으로 올라가기. movel(위치, a=가속도, v=속도)
+  #    가속도 0.5, 속도 0.05 ~ 0.2
+
+  # ② side까지 옆으로 가기
+
+  # ③ 1초 기다리기. sleep(초)
+
+  # ④ high로 되돌아오기
+
+  movel(low, a=0.5, v=0.1)   # 처음 높이로 내려오기
+end
+
+up_side()

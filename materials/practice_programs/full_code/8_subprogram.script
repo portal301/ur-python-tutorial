@@ -1,0 +1,25 @@
+# 실습 8 전체 코드: 서브프로그램을 만들어 두 곳에서 부르기
+def subprogram():
+  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]
+  c = get_forward_kin(home)   # home 자세일 때 툴 끝점의 값 6개
+  #   c[0] = X, c[1] = Y, c[2] = Z   c[3], c[4], c[5] = 방향
+  # p[X, Y, Z, RX, RY, RZ]는 툴 끝점의 값. 관절 각도가 아님
+  #   X, Y, Z: 위치(m)   RX, RY, RZ: 툴의 방향(rad)
+  left = p[c[0], c[1]-0.1, c[2], c[3], c[4], c[5]]   # Y -0.1 m
+  right = p[c[0], c[1]+0.1, c[2], c[3], c[4], c[5]]   # Y +0.1 m
+
+  def down_up():   # 서브프로그램 만들기
+    top = get_target_tcp_pose()   # 지금 툴 끝점의 위치
+    bottom = pose_add(top, p[0, 0, -0.05, 0, 0, 0])   # 0.05 m 아래
+    movel(bottom, a=0.5, v=0.1)   # 내려가기
+    sleep(0.5)
+    movel(top, a=0.5, v=0.1)   # 올라오기
+  end
+
+  movej(left, a=1.0, v=0.6)   # 왼쪽으로
+  down_up()   # 왼쪽에서 부르기
+  movej(right, a=1.0, v=0.6)   # 오른쪽으로
+  down_up()   # 오른쪽에서 부르기
+end
+
+subprogram()

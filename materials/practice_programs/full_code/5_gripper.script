@@ -1,0 +1,9 @@
+# 실습 5 전체 코드: 그리퍼 닫고 열기
+# rg2ft_grip(폭, 힘): 그리퍼 회사(OnRobot)가 만든 명령
+def gripper_test():
+  rg2ft_grip(20.0, 20.0)   # 폭 20 mm까지 힘 20 N으로 닫기
+  sleep(2.0)   # 2초 기다리기
+  rg2ft_grip(50.0, 20.0)   # 폭 50 mm까지 열기
+end
+
+gripper_test()

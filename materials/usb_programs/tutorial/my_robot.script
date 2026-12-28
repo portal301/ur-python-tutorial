@@ -1,6 +1,0 @@
-def my_robot():
-  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]
-
-end
-
-my_robot()

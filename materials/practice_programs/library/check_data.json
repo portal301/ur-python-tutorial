@@ -1,0 +1,527 @@
+{
+ "1": {
+  "name": "1_go_home",
+  "items": [
+   "def go_home():",
+   "  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   {
+    "mark": "①",
+    "re": "movej\\(home,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      1.0
+     ],
+     [
+      0.1,
+      0.5
+     ]
+    ],
+    "hint": "movej(home, a=1.0, v=0.5). a는 0.1 ~ 1, v는 0.1 ~ 0.5"
+   },
+   "end",
+   "go_home()"
+  ],
+  "practice": "# 실습 1: 시작 자세로 이동\n# 번호가 붙은 주석 아래의 빈 줄에 코드를 한 줄씩 쓰기\n\ndef go_home():\n  # 관절 6개의 각도: Base, Shoulder, Elbow, Wrist 1, 2, 3\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  # ① home으로 이동. movej(도착 자세, a=가속도, v=속도)\n  #    가속도 1.0, 속도 0.1 ~ 0.5\n\nend\n\ngo_home()\n"
+ },
+ "2": {
+  "name": "2_up_side",
+  "items": [
+   "def up_side():",
+   "  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   "  movej(home, a=1.0, v=0.5)",
+   "  low = get_target_tcp_pose()",
+   "  high = pose_add(low, p[0, 0, 0.1, 0, 0, 0])",
+   "  side = pose_add(high, p[0, -0.1, 0, 0, 0, 0])",
+   {
+    "mark": "①",
+    "re": "movel\\(high,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.2
+     ]
+    ],
+    "hint": "movel(high, a=0.5, v=0.1). a는 0.1 ~ 0.5, v는 0.02 ~ 0.2"
+   },
+   {
+    "mark": "②",
+    "re": "movel\\(side,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.2
+     ]
+    ],
+    "hint": "movel(side, a=0.5, v=0.1). a는 0.1 ~ 0.5, v는 0.02 ~ 0.2"
+   },
+   {
+    "mark": "③",
+    "re": "sleep\\((-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      1.0,
+      5.0
+     ]
+    ],
+    "hint": "sleep(1.0). 1 ~ 5"
+   },
+   {
+    "mark": "④",
+    "re": "movel\\(high,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.2
+     ]
+    ],
+    "hint": "movel(high, a=0.5, v=0.1). a는 0.1 ~ 0.5, v는 0.02 ~ 0.2"
+   },
+   "  movel(low, a=0.5, v=0.1)",
+   "end",
+   "up_side()"
+  ],
+  "practice": "# 실습 2: 위로 올라갔다가 옆으로 옮기기\n# 번호가 붙은 주석 아래의 빈 줄에 코드를 한 줄씩 쓰기\n\ndef up_side():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  movej(home, a=1.0, v=0.5)   # 시작 자세로 이동\n  # p[X, Y, Z, RX, RY, RZ]는 툴 끝점의 값. 관절 각도가 아님\n  #   X, Y, Z: 위치(m)   RX, RY, RZ: 툴의 방향(rad)\n  low = get_target_tcp_pose()   # 지금 툴 끝점의 위치\n  high = pose_add(low, p[0, 0, 0.1, 0, 0, 0])   # low에서 Z로 0.1 m 위\n  side = pose_add(high, p[0, -0.1, 0, 0, 0, 0])   # high에서 Y로 0.1 m 옆\n  # ① high까지 직선으로 올라가기. movel(위치, a=가속도, v=속도)\n  #    가속도 0.5, 속도 0.05 ~ 0.2\n\n  # ② side까지 옆으로 가기\n\n  # ③ 1초 기다리기. sleep(초)\n\n  # ④ high로 되돌아오기\n\n  movel(low, a=0.5, v=0.1)   # 처음 높이로 내려오기\nend\n\nup_side()\n"
+ },
+ "3": {
+  "name": "3_path_compare",
+  "items": [
+   "def path_compare():",
+   "  qA = [d2r(-45), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   "  qB = [d2r(45), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   "  pA = get_forward_kin(qA)",
+   "  pB = get_forward_kin(qB)",
+   "  movej(qA, a=1.0, v=0.6)",
+   "  sleep(1.0)",
+   {
+    "mark": "①",
+    "re": "movej\\(qB,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      1.0
+     ],
+     [
+      0.1,
+      0.6
+     ]
+    ],
+    "hint": "movej(qB, a=1.0, v=0.6). a는 0.1 ~ 1, v는 0.1 ~ 0.6"
+   },
+   "  sleep(1.0)",
+   {
+    "mark": "②",
+    "re": "movej\\(qA,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      1.0
+     ],
+     [
+      0.1,
+      0.6
+     ]
+    ],
+    "hint": "movej(qA, a=1.0, v=0.6). a는 0.1 ~ 1, v는 0.1 ~ 0.6"
+   },
+   "  sleep(1.0)",
+   {
+    "mark": "③",
+    "re": "movel\\(pB,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.05,
+      0.2
+     ]
+    ],
+    "hint": "movel(pB, a=0.5, v=0.2). a는 0.1 ~ 0.5, v는 0.05 ~ 0.2"
+   },
+   "  sleep(1.0)",
+   {
+    "mark": "④",
+    "re": "movel\\(pA,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.05,
+      0.2
+     ]
+    ],
+    "hint": "movel(pA, a=0.5, v=0.2). a는 0.1 ~ 0.5, v는 0.05 ~ 0.2"
+   },
+   "end",
+   "path_compare()"
+  ],
+  "practice": "# 실습 3: 같은 두 점을 MoveJ와 MoveL로 왕복\n# 번호가 붙은 주석 아래의 빈 줄에 코드를 한 줄씩 쓰기\n\ndef path_compare():\n  # A와 B는 Base 각도만 다름 (-45도, 45도)\n  qA = [d2r(-45), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  qB = [d2r(45), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  pA = get_forward_kin(qA)   # 관절 각도 qA를 툴 끝점의 위치로 바꿈\n  pB = get_forward_kin(qB)\n  movej(qA, a=1.0, v=0.6)   # A에서 시작\n  sleep(1.0)\n  # ① movej로 qB까지 이동. 속도 0.1 ~ 0.6\n\n  sleep(1.0)\n  # ② movej로 qA까지 되돌아오기\n\n  sleep(1.0)\n  # ③ movel로 pB까지 이동. 가속도 0.5, 속도 0.05 ~ 0.2\n\n  sleep(1.0)\n  # ④ movel로 pA까지 되돌아오기\n\nend\n\npath_compare()\n"
+ },
+ "4": {
+  "name": "4_blend",
+  "items": [
+   "def blend():",
+   "  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   "  movej(home, a=1.0, v=0.6)",
+   "  c = get_forward_kin(home)",
+   "  p1 = p[c[0]-0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]",
+   "  p2 = p[c[0]+0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]",
+   "  p3 = p[c[0]+0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]",
+   "  p4 = p[c[0]-0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]",
+   "  movel(p1, a=0.5, v=0.25)",
+   {
+    "mark": "①",
+    "re": "movel\\(p2,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+),r=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.25
+     ],
+     [
+      0.01,
+      0.05
+     ]
+    ],
+    "hint": "movel(p2, a=0.5, v=0.25, r=0.05). a는 0.1 ~ 0.5, v는 0.02 ~ 0.25, r는 0.01 ~ 0.05"
+   },
+   {
+    "mark": "②",
+    "re": "movel\\(p3,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+),r=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.25
+     ],
+     [
+      0.01,
+      0.05
+     ]
+    ],
+    "hint": "movel(p3, a=0.5, v=0.25, r=0.05). a는 0.1 ~ 0.5, v는 0.02 ~ 0.25, r는 0.01 ~ 0.05"
+   },
+   {
+    "mark": "③",
+    "re": "movel\\(p4,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+),r=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.25
+     ],
+     [
+      0.01,
+      0.05
+     ]
+    ],
+    "hint": "movel(p4, a=0.5, v=0.25, r=0.05). a는 0.1 ~ 0.5, v는 0.02 ~ 0.25, r는 0.01 ~ 0.05"
+   },
+   {
+    "mark": "④",
+    "re": "movel\\(p1,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.25
+     ]
+    ],
+    "hint": "movel(p1, a=0.5, v=0.25). a는 0.1 ~ 0.5, v는 0.02 ~ 0.25"
+   },
+   "end",
+   "blend()"
+  ],
+  "practice": "# 실습 4: 블렌드 넣어 사각형 돌기\n# 번호가 붙은 주석 아래의 빈 줄에 코드를 한 줄씩 쓰기\n\ndef blend():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  movej(home, a=1.0, v=0.6)\n  c = get_forward_kin(home)   # home 자세일 때 툴 끝점의 값 6개\n  #   c[0] = X, c[1] = Y, c[2] = Z   c[3], c[4], c[5] = 방향\n  # p[X, Y, Z, RX, RY, RZ]는 툴 끝점의 값. 관절 각도가 아님\n  #   X, Y, Z: 위치(m)   RX, RY, RZ: 툴의 방향(rad)\n  # 네 모서리: 가운데 c에서 X, Y로 0.1 m씩 떨어진 위치\n  p1 = p[c[0]-0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]\n  p2 = p[c[0]+0.1, c[1]-0.1, c[2], c[3], c[4], c[5]]\n  p3 = p[c[0]+0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]\n  p4 = p[c[0]-0.1, c[1]+0.1, c[2], c[3], c[4], c[5]]\n  movel(p1, a=0.5, v=0.25)   # 출발점\n  # ① movel로 p2까지. 괄호 끝에 블렌드 반지름 r 넣기\n  #    50 mm는 r=0.05 (단위 m)\n\n  # ② p3까지. r도 넣기\n\n  # ③ p4까지. r도 넣기\n\n  # ④ p1으로 돌아오기. 정확히 도착해야 하므로 r 없이\n\nend\n\nblend()\n"
+ },
+ "5": {
+  "name": "5_gripper",
+  "items": [
+   "def gripper_test():",
+   {
+    "mark": "①",
+    "re": "rg2ft_grip\\((-?\\d*\\.?\\d+),(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.0,
+      100.0
+     ],
+     [
+      3.0,
+      40.0
+     ]
+    ],
+    "hint": "rg2ft_grip(20.0, 20.0). 0 ~ 100, 3 ~ 40"
+   },
+   {
+    "mark": "②",
+    "re": "sleep\\((-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      1.0,
+      10.0
+     ]
+    ],
+    "hint": "sleep(2.0). 1 ~ 10"
+   },
+   {
+    "mark": "③",
+    "re": "rg2ft_grip\\((-?\\d*\\.?\\d+),(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.0,
+      100.0
+     ],
+     [
+      3.0,
+      40.0
+     ]
+    ],
+    "hint": "rg2ft_grip(50.0, 20.0). 0 ~ 100, 3 ~ 40"
+   },
+   "end",
+   "gripper_test()"
+  ],
+  "practice": "# 실습 5: 그리퍼 닫고 열기\n# 번호가 붙은 주석 아래의 빈 줄에 코드를 한 줄씩 쓰기\n\n# rg2ft_grip(폭, 힘): 그리퍼 회사(OnRobot)가 만든 명령\ndef gripper_test():\n  # ① 그리퍼 닫기. 폭 20 mm, 힘 20 N\n\n  # ② 2초 기다리기\n\n  # ③ 그리퍼 열기. 폭 50 mm, 힘 20 N\n\nend\n\ngripper_test()\n"
+ },
+ "6": {
+  "name": "6_pick_place",
+  "items": [
+   "def pick_place():",
+   "  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   "  movej(home, a=1.0, v=0.6)",
+   "  c = get_forward_kin(home)",
+   "  pick_up = p[c[0], c[1]-0.12, c[2], c[3], c[4], c[5]]",
+   "  pick = p[c[0], c[1]-0.12, c[2]-0.05, c[3], c[4], c[5]]",
+   "  place_up = p[c[0], c[1]+0.12, c[2], c[3], c[4], c[5]]",
+   "  place = p[c[0], c[1]+0.12, c[2]-0.05, c[3], c[4], c[5]]",
+   "  rg2ft_grip(70.0, 20.0)",
+   "  movej(pick_up, a=1.0, v=0.6)",
+   "  movel(pick, a=0.5, v=0.1)",
+   "  rg2ft_grip(20.0, 20.0)",
+   "  sleep(0.5)",
+   "  movel(pick_up, a=0.5, v=0.1)",
+   {
+    "mark": "①",
+    "re": "movej\\(place_up,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      1.0
+     ],
+     [
+      0.1,
+      0.6
+     ]
+    ],
+    "hint": "movej(place_up, a=1.0, v=0.6). a는 0.1 ~ 1, v는 0.1 ~ 0.6"
+   },
+   {
+    "mark": "②",
+    "re": "movel\\(place,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.1
+     ]
+    ],
+    "hint": "movel(place, a=0.5, v=0.1). a는 0.1 ~ 0.5, v는 0.02 ~ 0.1"
+   },
+   {
+    "mark": "③",
+    "re": "rg2ft_grip\\((-?\\d*\\.?\\d+),(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      50.0,
+      100.0
+     ],
+     [
+      3.0,
+      40.0
+     ]
+    ],
+    "hint": "rg2ft_grip(70.0, 20.0). 50 ~ 100, 3 ~ 40"
+   },
+   "  sleep(0.5)",
+   {
+    "mark": "④",
+    "re": "movel\\(place_up,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.1
+     ]
+    ],
+    "hint": "movel(place_up, a=0.5, v=0.1). a는 0.1 ~ 0.5, v는 0.02 ~ 0.1"
+   },
+   "end",
+   "pick_place()"
+  ],
+  "practice": "# 실습 6: 물체를 집어 옮기기(Pick & Place)\n# 번호가 붙은 주석 아래의 빈 줄에 코드를 한 줄씩 쓰기\n\ndef pick_place():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  movej(home, a=1.0, v=0.6)\n  c = get_forward_kin(home)   # home 자세일 때 툴 끝점의 값 6개\n  #   c[0] = X, c[1] = Y, c[2] = Z   c[3], c[4], c[5] = 방향\n  # p[X, Y, Z, RX, RY, RZ]는 툴 끝점의 값. 관절 각도가 아님\n  #   X, Y, Z: 위치(m)   RX, RY, RZ: 툴의 방향(rad)\n  # 가운데 c에서 옆(Y)으로 0.12 m, 아래(Z)로 0.05 m 떨어진 위치\n  pick_up = p[c[0], c[1]-0.12, c[2], c[3], c[4], c[5]]   # 집기_위\n  pick = p[c[0], c[1]-0.12, c[2]-0.05, c[3], c[4], c[5]]   # 집기\n  place_up = p[c[0], c[1]+0.12, c[2], c[3], c[4], c[5]]   # 놓기_위\n  place = p[c[0], c[1]+0.12, c[2]-0.05, c[3], c[4], c[5]]   # 놓기\n  # 집기\n  rg2ft_grip(70.0, 20.0)   # 열고 시작\n  movej(pick_up, a=1.0, v=0.6)\n  movel(pick, a=0.5, v=0.1)   # 똑바로 내려가기\n  rg2ft_grip(20.0, 20.0)   # 닫기\n  sleep(0.5)\n  movel(pick_up, a=0.5, v=0.1)   # 들어 올리기\n  # 놓기\n  # ① movej로 place_up까지 옮기기. 가속도 1.0, 속도 0.6\n\n  # ② movel로 place까지 내려가기. 가속도 0.5, 속도 0.1\n\n  # ③ 그리퍼 열기. 폭 70 mm, 힘 20 N\n\n  sleep(0.5)\n  # ④ movel로 place_up까지 올라오기\n\nend\n\npick_place()\n"
+ },
+ "7": {
+  "name": "7_loop",
+  "items": [
+   "def loop():",
+   "  qA = [d2r(-20), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   "  qB = [d2r(20), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   "  movej(qA, a=1.4, v=1.05)",
+   "  i = 0",
+   {
+    "mark": "①",
+    "re": "while\\(?i<(\\d+)\\)?:",
+    "range": [
+     [
+      1,
+      5
+     ]
+    ],
+    "hint": "while (i < 3):"
+   },
+   {
+    "mark": "②",
+    "re": "movej\\(qB,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      1.4
+     ],
+     [
+      0.1,
+      1.05
+     ]
+    ],
+    "hint": "movej(qB, a=1.4, v=1.05). a는 0.1 ~ 1.4, v는 0.1 ~ 1.05"
+   },
+   {
+    "mark": "③",
+    "re": "movej\\(qA,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      1.4
+     ],
+     [
+      0.1,
+      1.05
+     ]
+    ],
+    "hint": "movej(qA, a=1.4, v=1.05). a는 0.1 ~ 1.4, v는 0.1 ~ 1.05"
+   },
+   {
+    "mark": "④",
+    "re": "sleep\\((-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      1.0,
+      15.0
+     ]
+    ],
+    "hint": "sleep(10). 1 ~ 15"
+   },
+   "    i = i + 1",
+   "  end",
+   "end",
+   "loop()"
+  ],
+  "practice": "# 실습 7: 왕복하고 쉬기를 3번 반복\n# 번호가 붙은 주석 아래의 빈 줄에 코드를 한 줄씩 쓰기\n\ndef loop():\n  # A와 B는 Base 각도만 다름 (-20도, 20도)\n  qA = [d2r(-20), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  qB = [d2r(20), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  movej(qA, a=1.4, v=1.05)\n  i = 0   # 지금까지 왕복한 횟수\n  # ① 3번 반복. while (i < 3):\n\n    # ② qB로 이동. movej, 가속도 1.4, 속도 1.05\n\n    # ③ qA로 되돌아오기\n\n    # ④ 10초 쉬기. sleep(초)\n\n    i = i + 1   # 왕복한 횟수에 1 더하기\n  end\nend\n\nloop()\n"
+ },
+ "8": {
+  "name": "8_subprogram",
+  "items": [
+   "def subprogram():",
+   "  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]",
+   "  c = get_forward_kin(home)",
+   "  left = p[c[0], c[1]-0.1, c[2], c[3], c[4], c[5]]",
+   "  right = p[c[0], c[1]+0.1, c[2], c[3], c[4], c[5]]",
+   "  def down_up():",
+   "    top = get_target_tcp_pose()",
+   "    bottom = pose_add(top, p[0, 0, -0.05, 0, 0, 0])",
+   {
+    "mark": "①",
+    "re": "movel\\(bottom,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.2
+     ]
+    ],
+    "hint": "movel(bottom, a=0.5, v=0.1). a는 0.1 ~ 0.5, v는 0.02 ~ 0.2"
+   },
+   "    sleep(0.5)",
+   {
+    "mark": "②",
+    "re": "movel\\(top,a=(-?\\d*\\.?\\d+),v=(-?\\d*\\.?\\d+)\\)",
+    "range": [
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.02,
+      0.2
+     ]
+    ],
+    "hint": "movel(top, a=0.5, v=0.1). a는 0.1 ~ 0.5, v는 0.02 ~ 0.2"
+   },
+   "  end",
+   "  movej(left, a=1.0, v=0.6)",
+   {
+    "mark": "③",
+    "re": "down_up\\(\\)",
+    "range": [],
+    "hint": "down_up()"
+   },
+   "  movej(right, a=1.0, v=0.6)",
+   {
+    "mark": "④",
+    "re": "down_up\\(\\)",
+    "range": [],
+    "hint": "down_up()"
+   },
+   "end",
+   "subprogram()"
+  ],
+  "practice": "# 실습 8: 서브프로그램을 만들어 두 곳에서 부르기\n# 번호가 붙은 주석 아래의 빈 줄에 코드를 한 줄씩 쓰기\n\ndef subprogram():\n  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]\n  c = get_forward_kin(home)   # home 자세일 때 툴 끝점의 값 6개\n  #   c[0] = X, c[1] = Y, c[2] = Z   c[3], c[4], c[5] = 방향\n  # p[X, Y, Z, RX, RY, RZ]는 툴 끝점의 값. 관절 각도가 아님\n  #   X, Y, Z: 위치(m)   RX, RY, RZ: 툴의 방향(rad)\n  left = p[c[0], c[1]-0.1, c[2], c[3], c[4], c[5]]   # Y -0.1 m\n  right = p[c[0], c[1]+0.1, c[2], c[3], c[4], c[5]]   # Y +0.1 m\n\n  def down_up():   # 서브프로그램 만들기\n    top = get_target_tcp_pose()   # 지금 툴 끝점의 위치\n    bottom = pose_add(top, p[0, 0, -0.05, 0, 0, 0])   # 0.05 m 아래\n    # ① movel로 bottom까지 내려가기. 가속도 0.5, 속도 0.1\n\n    sleep(0.5)\n    # ② movel로 top까지 올라오기\n\n  end\n\n  movej(left, a=1.0, v=0.6)   # 왼쪽으로\n  # ③ 서브프로그램 부르기. down_up()\n\n  movej(right, a=1.0, v=0.6)   # 오른쪽으로\n  # ④ 서브프로그램 한 번 더 부르기\n\nend\n\nsubprogram()\n"
+ }
+}

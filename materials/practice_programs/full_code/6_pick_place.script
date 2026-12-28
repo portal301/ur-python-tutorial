@@ -1,0 +1,29 @@
+# 실습 6 전체 코드: 물체를 집어 옮기기(Pick & Place)
+def pick_place():
+  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]
+  movej(home, a=1.0, v=0.6)
+  c = get_forward_kin(home)   # home 자세일 때 툴 끝점의 값 6개
+  #   c[0] = X, c[1] = Y, c[2] = Z   c[3], c[4], c[5] = 방향
+  # p[X, Y, Z, RX, RY, RZ]는 툴 끝점의 값. 관절 각도가 아님
+  #   X, Y, Z: 위치(m)   RX, RY, RZ: 툴의 방향(rad)
+  # 가운데 c에서 옆(Y)으로 0.12 m, 아래(Z)로 0.05 m 떨어진 위치
+  pick_up = p[c[0], c[1]-0.12, c[2], c[3], c[4], c[5]]   # 집기_위
+  pick = p[c[0], c[1]-0.12, c[2]-0.05, c[3], c[4], c[5]]   # 집기
+  place_up = p[c[0], c[1]+0.12, c[2], c[3], c[4], c[5]]   # 놓기_위
+  place = p[c[0], c[1]+0.12, c[2]-0.05, c[3], c[4], c[5]]   # 놓기
+  # 집기
+  rg2ft_grip(70.0, 20.0)   # 열고 시작
+  movej(pick_up, a=1.0, v=0.6)
+  movel(pick, a=0.5, v=0.1)   # 똑바로 내려가기
+  rg2ft_grip(20.0, 20.0)   # 닫기
+  sleep(0.5)
+  movel(pick_up, a=0.5, v=0.1)   # 들어 올리기
+  # 놓기
+  movej(place_up, a=1.0, v=0.6)   # 옮기기
+  movel(place, a=0.5, v=0.1)   # 똑바로 내려가기
+  rg2ft_grip(70.0, 20.0)   # 열기
+  sleep(0.5)
+  movel(place_up, a=0.5, v=0.1)   # 올라오기
+end
+
+pick_place()

@@ -1,6 +1,0 @@
-def my_robot():
-  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]
-  movej(home, a=1.0, v=0.5)
-end
-
-my_robot()
