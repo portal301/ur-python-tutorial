@@ -1,15 +1,15 @@
 # 8. AI가 모양을 찾고 로봇이 집기
 
-[Practice 목차](../README.md) · 이어지는 모듈: [8. 그리퍼 및 TCP 설정 실습](../../Day2/08_gripper_tcp/README.md) 다음 (2일차 끝) · 수준: 심화 · 진행: 강사 시연
+[Practice 목차](../README.md) · 이어지는 곳: [3일차](../../Day3/README.md) · 수준: 심화 · 진행: 함께 보기
 
 ## 보여 주는 것
 
 그리퍼에 단 카메라가 판 위의 글자 블록을 찍고, 미리 학습한 YOLO 모델이 블록마다 이름, 위치, 회전 각도를 찾습니다. 로봇은 그 가운데 `M` 블록만 골라, 손목을 그 각도만큼 돌려 집고 정해진 곳에 놓습니다. 모델이 아는 이름은 `MR`, `MR_back`, `M`, `R`, `AI`, `LOGO` 여섯 가지입니다.
 
-6일 과정 Session5의 마지막 단계 코드를 그대로 실행합니다. 이 시연에서는 코드를 고치지 않습니다.
+6일 과정 Session5의 마지막 단계 코드를 그대로 실행합니다. 여기에서는 코드를 고치지 않습니다.
 
 - 코드 설명: [extra/Session5_AI_robot/4_pick_and_place/README.md](../../extra/Session5_AI_robot/4_pick_and_place/README.md)
-- 시연 영상: 같은 README의 [4. 시연 영상](../../extra/Session5_AI_robot/4_pick_and_place/README.md#4-시연-영상)
+- 영상: 같은 README의 [4. 시연 영상](../../extra/Session5_AI_robot/4_pick_and_place/README.md#4-시연-영상)
 
 ## 현장에서 왜 중요한가
 
@@ -36,7 +36,7 @@
 
 | 항목 | 이 코드가 쓰는 것 | 교육장 장비가 다르면 |
 |---|---|---|
-| 카메라 | Intel RealSense 깊이 카메라, 그리퍼에 부착. 파이썬에서 `pyrealsense2`로 읽음 | 카메라가 없으면 시연 영상으로 대신함 |
+| 카메라 | Intel RealSense 깊이 카메라, 그리퍼에 부착. 파이썬에서 `pyrealsense2`로 읽음 | 카메라가 없으면 영상으로 대신함 |
 | 카메라 거치대 | [extra/CAD/realsense_mount.stl](../../extra/CAD/realsense_mount.stl) (3D 프린트) | 카메라 위치가 바뀌면 `tcp_camera` 값을 다시 재야 함. [move_to_obj_center.script](../../extra/Session5_AI_robot/4_pick_and_place/scripts/move_to_obj_center.script)와 [pickup_rg2ft.script](../../extra/Session5_AI_robot/4_pick_and_place/scripts/pickup_rg2ft.script)에 있음 |
 | 그리퍼 | 기본값은 OnRobot RG2-FT(`pickup_rg2ft.script`) | 2FG7이면 아래 설정에서 `rg2ft` 대신 `2fg7`을 씀 |
 | 블록 | 학습한 여섯 가지 글자 블록 | 다른 블록은 사진을 모아 다시 학습해야 함 |
@@ -75,7 +75,7 @@ python 4_pickup_obb.py           # M 블록의 회전 각도를 맞춰 집고 �
 
 ## 수업 전에 교육장 로봇에서 확인할 것
 
-- 교육장에 RealSense 카메라가 있는지. 없으면 가져갈지, 시연 영상으로 대신할지.
+- 교육장에 RealSense 카메라가 있는지. 없으면 가져갈지, 영상으로 대신할지.
 - 교육장 그리퍼가 RG2-FT인지, OnRobot URCap이 설치되어 있는지.
 - 노트북과 로봇을 같은 네트워크에 연결할 수 있는지, 각각의 IP.
 - 노트북이 30001번 포트로 보낸 스크립트에도 펜던트 속도 슬라이더가 적용되는지.

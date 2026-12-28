@@ -1,6 +1,6 @@
 # 6. 저울을 정해진 힘으로 누르기
 
-[Practice 목차](../README.md) · 이어지는 모듈: [7. 고급명령어의 이해 및 활용 실습](../../Day2/07_advanced_commands/README.md) · 수준: 심화 · 진행: 강사 시연 뒤 학생 실습
+[Practice 목차](../README.md) · 이어지는 모듈: [8. 고급명령어의 이해 및 활용 실습](../../Day2/08_advanced_commands/README.md) · 수준: 심화 · 진행: 함께 본 뒤 학생 실습
 
 ## 보여 주는 것
 
@@ -48,7 +48,7 @@ Handbook 4.9.2절 Force는 「Force mode is suited to applications where the act
 
 ## 순서
 
-### 기본 (강사 시연 뒤 학생이 값 바꾸기)
+### 기본 (함께 본 뒤 학생이 값 바꾸기)
 
 1. 패드를 올린 채로 저울을 0으로 맞춥니다.
 2. 10 N으로 실행하고 저울 숫자를 칠판에 적습니다.

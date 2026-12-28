@@ -1,6 +1,6 @@
 # 1. TCP를 틀리게 넣으면 펜 끝이 원을 그린다
 
-[Practice 목차](../README.md) · 이어지는 모듈: [8. 그리퍼 및 TCP 설정 실습](../../Day2/08_gripper_tcp/README.md) · 수준: 기초 · 진행: 강사 시연 뒤 학생 실습
+[Practice 목차](../README.md) · 이어지는 모듈: [6. 그리퍼 및 TCP 설정 실습](../../Day2/06_gripper_tcp/README.md) · 수준: 기초 · 진행: 함께 본 뒤 학생 실습
 
 ## 보여 주는 것
 

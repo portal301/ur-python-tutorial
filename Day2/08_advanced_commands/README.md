@@ -1,6 +1,6 @@
-# 7. 고급명령어의 이해 및 활용 실습
+# 8. 고급명령어의 이해 및 활용 실습
 
-[2일차 목차](../README.md) · 준비된 자료: [day2_v2.pptx](../day2_v2.pptx) 7번 (루프와 기다림, 서브프로그램)
+[2일차 목차](../README.md) · 준비된 자료: [day2_v2.pptx](../day2_v2.pptx) 8번 (루프와 기다림, 서브프로그램)
 
 고급명령어는 PolyScope 프로그램 탭의 「고급」 목록에 있는 명령으로 본다(PolyScope 5.19 Software Handbook 4.8절 Advanced program nodes: Loop, SubProgram, Assignment, If, Script, Event, Thread, Switch, Timer, Home). 교육장 교재로 범위를 확인해야 한다.
 

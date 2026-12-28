@@ -16,7 +16,7 @@
 
 [Practice](../../Practice/README.md) 가운데 이 모듈에 이어지는 실습:
 
-- [2. 특이점에서 로봇이 무거워지고 멈춘다](../../Practice/02_singularity/README.md)의 도전: MoveL이 특이점을 지날 때 (강사 시연)
+- [2. 특이점에서 로봇이 무거워지고 멈춘다](../../Practice/02_singularity/README.md)의 도전: MoveL이 특이점을 지날 때 (함께 보기)
 
 ## 빠진 것
 

@@ -1,6 +1,6 @@
 # 7. 팔레타이징 템플릿으로 블록 쌓기
 
-[Practice 목차](../README.md) · 이어지는 모듈: [7. 고급명령어의 이해 및 활용 실습](../../Day2/07_advanced_commands/README.md) · 수준: 심화 · 진행: 학생 실습 (팀)
+[Practice 목차](../README.md) · 이어지는 모듈: [8. 고급명령어의 이해 및 활용 실습](../../Day2/08_advanced_commands/README.md) · 수준: 심화 · 진행: 학생 실습 (팀)
 
 ## 보여 주는 것
 

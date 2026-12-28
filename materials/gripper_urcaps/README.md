@@ -1,6 +1,6 @@
 # 엔드이펙터 제어 (URCaps)
 
-> 화면으로 보는 순서는 [Day2/day2_v2.pptx](../../Day2/day2_v2.pptx)의 「URCaps가 설치되어 있는지 확인」과 「함수 알아내기」에 있습니다.
+> 화면으로 보는 순서는 [Day1/day1_v2.pptx](../../Day1/day1_v2.pptx)의 「URCaps가 설치되어 있는지 확인」과 [Day2/day2_v2.pptx](../../Day2/day2_v2.pptx)의 「함수 알아내기」에 있습니다.
 >
 > 6일 과정 [Session2 lecture1 README](../../extra/Session2_gripper_urcaps/lecture1/README.md)에서 「URCaps」와 「URCaps 파일을 로봇에서 불러오는 방법」 두 절을 옮긴 사본이고, 「URCaps 설치하기」는 새로 쓴 절입니다. 그 뒤의 파이썬 실습은 원본에 있습니다. 사진은 Robotiq 그리퍼 화면입니다.
 
