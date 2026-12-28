@@ -3106,60 +3106,55 @@ def set_position_prac():
     end
 
     # ---------- 1. 값 정하기 ----------
+    # 지금은 전부 0 입니다. 내 로봇의 값으로 바꾼 뒤에 실행하세요.
     # start_joints : 시작 자세. 관절값 6개 [도]  → deg([ ... ]) 안에 펜던트에 보이는 각도를 그대로 적기
     # goal_pos     : 도착 위치. x, y, z [m] / rx, ry, rz [rad]   (펜던트는 mm 이므로 1000으로 나눠서 적기)
     # back_pos     : 도착 위치에서 얼마나 떨어져서 대기할지. 툴 방향 기준 [m]
-    start_joints = deg([86.50, -76.52, 66.76, -169.57, -86.18, -6.83])
-    goal_pos = p[-0.3904, -0.5719, 0.4883, -1.9879, -1.8757, 0.6752]
-    back_pos = p[0.0, 0.0, -0.15, 0.0, 0.0, 0.0]
+    start_joints = deg([0, 0, 0, 0, 0, 0])
+    goal_pos = p[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    back_pos = p[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 
     # 그리퍼: 벌리는 폭 [mm], 잡는 폭 [mm], 잡는 힘 [N]
     open_width = 100.0
     grip_width = 20.0
     grip_force = 40.0
 
-    # 그리퍼 초기화
-    rg2ft_grip(open_width, 40.0)
+    # 값을 아직 안 바꿨으면(전부 0이면) 로봇을 움직이지 않고 알려 줍니다. 그대로 두세요.
+    def is_all_zero(v):
+        return v[0] == 0 and v[1] == 0 and v[2] == 0 and v[3] == 0 and v[4] == 0 and v[5] == 0
+    end
+    if is_all_zero(start_joints) or is_all_zero(goal_pos):
+        popup("start_joints 와 goal_pos 값을 먼저 바꾸세요. 로봇은 움직이지 않았습니다.", title = "set_position_prac", error = True, blocking = False)
+        halt
+    end
 
-    # wait_pos     : 대기 위치 = 도착 위치에서 back_pos 만큼 떨어진 곳
+    # ---------- 2. 쓸 수 있는 명령 ----------
+    # 아래 4가지를 조합하고, movej / movel 줄을 직접 추가해서 동작을 만들어 보세요.
+
+    # (1) 시작 자세로 이동
+    movej(start_joints, a = 1.2, v = 0.3)
+
+    # (2) 대기 위치 계산하기: 도착 위치에서 back_pos 만큼 떨어진 곳
+    #     pose_trans(위치, 떨어질 거리) 는 계산만 합니다. 로봇은 움직이지 않습니다.
     wait_pos = pose_trans(goal_pos, back_pos)
 
-    # ---------- 2. 움직이기 ----------
-    # movej(목표, a=가속도, v=속도) : 관절을 돌려서 이동 (빠르고 자유로운 이동)
-    # movel(목표, a=가속도, v=속도) : 툴이 직선으로 이동 (물체에 다가갈 때)
-    # 목표에는 관절값 deg([ ... ]) 또는 위치값 p[ ... ] 을 넣을 수 있습니다.
-
-    # 시작 자세로 이동
-    movej(start_joints, a = 1.2, v = 0.3)
-
-    # 그리퍼 벌리기
+    # (3) 그리퍼 벌리기
     rg2ft_grip(open_width, 40.0)
 
-    # 대기 위치로 이동한 뒤, 도착 위치까지 직선으로 천천히 접근
-    movej(wait_pos, a = 1.2, v = 0.3)
-    movel(goal_pos, a = 1.2, v = 0.1)
-
-    # 그리퍼 닫기 (잡기)
+    # (4) 그리퍼 닫기 (잡기)
     rg2ft_grip(grip_width, grip_force)
 
-    # ---------- 3. 직접 해보기 ----------
-    # 아래 줄 앞의 # 을 지우면 실행됩니다. 숫자를 바꾸거나 줄을 더 추가해 보세요.
+    # ---------- 3. 직접 만들어 보기 ----------
+    # 미션: 시작 자세 → 그리퍼 벌리기 → 대기 위치로 이동 → 도착 위치까지 직선으로 접근 → 잡기
+    #       → 대기 위치로 직선으로 물러나기 → 시작 자세로 돌아가기 → 놓기
+    #
+    # 힌트
+    #   movej(목표, a = 1.2, v = 0.3) : 관절을 돌려서 이동 (빠르고 자유로운 이동)
+    #   movel(목표, a = 1.2, v = 0.1) : 툴이 직선으로 이동 (물체에 다가갈 때)
+    #   목표에는 start_joints, wait_pos, goal_pos 를 넣을 수 있습니다.
+    #   위의 (3), (4) 줄은 잘라내서 필요한 자리로 옮기거나, 복사해서 여러 번 써도 됩니다.
+    #   정답은 scripts/set_position_prac_answer_rg2ft.script 맨 아래에 있습니다.
 
-    # 잡은 채로 대기 위치까지 직선으로 물러나기
-    movel(wait_pos, a = 1.2, v = 0.1)
+    # 여기에 작성하세요
 
-    # 시작 자세로 돌아가기
-    movej(start_joints, a = 1.2, v = 0.3)
-
-    # 그리퍼 벌려서 놓기
-    rg2ft_grip(open_width, 40.0)
-
-    # 지금 위치에서 툴 방향으로 5cm 더 가기
-    #movel(pose_trans(get_actual_tcp_pose(), p[0.0, 0.0, 0.05, 0.0, 0.0, 0.0]), a = 1.2, v = 0.1)
-
-    # 관절값(도)으로 바로 이동하기: 베이스, 숄더, 엘보, 손목1, 손목2, 손목3
-    #movej(deg([90, -90, 90, -90, -90, 0]), a = 1.2, v = 0.3)
-
-    # 1초 기다리기
-    #sleep(1.0)
 end

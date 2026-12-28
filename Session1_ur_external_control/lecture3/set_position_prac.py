@@ -6,6 +6,7 @@ from ur_config import GRIPPER, ROBOT_IP, sendScriptFile
 # 스크립트 파일을 로봇에 보내기만 하는 예제입니다.
 # 로봇의 움직임은 아래 스크립트 파일의 맨 아래 "여기부터 연습하는 부분" 에서 바꿉니다.
 script_path = f"scripts/set_position_prac_{GRIPPER}.script"   # 그리퍼 설정: python ur_config.py rg2ft
+# script_path = f"scripts/set_position_prac_answer_{GRIPPER}.script"   # 정답을 실행해 보려면 이 줄의 # 을 지우세요
 
 if __name__ == "__main__":
     if not os.path.exists(script_path):
