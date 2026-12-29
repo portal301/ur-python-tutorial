@@ -1,0 +1,12 @@
+# 실습 9 전체 코드: 두 점 A와 B 사이를 한 번 왕복
+def round_trip():
+  # 관절 6개의 각도: Base, Shoulder, Elbow, Wrist 1, 2, 3
+  # A와 B는 Base 각도만 다름 (90도, 45도)
+  qA = [d2r(90), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]
+  qB = [d2r(45), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]
+  movej(qA, a=1.0, v=0.5)   # A로 이동
+  movej(qB, a=1.0, v=0.5)   # B로 이동
+  movej(qA, a=1.0, v=0.5)   # A로 되돌아오기
+end
+
+round_trip()

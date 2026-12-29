@@ -30,8 +30,8 @@
 Day1/, Day2/        모듈별 폴더. README에 쓸 자료, 고칠 것, 빠진 것을 적음
 Day3/               카메라로 물체를 찾아 로봇이 집는 원리. PPT, 보여 줄 때 실행하는 코드(code/), 심화 실습(advanced/)
 Practice/           모듈 실습 다음에 쓰는 도전 과제 실습 8개 (강사용 README)
-practice_programs/  학생에게 주는 폴더. 로봇 스크립트 실습 1~8의 빈칸 파일(practice/), 로봇으로 보내는 send.py
-answer/             강사용 전체 코드. 실습 1~8과 3일차 심화 실습
+practice_programs/  학생에게 주는 폴더. 로봇 스크립트 실습 1~9의 빈칸 파일(practice/), 로봇으로 보내는 send.py
+answer/             강사용 전체 코드. 실습 1~9와 3일차 심화 실습
 materials/
   robot_intro/      슬라이드 robot_intro.pptx (16장)
   teach_pendant/    티치펜던트 실습 README (0~12절)

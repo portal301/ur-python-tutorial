@@ -1,19 +1,25 @@
 # 로봇 스크립트(.script)를 로봇으로 보내는 프로그램. 이 파일 하나만 사용
 # 실행 버튼(▶)을 누르고 아래쪽 터미널에 입력
 #   0        연결 확인. 티치펜던트에 Hello 창이 뜨고 로봇은 움직이지 않음
-#   1 ~ 8    practice 폴더의 실습 파일을 검사하고, 빈칸이 모두 맞으면 보냄
+#   1 ~ 9    practice 폴더의 실습 파일을 검사하고, 빈칸이 모두 맞으면 보냄
 #   3f       강사용. 3번의 전체 코드를 보냄. practice_programs 옆에 answer 폴더가 있어야 함
 #   3r       3번의 실습 파일을 처음 상태로 되돌림. 쓴 내용은 지워짐
 #   heart    demo 폴더의 파일은 번호 대신 이름을 써서 보냄
+# 실행하면 먼저 3일차 카메라 실습에 쓰는 패키지가 있는지 보고, 없으면 설치함. 인터넷이 필요하고 7분쯤 걸림
 import glob
+import importlib.util
 import json
 import os
 import re
 import socket
+import subprocess
+import sys
 import textwrap
+import threading
 import time
 
 ROBOT_IP = "192.168.1.104"     # 로봇의 IP 주소로 바꾸기. 내 PC의 가상 로봇(URSim)이면 "127.0.0.1"
+CAMERA = {"pyrealsense2": "pyrealsense2", "cv2": "opencv-python", "ultralytics": "ultralytics"}      # 카메라 실습에 쓰는 패키지. 불러오는 이름: 설치하는 이름
 
 URSIM = ROBOT_IP in ("127.0.0.1", "localhost")
 PORTS = [30002, 32002] if URSIM else [30002]      # 로봇이 스크립트를 받는 포트. URSim은 32002로 열어 둔 경우도 있음
@@ -115,7 +121,54 @@ def confirm_and_send(text):
     send("stopj(2.0)\n")
 
 
+def online():
+    """패키지를 내려받는 곳(pypi.org)에 4초 안에 닿는지"""
+    reached = []
+
+    def connect():
+        try:
+            socket.create_connection(("pypi.org", 443), timeout=3).close()
+            reached.append(True)
+        except OSError:
+            pass
+
+    thread = threading.Thread(target=connect, daemon=True)
+    thread.start()
+    thread.join(4)
+    return bool(reached)
+
+
+def install_camera():
+    """카메라 실습에 쓰는 패키지가 없으면 설치. 설치하지 못해도 로봇으로 보내는 일은 그대로 함"""
+    missing = [name for module, name in CAMERA.items() if importlib.util.find_spec(module) is None]
+    if not missing:
+        return
+    print("카메라 실습(3일차)에 쓰는 패키지가 없음:", ", ".join(missing))
+    if not (3, 11) <= sys.version_info[:2] <= (3, 14):
+        print(f"지금 파이썬은 {sys.version.split()[0]}. 카메라 패키지는 파이썬 3.11 ~ 3.14에만 설치됨\n"
+              "터미널에 py install 3.13 입력 → VS Code 오른쪽 아래의 파이썬 버전을 눌러 3.13 선택 → send.py 다시 실행")
+        return
+    if not online():
+        print("인터넷이 안 되어 설치하지 않음. 와이파이에 연결하고 send.py를 다시 실행하면 설치함")
+        return
+    print("지금 설치함. 7분쯤 걸리고, 끝나면 보낼 번호를 물음. 기다리지 않으려면 Ctrl + C")
+    done = False
+    try:
+        for _ in range(2):      # 경로가 길다는 오류(Long Path)로 멈추면 같은 명령을 한 번 더 하면 됨
+            done = subprocess.run([sys.executable, "-m", "pip", "install", "--disable-pip-version-check", *missing]).returncode == 0
+            if done:
+                break
+    except KeyboardInterrupt:
+        print("\n설치를 멈춤. send.py를 다시 실행하면 다시 설치함")
+        return
+    if done:
+        print("카메라 패키지 설치 끝. 카메라를 꽂고 Day3/code 폴더의 0_check.py로 확인")
+    else:
+        print("카메라 패키지를 설치하지 못함. 로봇으로 보내는 일은 그대로 할 수 있음. 위에 나온 글을 강사에게 보여 주기")
+
+
 def main():
+    install_camera()
     data = json.loads(read("library", "check_data.json"))
     demos = sorted(os.path.basename(p)[:-len(".script")] for p in glob.glob(os.path.join(FOLDER, "demo", "*.script")))
     print("실습:", "  ".join(d["name"] for d in data.values()))

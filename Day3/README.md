@@ -25,7 +25,7 @@
    ```
 
 2. VS Code로 `Day3/code` 폴더를 엽니다.
-3. 터미널에 설치 명령을 넣습니다. PC마다 한 번만 하고, 인터넷이 필요합니다.
+3. 터미널에 설치 명령을 넣습니다. PC마다 한 번만 하고, 인터넷이 필요합니다. 인터넷이 되는 상태에서 [practice_programs/send.py](../practice_programs/send.py)를 한 번 실행했다면 그때 설치되므로 이 단계는 건너뜁니다.
 
    ```bash
    pip install pyrealsense2 opencv-python ultralytics
