@@ -89,7 +89,10 @@ if __name__ == "__main__":
     config = rs.config()
     config.enable_stream(rs.stream.depth, 640, 480, rs.format.z16, 30)
     config.enable_stream(rs.stream.color, 640, 480, rs.format.bgr8, 30)
-    pipeline.start(config)
+    try:
+        pipeline.start(config)
+    except RuntimeError as e:
+        sys.exit(f"카메라를 켜지 못함: {e}\n확인할 것: USB 케이블, 카메라를 쓰는 다른 프로그램 (앞에서 띄운 camera 창)")
 
     align = rs.align(rs.stream.color)  # Depth-Color 정렬용
 
@@ -128,7 +131,10 @@ if __name__ == "__main__":
         # 집을 블록 이름을 키보드로 입력받기. 대문자와 소문자는 구분하지 않음
         lower_names = {name.lower(): name for name in objects}
         while True:
-            text = input("집을 블록 이름 (끝내기: q): ").strip()
+            try:
+                text = input("집을 블록 이름 (끝내기: q): ").strip()
+            except (EOFError, KeyboardInterrupt):      # Ctrl+C, Ctrl+Z 로 끝낼 때 오류 글이 나오지 않게
+                sys.exit("\n끝냄")
             if text.lower() == "q":
                 sys.exit("끝냄")
             TARGET = lower_names.get(text.lower())
