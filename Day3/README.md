@@ -4,10 +4,13 @@
 
 카메라가 물체를 어떻게 찾고, 로봇이 그 위치로 어떻게 가는지 설명하고 실행해서 보여 줍니다. 이 부분에서는 학생이 코드를 쓰지 않습니다. 수업은 [day3.pptx](day3.pptx)로 합니다.
 
+카메라 내용에 들어가기 전에 준비로 [실습 9](../practice_programs/README.md)(두 점 사이를 왕복)를 합니다. 1, 2일차처럼 빈칸을 채워 `send.py`로 보내는 실습이고, 3일차에서 학생이 코드를 쓰는 것은 이 실습뿐입니다. `send.py`를 실행할 때 아래 1~3에 쓰는 패키지도 자동으로 설치됩니다. 화면은 day3.pptx의 「3일차: 로봇으로 보내기 복습」 세 장입니다.
+
 직접 코드를 써 보고 싶은 학생에게는 [심화 실습](advanced/README.md)을 줍니다. 카메라 없이 집을 위치를 직접 재고 동작 순서를 직접 쓰는 도전 과제이고, 실습 1~8을 끝낸 뒤에 합니다. PPT에는 없습니다.
 
 | 순서 | 내용 | 실행하는 파일 |
 |---|---|---|
+| 준비 | 로봇으로 보내기 복습: 두 점 사이를 왕복 (실습 9) | [practice_programs](../practice_programs/README.md)의 `send.py`에서 `9` |
 | 1 | 카메라에서 물체까지 거리 재기 | [code/1_distance.py](code/1_distance.py) |
 | 2 | 색으로 물체 찾기 (OpenCV) | [code/2_color.py](code/2_color.py) |
 | 3 | AI로 물체 찾기 (YOLO) | [code/3_yolo.py](code/3_yolo.py) |
