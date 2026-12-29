@@ -30,14 +30,23 @@
 Day1/, Day2/        모듈별 폴더. README에 쓸 자료, 고칠 것, 빠진 것을 적음
 Day3/               카메라로 물체를 찾아 로봇이 집는 원리. PPT, 보여 줄 때 실행하는 코드(code/), 심화 실습(advanced/)
 Practice/           모듈 실습 다음에 쓰는 도전 과제 실습 8개 (강사용 README)
+practice_programs/  학생에게 주는 폴더. 로봇 스크립트 실습 1~8의 빈칸 파일(practice/), 로봇으로 보내는 send.py
+answer/             강사용 전체 코드. 실습 1~8과 3일차 심화 실습
 materials/
   robot_intro/      슬라이드 robot_intro.pptx (16장)
   teach_pendant/    티치펜던트 실습 README (0~12절)
   gripper_urcaps/   URCaps 설명 (6일 과정 Session2 lecture1에서 두 절만 옮긴 사본)
-  practice_programs/ 로봇 스크립트 실습 1~8. 빈칸 파일(practice/), 전체 코드(full_code/), 로봇으로 보내는 send.py
   scripts/          io_control.script (6일 과정 Session1 lecture2에서 복사)
 extra/              6일 과정 자료. 이 과정에서는 쓰지 않고, 모듈 README가 강사 참고용으로만 링크함
 ```
+
+## 학생에게 실습 파일 나눠 주기
+
+`practice_programs` 폴더 하나만 압축해서 줍니다. 전체 코드는 `answer` 폴더에 있어서 들어가지 않습니다. 이 저장소는 공개되어 있고 `answer`도 보이므로, 저장소 주소 대신 압축 파일을 줍니다.
+
+1. `practice_programs/send.py`의 `ROBOT_IP`를 확인합니다. 로봇이 여러 대이면 `"127.0.0.1"`로 되돌려서 주고, 조마다 자기 로봇의 주소를 쓰게 합니다. 한 로봇의 주소를 그대로 주면 다른 조가 그 로봇을 움직일 수 있습니다.
+2. `practice_programs` 폴더를 압축해 공유 드라이브 링크나 USB로 줍니다.
+3. 학생은 압축을 풀고, VS Code의 `File` → `Open Folder...`로 `send.py`가 바로 보이는 `practice_programs` 폴더를 엽니다.
 
 ## 실습 환경
 

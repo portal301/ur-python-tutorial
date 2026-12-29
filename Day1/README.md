@@ -6,7 +6,7 @@
 
 - 수업: [day1_v2.pptx](day1_v2.pptx)
 - 수업 전 준비: [day1_pc_script.pptx](day1_pc_script.pptx). 파이썬과 VS Code 설치, 네트워크 연결, PC에서 로봇으로 보내기까지입니다.
-- 실습 파일: [materials/practice_programs](../materials/practice_programs/README.md)
+- 실습 파일: [practice_programs](../practice_programs/README.md)
 - 움직임 미리 보기: [Day2/motion.html](../Day2/motion.html). 내려받아 브라우저로 엽니다.
 
 아래 두 파일은 바탕 자료입니다.
@@ -30,9 +30,9 @@ PPT에 나오는 순서입니다. 번호가 붙은 「실습」은 PPT의 실습
 | 6 | 실습 1: 시작 자세로 이동 | 손과 화살표로 움직인 뒤 시작 자세로 되돌리고, 같은 동작을 프로그램으로 만든다 |
 | 7 | 실습 2: 위로, 옆으로 옮기기 | MoveL과 기다림을 넣는다 |
 | 8 | 실습 3: [두 점 왕복](../materials/teach_pendant/README.md#실습-3-두-점-왕복), [MoveJ와 MoveL 비교](../materials/teach_pendant/README.md#실습-4-경로-비교) | 두 점을 저장해 왕복하고 지나가는 길을 비교한다 |
-| 9 | 실습 1~3을 [로봇 스크립트로 쓰기](../materials/practice_programs/README.md#실습) | 빈칸을 채우고 PC에서 로봇으로 보낸다 |
+| 9 | 실습 1~3을 [로봇 스크립트로 쓰기](../practice_programs/README.md#실습) | 빈칸을 채우고 PC에서 로봇으로 보낸다 |
 
-특이점에서 멈추는 모습은 [motion.html](../Day2/motion.html)의 「특이점」으로 보여 줍니다. 실제 로봇으로는 강사가 미리 확인한 경우에만 보여 줍니다. 그때는 로봇과 연결된 PC에서 [send.py](../materials/practice_programs/README.md)로 `singularity`를 보냅니다.
+특이점에서 멈추는 모습은 [motion.html](../Day2/motion.html)의 「특이점」으로 보여 줍니다. 실제 로봇으로는 강사가 미리 확인한 경우에만 보여 줍니다. 그때는 로봇과 연결된 PC에서 [send.py](../practice_programs/README.md)로 `singularity`를 보냅니다.
 
 PPT는 프리드라이브를 배우기 전에 그리퍼 설정(3번)을 넣지만, 강사는 로봇의 브레이크를 풀기 전에 툴 고정, TCP, 페이로드와 무게중심, 홈 자세를 먼저 확인합니다.
 
@@ -75,4 +75,4 @@ PPT는 프리드라이브를 배우기 전에 그리퍼 설정(3번)을 넣지�
 - 티치펜던트 README
   - [6. 첫 프로그램: 두 점 왕복하기](../materials/teach_pendant/README.md#6-첫-프로그램-두-점-왕복하기)
   - [7. MoveJ와 MoveL 비교하기](../materials/teach_pendant/README.md#7-movej와-movel-비교하기)
-- 같은 동작을 코드로 쓰기: [실습 1~3](../materials/practice_programs/README.md#실습)입니다.
+- 같은 동작을 코드로 쓰기: [실습 1~3](../practice_programs/README.md#실습)입니다.

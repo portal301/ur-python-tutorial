@@ -1,0 +1,52 @@
+# 블록 탑 쌓기: 한 줄로 놓인 블록 3개를 차례로 집어 한곳에 쌓기
+# 실습 6(집어 옮기기), 실습 7(반복), 실습 8(서브프로그램)을 합친 동작
+def block_tower():
+  home = [d2r(0), d2r(-90), d2r(90), d2r(-90), d2r(-90), d2r(0)]
+  movej(home, a=1.0, v=0.6)
+  c = get_forward_kin(home)   # home 자세일 때 툴 끝점의 값 6개
+
+  # 1. 값 정하기
+  count = 3   # 쌓을 블록 수
+  block_h = 0.04   # 블록 높이(m). 실제 블록을 자로 재서 고치기
+  gap = 0.10   # 블록 사이 간격(m). 0.08 ~ 0.12. 좁으면 옆 블록을 치고, 넓으면 로봇이 닿지 않음
+  x = c[0] + 0.05   # 블록이 놓인 줄의 X. home보다 로봇 쪽으로 0.05 m
+  y = c[1] - 0.04   # 첫 블록의 Y. 블록은 여기서부터 Y 방향으로 gap마다 하나씩
+  tower_y = y + count*gap   # 탑을 쌓는 자리의 Y. 마지막 블록 옆
+  low = c[2] - 0.05   # 바닥에 놓인 블록을 잡는 높이. 실습 6의 '집기'와 같음
+  top = low + count*block_h + 0.03   # 옮길 때 다니는 높이. 다 쌓은 탑보다 높음
+  if (top > c[2] + 0.13):   # 너무 높으면 로봇이 닿지 않으므로 시작하지 않음
+    popup("Tower is too high. Make count or block_h smaller.")
+    halt
+  end
+
+  # 서브프로그램: 블록 하나를 집어 옮기기. 실습 6의 동작과 같음
+  def move_block(pick_up, pick, place_up, place):
+    movej(pick_up, a=1.0, v=0.6)   # 블록 위로
+    movel(pick, a=0.5, v=0.1)   # 똑바로 내려가기
+    rg2ft_grip(20.0, 20.0)   # 닫기
+    sleep(0.5)
+    movel(pick_up, a=0.5, v=0.1)   # 들어 올리기
+    movej(place_up, a=1.0, v=0.6)   # 탑 위로 옮기기
+    movel(place, a=0.5, v=0.1)   # 똑바로 내려가기
+    rg2ft_grip(70.0, 20.0)   # 열기
+    sleep(0.5)
+    movel(place_up, a=0.5, v=0.1)   # 올라오기
+  end
+
+  # 2. 동작
+  rg2ft_grip(70.0, 20.0)   # 열고 시작
+  i = 0   # 지금까지 쌓은 블록 수
+  while (i < count):   # 블록 수만큼 반복
+    pick_y = y + i*gap   # i번째 블록의 Y
+    place_z = low + i*block_h   # 놓을 높이. 한 번 쌓을 때마다 블록 높이만큼 올라감
+    pick_up = p[x, pick_y, top, c[3], c[4], c[5]]   # 집기_위
+    pick = p[x, pick_y, low, c[3], c[4], c[5]]   # 집기
+    place_up = p[x, tower_y, top, c[3], c[4], c[5]]   # 놓기_위
+    place = p[x, tower_y, place_z, c[3], c[4], c[5]]   # 놓기
+    move_block(pick_up, pick, place_up, place)
+    i = i + 1   # 쌓은 블록 수에 1 더하기
+  end
+  movej(p[c[0], c[1], top, c[3], c[4], c[5]], a=1.0, v=0.6)   # 가운데 위에서 끝내기
+end
+
+block_tower()

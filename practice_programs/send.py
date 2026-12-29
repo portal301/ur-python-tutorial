@@ -2,7 +2,7 @@
 # 실행 버튼(▶)을 누르고 아래쪽 터미널에 입력
 #   0        연결 확인. 티치펜던트에 Hello 창이 뜨고 로봇은 움직이지 않음
 #   1 ~ 8    practice 폴더의 실습 파일을 검사하고, 빈칸이 모두 맞으면 보냄
-#   3f       3번의 전체 코드(full_code 폴더)를 보냄
+#   3f       강사용. 3번의 전체 코드를 보냄. practice_programs 옆에 answer 폴더가 있어야 함
 #   3r       3번의 실습 파일을 처음 상태로 되돌림. 쓴 내용은 지워짐
 #   heart    demo 폴더의 파일은 번호 대신 이름을 써서 보냄
 import glob
@@ -13,7 +13,7 @@ import socket
 import textwrap
 import time
 
-ROBOT_IP = "127.0.0.1"     # 로봇의 IP 주소로 바꾸기. 내 PC의 가상 로봇(URSim)이면 "127.0.0.1"
+ROBOT_IP = "192.168.1.104"     # 로봇의 IP 주소로 바꾸기. 내 PC의 가상 로봇(URSim)이면 "127.0.0.1"
 
 URSIM = ROBOT_IP in ("127.0.0.1", "localhost")
 PORTS = [30002, 32002] if URSIM else [30002]      # 로봇이 스크립트를 받는 포트. URSim은 32002로 열어 둔 경우도 있음
@@ -137,7 +137,9 @@ def main():
             print("처음 상태로 되돌림")
         return
     elif kind == "f":
-        text = read("full_code", data[number]["name"] + ".script")
+        if not os.path.isdir(os.path.join(FOLDER, "..", "answer")):
+            raise SystemExit(f"전체 코드는 강사용 answer 폴더에 있음. 실습 파일을 보내려면 f 없이 {number}만 쓰기")
+        text = read("..", "answer", data[number]["name"] + ".script")
     else:
         text = read("practice", data[number]["name"] + "_practice.script")
         ok, messages = check(text, data[number]["items"])

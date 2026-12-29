@@ -6,7 +6,7 @@
 
 ## 과제 재료
 
-루프와 서브프로그램은 [실습 7, 8](../../materials/practice_programs/README.md#실습)로 한다. 아래는 과제를 더 만들 때 쓸 수 있는 것이다.
+루프와 서브프로그램은 [실습 7, 8](../../practice_programs/README.md#실습)로 한다. 아래는 과제를 더 만들 때 쓸 수 있는 것이다.
 
 - 티치펜던트 README 9절의 [도전 과제](../../materials/teach_pendant/README.md#도전-과제): 「물체 두 개를 차례로 옮기기」는 Loop로 풀 수 있다.
 - 6일 과정 Session6의 [과제: 정렬하기](../../extra/Session6_mission/README.md#과제-정렬하기)의 힌트: 「n번째 칸 위치 = 첫 칸 위치 + n × 칸 간격」. 원래는 파이썬 과제다. 펜던트에서는 Loop와 Assignment로 같은 계산을 할 수 있다.

@@ -1,6 +1,6 @@
 # 3일차 심화: 내가 정한 위치에서 물체 집어 오기
 
-[3일차 목차](../README.md) · 먼저 할 것: [실습 6 Pick & Place](../../materials/practice_programs/README.md#실습)
+[3일차 목차](../README.md) · 먼저 할 것: [실습 6 Pick & Place](../../practice_programs/README.md#실습)
 
 실습 1~8을 끝낸 학생이 하는 도전 과제입니다. 카메라는 쓰지 않습니다. 집을 위치를 로봇에서 직접 재고, 동작 순서도 직접 씁니다.
 
@@ -14,7 +14,7 @@
 | 파일 | 내용 |
 |---|---|
 | [pick_mission_practice.script](pick_mission_practice.script) | 학생이 고치는 파일 |
-| [pick_mission_full.script](pick_mission_full.script) | 전체 코드 |
+| [answer/pick_mission_full.script](../../answer/pick_mission_full.script) | 전체 코드 (강사용) |
 | [send_mission.py](send_mission.py) | 값을 검사하고 로봇으로 보내는 프로그램 |
 
 ## 미션
@@ -32,9 +32,9 @@
 
 ## 하는 방법
 
-`Day3`와 `materials` 폴더가 함께 있어야 합니다. 저장소 폴더를 통째로 복사해서 씁니다.
+`Day3`와 `practice_programs` 폴더가 같은 곳에 나란히 있어야 합니다. 학생에게는 이 두 폴더를 함께 줍니다.
 
-1. `materials/practice_programs/send.py`의 `ROBOT_IP`가 내 로봇의 주소인지 확인합니다.
+1. `practice_programs/send.py`의 `ROBOT_IP`가 내 로봇의 주소인지 확인합니다.
 2. 티치펜던트를 `로컬 제어`로 두고 프리드라이브와 이동 탭으로 로봇을 시작 자세로 옮깁니다. 이동 탭의 「조인트 위치」에 보이는 각도 6개를 `start_joints`에 씁니다.
 3. 그리퍼가 물체를 잡을 수 있는 자세로 옮기고, 각도 6개를 `goal_joints`에 씁니다.
 4. 로봇을 물체에서 똑바로 위로 뺀 다음 시작 자세 근처로 되돌려 놓습니다. 집는 자세에 둔 채로 보내면 첫 동작에서 책상이나 물체에 부딪힐 수 있습니다.
@@ -65,6 +65,6 @@
 
 - 집는 위치를 X, Y, Z 대신 관절 각도로 씁니다. KIRO 파일은 위치를 툴 플랜지 기준으로 써서, 티치펜던트의 TCP가 그리퍼 끝(Z 233.6 mm)일 때 화면 값을 그대로 옮기면 그만큼 더 내려갑니다. 관절 각도는 TCP 설정과 상관없이 같은 자세입니다.
 - KIRO 정답 파일의 좌표는 쓰지 않았습니다. UR3e의 팔이 닿지 않는 위치입니다(UR5e는 닿음).
-- 그리퍼 명령 모음은 `materials/practice_programs/library`의 것을 씁니다.
+- 그리퍼 명령 모음은 `practice_programs/library`의 것을 씁니다.
 
 PC에서 값 검사와 보내는 과정만 확인했습니다. 가상 로봇과 실제 로봇에서는 아직 실행하지 않았으므로 수업 전에 강사가 속도 30%로 먼저 실행합니다.

@@ -5,7 +5,7 @@
 2일차는 그리퍼로 시작합니다. 실습 4~8에서 그리퍼, 블렌드, Pick & Place, 루프, 서브프로그램을 하고, 안전과 유지보수로 마칩니다. I/O 설정(모듈 10)은 연결할 센서와 램프가 없어 수업에서 뺐습니다.
 
 - 수업: [day2_v2.pptx](day2_v2.pptx). 실습마다 「코드 설명 → 빈칸 채우기 → 티치펜던트에서 하기」 순서입니다.
-- 실습 파일: [materials/practice_programs](../materials/practice_programs/README.md). 빈칸을 채워 `send.py`로 보냅니다.
+- 실습 파일: [practice_programs](../practice_programs/README.md). 빈칸을 채워 `send.py`로 보냅니다.
 - 움직임 미리 보기: [motion.html](motion.html). 내려받아 브라우저로 열면 실습 1~8과 나머지 동작을 볼 수 있습니다.
 
 바탕 자료는 1일차와 같은 두 파일을 쓰고, 모듈 6에서 하나를 더 씁니다.

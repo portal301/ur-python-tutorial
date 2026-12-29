@@ -1,16 +1,17 @@
 # 심화 실습 스크립트를 로봇으로 보내는 프로그램
 # 실행 버튼(▶)을 누르고 아래쪽 터미널에 입력
 #   Enter    pick_mission_practice.script를 검사하고, 고칠 것이 없으면 보냄
-#   f        전체 코드(pick_mission_full.script)를 보냄
-# 로봇 IP는 materials/practice_programs/send.py의 ROBOT_IP를 그대로 씀
+#   f        강사용. answer 폴더의 전체 코드(pick_mission_full.script)를 보냄
+# 로봇 IP는 practice_programs/send.py의 ROBOT_IP를 그대로 씀
 import os
 import re
 import sys
 
 FOLDER = os.path.dirname(os.path.abspath(__file__))
-PROGRAMS = os.path.normpath(os.path.join(FOLDER, "..", "..", "materials", "practice_programs"))
+ROOT = os.path.normpath(os.path.join(FOLDER, "..", ".."))
+PROGRAMS = os.path.join(ROOT, "practice_programs")
 if not os.path.exists(os.path.join(PROGRAMS, "send.py")):
-    raise SystemExit(f"{PROGRAMS} 폴더에 send.py가 없음. Day3와 materials 폴더를 같은 곳에 두기")
+    raise SystemExit(f"{PROGRAMS} 폴더에 send.py가 없음. Day3와 practice_programs 폴더를 같은 곳에 두기")
 sys.path.insert(0, PROGRAMS)
 import send as robot
 
@@ -47,8 +48,10 @@ def main():
     choice = input("실습 파일을 보내려면 Enter, 전체 코드를 보내려면 f: ").strip().lower()
     if choice not in ("", "f"):
         raise SystemExit(f"없는 선택: {choice}")
-    name = "pick_mission_full.script" if choice == "f" else "pick_mission_practice.script"
-    with open(os.path.join(FOLDER, name), encoding="utf-8-sig") as f:
+    path = os.path.join(ROOT, "answer", "pick_mission_full.script") if choice == "f" else os.path.join(FOLDER, "pick_mission_practice.script")
+    if not os.path.exists(path):
+        raise SystemExit(f"{path} 파일이 없음. 전체 코드는 강사용 answer 폴더에 있음")
+    with open(path, encoding="utf-8-sig") as f:
         text = f.read()
     problems = check(text)
     if problems:
