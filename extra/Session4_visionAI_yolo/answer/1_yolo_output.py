@@ -2,13 +2,15 @@
 # - 카메라 화면을 YOLO로 탐지하고, 결과 안에 어떤 숫자가 들어 있는지 출력해 봄
 # - p = 지금 화면의 탐지 결과 출력, q = 종료
 import numpy as np, cv2, pyrealsense2 as rs
+from pathlib import Path
 from ultralytics import YOLO
 
 
 # ============================================================
 # 1. 설정값
 # ============================================================
-MODEL_PATH = "yolo11n.pt"                        # COCO 사전학습 모델
+# 글자 블록으로 학습한 모델. 이 파일의 위치를 기준으로 찾으므로 어느 폴더에서 실행해도 됨
+MODEL_PATH = str(Path(__file__).resolve().parents[2] / "Session5_AI_robot" / "4_pick_and_place" / "weights" / "detection" / "best.pt")
 
 
 # ============================================================

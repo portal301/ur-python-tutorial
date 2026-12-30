@@ -3,14 +3,16 @@
 # - 이 판단을 코드로 바꿔서, 고른 물체의 중심에 + 표시
 # - q = 종료
 import numpy as np, cv2, pyrealsense2 as rs
+from pathlib import Path
 from ultralytics import YOLO
 
 
 # ============================================================
 # 1. 설정값
 # ============================================================
-MODEL_PATH = "yolo11n.pt"                        # COCO 사전학습 모델
-TARGET = "cup"                                   # 찾을 물체 이름 (COCO 클래스 이름)
+# 글자 블록으로 학습한 모델. 이 파일의 위치를 기준으로 찾으므로 어느 폴더에서 실행해도 됨
+MODEL_PATH = str(Path(__file__).resolve().parents[2] / "Session5_AI_robot" / "4_pick_and_place" / "weights" / "detection" / "best.pt")
+TARGET = "M"                                     # 찾을 블록 이름: MR, MR_back, M, R, AI, LOGO
 CONF_MIN = 0.5                                   # 이보다 신뢰도가 낮으면 무시
 
 
