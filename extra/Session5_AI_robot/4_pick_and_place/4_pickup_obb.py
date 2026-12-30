@@ -98,7 +98,7 @@ if __name__ == "__main__":
 
     try:
         print("촬영 중... (1초 후 프레임 캡처)")
-        for _ in range(5):  # warm-up
+        for _ in range(30):  # 1초 동안 밝기가 맞춰지기를 기다림. 5장만 받으면 어두워서 블록을 놓침
             frames = pipeline.wait_for_frames()
         aligned_frames = align.process(frames)
         color_frame = aligned_frames.get_color_frame()

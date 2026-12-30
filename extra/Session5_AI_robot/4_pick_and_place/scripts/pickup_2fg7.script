@@ -1362,24 +1362,20 @@ def pickup():
     on_return = twofg_grip(width = 33.0, force = 50, speed = 100, external_grip = True, tool_index = 0)
     textmsg("hold")
 
-    #move to initial position
-    set_tcp(p[0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
-    p_init_ = [-1.57, -1.57, 1.57, -1.57, -1.57, 0.0]  # [rad]
-    movej(p_init_, a = 1.2, v = 0.3, t = 0, r = 0)
+    # lift straight up and hold for a second
+    movel(tool_pose_entry, a = 1.2, v = 0.05, t = 0, r = 0.0)
+    sleep(1.0)
 
-    p_end_ = [0, -1.57, 1.57, -1.57, -1.57, 0.0]  # [rad]
-    movej(p_end_, a = 1.2, v = 0.3, t = 0, r = 0)
-    
-    set_tcp(tcp_gripper)
-    p_ = get_actual_tcp_pose()
-    p_final_ = p[p_[0], p_[1], 0.10, p_[3], p_[4], p_[5]]
-    movel(p_final_, a = 1.2, v = 0.1, t = 0, r = 0)
+    # put it back down on the same spot (released on the table, not dropped)
+    movel(tool_pose, a = 1.2, v = 0.05, t = 0, r = 0.0)
 
     on_return = twofg_release(width = 70.0, speed = 100, external_release = True, tool_index = 0)
     textmsg("release")
 
+    # move straight up, then go back to the initial position
+    movel(tool_pose_entry, a = 1.2, v = 0.05, t = 0, r = 0.0)
     set_tcp(p[0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
-    movej(p_end_, a = 1.2, v = 0.3, t = 0, r = 0)
+    p_init_ = [-1.57, -1.57, 1.57, -1.57, -1.57, 0.0]  # [rad]
     movej(p_init_, a = 1.2, v = 0.3, t = 0, r = 0)
 
     socket_close("socket_0")

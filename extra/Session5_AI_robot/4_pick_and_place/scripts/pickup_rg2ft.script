@@ -3094,7 +3094,7 @@ def pickup():
     port = 12345
     tcp_camera = p[-0.0367, -0.0546, 0.0320, 0.0, 0.0, 0.0]
     tcp_gripper = p[0.0, 0.0, 0.2387, 0.0, 0.0, 0.0]   # RG2-FT
-    open_width = 100.0   # [mm]
+    open_width = 70.0    # [mm] the block is about 40 mm wide. Opening wider can hit the block next to it
     grip_width = 20.0    # [mm] closes until it touches the object
     grip_force = 40.0    # [N]
     pick_depth = 0.015   # [m] 1.5 cm below the top of the object (-0.10: test, stays 10 cm above)
@@ -3138,27 +3138,22 @@ def pickup():
     on_return = rg2ft_grip(grip_width, grip_force, tool_index = 0, blocking = True, depth_comp = False, popupmsg = True)
     textmsg("hold")
 
-    # lift straight up before turning
+    # lift straight up and hold for a second
     set_tcp(tcp_gripper)
     sync()
     movel(tool_pose_entry, a = 1.2, v = 0.05, t = 0, r = 0.0)
+    sleep(1.0)
 
-    # move to initial position
-    p_init_ = [1.57, -1.57, 1.57, -1.57, -1.57, 0.0]  # [rad]
-    movej(p_init_, a = 1.2, v = 0.3, t = 0, r = 0)
-
-    p_end_ = [0, -1.57, 1.57, -1.57, -1.57, 0.0]  # [rad]
-    movej(p_end_, a = 1.2, v = 0.3, t = 0, r = 0)
-
-    p_ = get_actual_tcp_pose()
-    p_final_ = p[p_[0], p_[1], 0.10, p_[3], p_[4], p_[5]]
-    movel(p_final_, a = 1.2, v = 0.1, t = 0, r = 0)
+    # put it back down on the same spot (released on the table, not dropped)
+    movel(tool_pose, a = 1.2, v = 0.05, t = 0, r = 0.0)
 
     # release
     on_return = rg2ft_grip(open_width, 40.0, tool_index = 0, blocking = True, depth_comp = False, popupmsg = True)
     textmsg("release")
 
-    movej(p_end_, a = 1.2, v = 0.3, t = 0, r = 0)
+    # move straight up, then go back to the initial position
+    movel(tool_pose_entry, a = 1.2, v = 0.05, t = 0, r = 0.0)
+    p_init_ = [1.57, -1.57, 1.57, -1.57, -1.57, 0.0]  # [rad]
     movej(p_init_, a = 1.2, v = 0.3, t = 0, r = 0)
 
     socket_close("socket_0")
